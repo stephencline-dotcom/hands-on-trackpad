@@ -738,7 +738,7 @@ function updateCarTarget(value) {
 }
 
 function updateLevel(index) {
-  levelElement.textContent = String(index + 1);
+  levelElement.textContent = `${lightTapDifficultyLabel()} · ${index + 1} / 3`;
 }
 
 function updateGoal(hits, goal) {
@@ -746,6 +746,7 @@ function updateGoal(hits, goal) {
 }
 
 function setStartButtonVisible(isVisible) {
+  syncLightTapDifficulty(!isVisible);
   startButton.hidden = !isVisible;
   startButton.textContent = 'Play';
 }
@@ -2543,9 +2544,37 @@ function randomBetween(min, max) {
   return Math.random() * (max - min) + min;
 }
 
+const LIGHT_TAP_SPEEDS = Object.freeze({
+  easy: [[6, 10], [12, 18], [20, 28]],
+  medium: [[22, 38], [45, 65], [75, 105]],
+});
+let lightTapDifficulty = 'easy';
+function lightTapDifficultyLabel() {
+  return {easy:'Easy', medium:'Medium', hard:'Hard'}[lightTapDifficulty];
+}
+function syncLightTapDifficulty(locked) {
+  document.querySelectorAll('[data-light-difficulty]').forEach(button => {
+    button.disabled = locked;
+    button.setAttribute('aria-pressed', String(button.dataset.lightDifficulty === lightTapDifficulty));
+  });
+}
+function selectLightTapDifficulty(value) {
+  if (!['easy','medium','hard'].includes(value) || arenaState.running ||
+      document.hidden || document.body.classList.contains('student-screen-frozen')) return;
+  lightTapDifficulty = value;
+  lightTapLevelResult?.hide();
+  endGame('Choose Play to begin');
+  arenaState.currentLevelIndex = 0;
+  updateScore(0);
+  updateLevel(0);
+  const level = arenaState.levels[0];
+  updateLives(level.lives); updateTime(level.time); updateGoal(0, level.goal);
+}
+
 function getLevelSpeed() {
   const level = arenaState.levels[arenaState.currentLevelIndex] || arenaState.levels[0];
-  return { min: level.speedMin, max: level.speedMax };
+  const range = LIGHT_TAP_SPEEDS[lightTapDifficulty]?.[arenaState.currentLevelIndex];
+  return range ? {min:range[0], max:range[1]} : {min:level.speedMin, max:level.speedMax};
 }
 
 function randomVelocity(preserveDirection = false) {
@@ -3004,9 +3033,10 @@ function showLightTapSuccessResult() {
     return;
   }
 
+  syncLightTapDifficulty(false);
   lightTapLevelResult.showFinal({
     title: 'You Did It!',
-    message: `All Light Tap levels complete! Final score: ${arenaState.score}`,
+    message: `All ${lightTapDifficultyLabel()} Light Tap stages complete! Final score: ${arenaState.score}`,
   });
 }
 
@@ -5768,3 +5798,11 @@ void (async () => {
   }
 
 })();
+
+// Light Tap difficulty applies only to Light Tap target velocities.
+document.querySelectorAll('[data-light-difficulty]').forEach(button => {
+  button.addEventListener('click', () => {
+    if (!button.disabled) selectLightTapDifficulty(button.dataset.lightDifficulty);
+  });
+});
+syncLightTapDifficulty(false);
