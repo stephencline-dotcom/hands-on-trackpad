@@ -74,7 +74,7 @@
       this.cheerAudio.loop = false;
       this.failAudio.loop = false;
       this.cheerAudio.volume = 0.9;
-      this.failAudio.volume = 0.9;
+      this.failAudio.volume = 0.1;
 
       this._onOverlayPointerDown = this._onOverlayPointerDown.bind(this);
       this._onPrimaryAction = this._onPrimaryAction.bind(this);
@@ -404,7 +404,7 @@
         audio.pause();
         audio.currentTime = 0;
         audio.muted = false;
-        audio.volume = Math.max(0, Math.min(1, audio.volume || 0.9));
+        audio.volume = Math.max(0, Math.min(1, Number.isFinite(audio.volume) ? audio.volume : (kind === 'fail' ? 0.1 : 0.9)));
         const playback = audio.play();
         if (playback && typeof playback.catch === 'function') {
           playback.catch(() => {
