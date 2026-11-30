@@ -1488,3 +1488,38 @@ body:not(.trackpad-guide-off)
     align-self: center;
   }
 }
+
+/* Default action: click the deer to jump. */
+.player-deer { cursor: pointer; }
+.player-deer.is-dragging { cursor: grabbing; }
+
+/* Hit feedback uses decoration only: the deer and its hitbox never shift. */
+.player-deer.deer-hit-feedback::after {
+  content: ''; position:absolute; inset:-14px; pointer-events:none;
+  border:5px solid #ffae25; border-radius:50%;
+  background:#ffd33c33;
+  box-shadow:0 0 0 5px #fff8cc,0 0 24px 10px #ffd63a99;
+  animation:deer-hit-ring .7s ease-out both;
+}
+.player-deer.deer-hit-feedback::before {
+  content:'!'; position:absolute; top:-35px; right:-18px;
+  width:32px; height:32px; display:grid; place-items:center;
+  border:3px solid #fff8d1; border-radius:50%; background:#ffb62f;
+  color:#63380c; font:900 27px/1 system-ui; pointer-events:none;
+  transform:scaleX(-1); animation:deer-hit-mark .7s ease-out both;
+}
+@keyframes deer-hit-ring {
+  0% {opacity:1;transform:scale(.82) translateX(0)}
+  18% {opacity:1;transform:scale(1) translateX(-5px)}
+  35% {opacity:1;transform:scale(1.04) translateX(5px)}
+  52% {opacity:1;transform:scale(1.06) translateX(-3px)}
+  70% {opacity:.9;transform:scale(1.1) translateX(0)}
+  100% {opacity:0;transform:scale(1.22)}
+}
+@keyframes deer-hit-mark {0%,70%{opacity:1}100%{opacity:0}}
+.student-screen-frozen .player-deer::before,
+.student-screen-frozen .player-deer::after {animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .player-deer.deer-hit-feedback::after{animation-name:deer-hit-ring-still}
+  @keyframes deer-hit-ring-still{0%,70%{opacity:1}100%{opacity:0}}
+}

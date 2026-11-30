@@ -1188,6 +1188,20 @@ function showDeerLevelSuccess() {
   }
 }
 
+// Draw feedback around the deer without moving its collision rectangle.
+function showDeerHitFeedback() {
+  playerDeer.classList.remove('deer-hit-feedback');
+  void playerDeer.offsetWidth; // Restart the short cue for each distinct hit.
+  playerDeer.classList.add('deer-hit-feedback');
+}
+
+playerDeer.addEventListener('animationend', (event) => {
+  if ((event.animationName === 'deer-hit-ring' ||
+      event.animationName === 'deer-hit-ring-still')) {
+    playerDeer.classList.remove('deer-hit-feedback');
+  }
+});
+
 function checkForestObstacleResult(obstacle) {
   if (obstacle.resolved) {
     return;
@@ -1238,6 +1252,7 @@ function checkForestObstacleResult(obstacle) {
     obstacle.resolved = true;
 
     deerMisses += 1;
+    showDeerHitFeedback();
 
     deerStatus.textContent =
       obstacle.lane === 'air'
@@ -1406,6 +1421,7 @@ function applyDeerJumpPosition() {
 }
 
 function resetDeerPosition() {
+  playerDeer.classList.remove('deer-hit-feedback');
   deerPointerTouching = false;
 
   deerJumpY =
@@ -1507,42 +1523,32 @@ function isPointerTouchingDeer(event) {
   );
 }
 
+function isDeerInputBlocked() {
+  return document.hidden ||
+    document.body.classList.contains('student-screen-frozen');
+}
+
 function handleDeerPointerDown(event) {
-  if (
-    !deerGameRunning ||
-    !deerMovementGate
-  ) {
+  if (!deerGameRunning || isDeerInputBlocked() ||
+      (typeof event.button === 'number' && event.button !== 0)) {
     return;
   }
 
-  if (!deerMovementGate.begin(event)) {
-    return;
-  }
-
-  playerDeer.classList.add(
-    'is-dragging'
-  );
-
-  if (
-    typeof playerDeer.setPointerCapture ===
-    'function'
-  ) {
-    try {
-      playerDeer.setPointerCapture(
-        event.pointerId
-      );
-    } catch {
-      // Pointer capture is optional.
+  // A normal click always jumps. The teacher's drag option is additional.
+  if (deerMovementGate && deerMovementGate.begin(event)) {
+    playerDeer.classList.add('is-dragging');
+    if (typeof playerDeer.setPointerCapture === 'function') {
+      try { playerDeer.setPointerCapture(event.pointerId); } catch {}
     }
   }
-
   triggerDeerJump();
-
   event.preventDefault();
 }
 
 function handleDeerPointerMove(event) {
-  if (!deerGameRunning) {
+  // Hover never jumps; only an explicitly started teacher drag can move.
+  if (!deerGameRunning || isDeerInputBlocked() ||
+      !deerMovementGate || !deerMovementGate.isDragging()) {
     return;
   }
 
