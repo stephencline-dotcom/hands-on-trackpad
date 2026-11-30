@@ -58,6 +58,8 @@ const DEFAULT_DEER_RUN_LEVELS = [
     goal: 5,
     timeLimit: 35,
     missesAllowed: 3,
+    spawnDelayMin: 3.0,
+    spawnDelayMax: 4.0,
 
     rabbitEnabled: true,
     rabbitSpeed: 115,
@@ -75,6 +77,8 @@ const DEFAULT_DEER_RUN_LEVELS = [
     goal: 7,
     timeLimit: 35,
     missesAllowed: 3,
+    spawnDelayMin: 2.8,
+    spawnDelayMax: 3.6,
 
     rabbitEnabled: true,
     rabbitSpeed: 120,
@@ -92,6 +96,8 @@ const DEFAULT_DEER_RUN_LEVELS = [
     goal: 9,
     timeLimit: 30,
     missesAllowed: 3,
+    spawnDelayMin: 2.4,
+    spawnDelayMax: 3.2,
 
     rabbitEnabled: true,
     rabbitSpeed: 125,
@@ -109,6 +115,8 @@ const DEFAULT_DEER_RUN_LEVELS = [
     goal: 12,
     timeLimit: 30,
     missesAllowed: 4,
+    spawnDelayMin: 2.0,
+    spawnDelayMax: 2.8,
 
     rabbitEnabled: true,
     rabbitSpeed: 135,
