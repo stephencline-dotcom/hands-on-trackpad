@@ -746,7 +746,7 @@ function updateGoal(hits, goal) {
 }
 
 function setStartButtonVisible(isVisible) {
-  syncLightTapDifficulty(!isVisible);
+  syncLightTapDifficulty();
   startButton.hidden = !isVisible;
   startButton.textContent = 'Play';
 }
@@ -2173,6 +2173,8 @@ async function loadAdminSettingsFromServer() {
     const settings =
       await response.json();
 
+    applyLightTapStartingDifficulty(settings?.lightTapStartingDifficulty);
+
     const snapshot =
       settings &&
       settings.movingSoundSettings;
@@ -2549,17 +2551,28 @@ const LIGHT_TAP_SPEEDS = Object.freeze({
   medium: [[22, 38], [45, 65], [75, 105]],
 });
 let lightTapDifficulty = 'easy';
+let lightTapAssignedTried = false;
+function applyLightTapStartingDifficulty(value) {
+  lightTapDifficulty = ['easy','medium','hard'].includes(value) ? value : 'easy';
+  lightTapAssignedTried = false;
+  syncLightTapDifficulty();
+}
+function unlockLightTapDifficulty() {
+  lightTapAssignedTried = true;
+  syncLightTapDifficulty();
+}
 function lightTapDifficultyLabel() {
   return {easy:'Easy', medium:'Medium', hard:'Hard'}[lightTapDifficulty];
 }
-function syncLightTapDifficulty(locked) {
+function syncLightTapDifficulty() {
   document.querySelectorAll('[data-light-difficulty]').forEach(button => {
-    button.disabled = locked;
+    button.disabled = !lightTapAssignedTried;
+    button.title = lightTapAssignedTried ? "Choose a difficulty for a fresh run" : "Try your teacher’s starting stage first";
     button.setAttribute('aria-pressed', String(button.dataset.lightDifficulty === lightTapDifficulty));
   });
 }
 function selectLightTapDifficulty(value) {
-  if (!['easy','medium','hard'].includes(value) || arenaState.running ||
+  if (!['easy','medium','hard'].includes(value) || !lightTapAssignedTried ||
       document.hidden || document.body.classList.contains('student-screen-frozen')) return;
   lightTapDifficulty = value;
   lightTapLevelResult?.hide();
@@ -2997,6 +3010,7 @@ function showDragonSuccessResult() {
 }
 function showLightTapFailureResult(message = '') {
   pauseLightTapGameplayForResult();
+  unlockLightTapDifficulty();
 
   if (!lightTapLevelResult) {
     endGame(message || `Level ${arenaState.currentLevelIndex + 1} failed`);
@@ -3011,6 +3025,7 @@ function showLightTapFailureResult(message = '') {
 
 function showLightTapSuccessResult() {
   pauseLightTapGameplayForResult();
+  unlockLightTapDifficulty();
 
   const completedLevel = arenaState.currentLevelIndex + 1;
   const hasNextLevel = arenaState.currentLevelIndex < arenaState.levels.length - 1;
@@ -3033,7 +3048,7 @@ function showLightTapSuccessResult() {
     return;
   }
 
-  syncLightTapDifficulty(false);
+  syncLightTapDifficulty();
   lightTapLevelResult.showFinal({
     title: 'You Did It!',
     message: `All ${lightTapDifficultyLabel()} Light Tap stages complete! Final score: ${arenaState.score}`,
@@ -5021,7 +5036,7 @@ function startGame() {
   resetTrackedStats(arenaState);
   arenaState.currentLevelIndex = 0;
   updateLevel(arenaState.currentLevelIndex);
-  setStatus('Catch them fast');
+  setStatus(lightTapAssignedTried ? 'Tap the glowing lights' : 'Try your teacher’s starting stage');
 
   if (arenaState.targets.length === 0) {
     for (let index = 0; index < 5; index += 1) {
@@ -5805,4 +5820,4 @@ document.querySelectorAll('[data-light-difficulty]').forEach(button => {
     if (!button.disabled) selectLightTapDifficulty(button.dataset.lightDifficulty);
   });
 });
-syncLightTapDifficulty(false);
+syncLightTapDifficulty();

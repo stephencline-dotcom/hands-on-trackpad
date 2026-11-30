@@ -1,3 +1,7 @@
+function normalizeLightTapStartingDifficulty(value) {
+  return ['easy', 'medium', 'hard'].includes(value) ? value : 'easy';
+}
+const lightTapStartingDifficultySelect = document.getElementById('lightTapStartingDifficulty');
 const goldenDotHitsGoalInput=document.getElementById("goldenDotHitsGoal");
 const task1DurationInput = document.getElementById("task1Duration");
 const task1EnabledToggle = document.getElementById("task1EnabledToggle");
@@ -1953,6 +1957,7 @@ function applyProgressivePresets() {
 }
 
 function resetLightTapToDefaults() {
+  if (lightTapStartingDifficultySelect) lightTapStartingDifficultySelect.value = "easy";
   const confirmed = window.confirm("Reset Light Tap to default values? This only affects Light Tap settings.");
   if (!confirmed) {
     return;
@@ -2611,6 +2616,7 @@ async function loadTask1Settings() {
   let carGameActive = parseTaskEnabled(localStorage.getItem(CAR_GAME_ACTIVE_KEY), true);
   let jackGameActive = parseTaskEnabled(localStorage.getItem(JACK_GAME_ACTIVE_KEY), true);
   let lightGameActive = parseTaskEnabled(localStorage.getItem(LIGHT_GAME_ACTIVE_KEY), true);
+  let lightTapStartingDifficulty = normalizeLightTapStartingDifficulty(localStorage.getItem("lightTapStartingDifficulty"));
   let streetCarGameActive = parseTaskEnabled(localStorage.getItem(STREET_CAR_GAME_ACTIVE_KEY), true);
   let dragonDodgeGameActive = parseTaskEnabled(localStorage.getItem(DRAGON_DODGE_GAME_ACTIVE_KEY), true);
   let firefighterRescueGameActive = parseTaskEnabled(localStorage.getItem(FIREFIGHTER_RESCUE_GAME_ACTIVE_KEY), true);
@@ -3146,6 +3152,7 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
       carGameActive = parseTaskEnabled(data.carGameActive, carGameActive);
       jackGameActive = parseTaskEnabled(data.jackGameActive, jackGameActive);
       lightGameActive = parseTaskEnabled(data.lightGameActive, lightGameActive);
+      lightTapStartingDifficulty = normalizeLightTapStartingDifficulty(data.lightTapStartingDifficulty);
       streetCarGameActive = parseTaskEnabled(data.streetCarGameActive, streetCarGameActive);
       dragonDodgeGameActive = parseTaskEnabled(data.dragonDodgeGameActive, dragonDodgeGameActive);
       firefighterRescueGameActive = parseTaskEnabled(data.firefighterRescueGameActive, firefighterRescueGameActive);
@@ -3432,6 +3439,7 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
       localStorage.setItem(CAR_GAME_ACTIVE_KEY, String(carGameActive));
       localStorage.setItem(JACK_GAME_ACTIVE_KEY, String(jackGameActive));
       localStorage.setItem(LIGHT_GAME_ACTIVE_KEY, String(lightGameActive));
+  localStorage.setItem("lightTapStartingDifficulty", lightTapStartingDifficulty);
       localStorage.setItem(STREET_CAR_GAME_ACTIVE_KEY, String(streetCarGameActive));
       localStorage.setItem(DRAGON_DODGE_GAME_ACTIVE_KEY, String(dragonDodgeGameActive));
       localStorage.setItem(FIREFIGHTER_RESCUE_GAME_ACTIVE_KEY, String(firefighterRescueGameActive));
@@ -3523,6 +3531,7 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
   if (carGameActiveToggle) carGameActiveToggle.checked = carGameActive;
   if (jackGameActiveToggle) jackGameActiveToggle.checked = jackGameActive;
   if (lightGameActiveToggle) lightGameActiveToggle.checked = lightGameActive;
+  if (lightTapStartingDifficultySelect) lightTapStartingDifficultySelect.value = lightTapStartingDifficulty;
   if (streetCarGameActiveToggle) streetCarGameActiveToggle.checked = streetCarGameActive;
   if (dragonDodgeGameActiveToggle) dragonDodgeGameActiveToggle.checked = dragonDodgeGameActive;
   if (firefighterRescueGameActiveToggle) firefighterRescueGameActiveToggle.checked = firefighterRescueGameActive;
@@ -3860,6 +3869,7 @@ async function saveTask1Settings() {
   const carGameActive = Boolean(carGameActiveToggle && carGameActiveToggle.checked);
   const jackGameActive = Boolean(jackGameActiveToggle && jackGameActiveToggle.checked);
   const lightGameActive = Boolean(lightGameActiveToggle && lightGameActiveToggle.checked);
+  const lightTapStartingDifficulty = normalizeLightTapStartingDifficulty(lightTapStartingDifficultySelect?.value);
   const streetCarGameActive = Boolean(streetCarGameActiveToggle && streetCarGameActiveToggle.checked);
   const dragonDodgeGameActive = Boolean(dragonDodgeGameActiveToggle && dragonDodgeGameActiveToggle.checked);
   const firefighterRescueGameActive = Boolean(firefighterRescueGameActiveToggle && firefighterRescueGameActiveToggle.checked);
@@ -4430,6 +4440,7 @@ async function saveTask1Settings() {
   localStorage.setItem(CAR_GAME_ACTIVE_KEY, String(carGameActive));
   localStorage.setItem(JACK_GAME_ACTIVE_KEY, String(jackGameActive));
   localStorage.setItem(LIGHT_GAME_ACTIVE_KEY, String(lightGameActive));
+  localStorage.setItem("lightTapStartingDifficulty", lightTapStartingDifficulty);
   localStorage.setItem(STREET_CAR_GAME_ACTIVE_KEY, String(streetCarGameActive));
   localStorage.setItem(DRAGON_DODGE_GAME_ACTIVE_KEY, String(dragonDodgeGameActive));
   localStorage.setItem(FIREFIGHTER_RESCUE_GAME_ACTIVE_KEY, String(firefighterRescueGameActive));
@@ -4637,6 +4648,7 @@ async function saveTask1Settings() {
         carGameActive,
         jackGameActive,
         lightGameActive,
+        lightTapStartingDifficulty,
         streetCarGameActive,
         dragonDodgeGameActive,
         firefighterRescueGameActive,
@@ -5023,6 +5035,7 @@ const allToggles = [
   carGameActiveToggle,
   jackGameActiveToggle,
   lightGameActiveToggle,
+  lightTapStartingDifficultySelect,
   streetCarGameActiveToggle,
   dragonDodgeGameActiveToggle,
   firefighterRescueGameActiveToggle,

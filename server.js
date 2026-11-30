@@ -1,3 +1,6 @@
+function normalizeLightTapStartingDifficulty(value) {
+  return ['easy', 'medium', 'hard'].includes(value) ? value : 'easy';
+}
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -259,6 +262,7 @@ const DEFAULT_SETTINGS = {
   carGameActive: true,
   jackGameActive: true,
   lightGameActive: true,
+  lightTapStartingDifficulty: "easy",
   streetCarGameActive: true,
   dragonDodgeGameActive: true,
   firefighterRescueGameActive: true,
@@ -847,6 +851,7 @@ function loadSettings() {
         data.jackGameActive,
         DEFAULT_SETTINGS.jackGameActive
       ),
+      lightTapStartingDifficulty: normalizeLightTapStartingDifficulty(data.lightTapStartingDifficulty),
       lightGameActive: parseTaskEnabled(
         data.lightGameActive,
         DEFAULT_SETTINGS.lightGameActive
@@ -1252,6 +1257,7 @@ function saveSettings(settings) {
       settings.jackGameActive ?? existing.jackGameActive,
       DEFAULT_SETTINGS.jackGameActive
     ),
+    lightTapStartingDifficulty: normalizeLightTapStartingDifficulty(settings.lightTapStartingDifficulty ?? existing.lightTapStartingDifficulty),
     lightGameActive: parseTaskEnabled(
       settings.lightGameActive ?? existing.lightGameActive,
       DEFAULT_SETTINGS.lightGameActive
