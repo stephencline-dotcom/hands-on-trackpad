@@ -1791,7 +1791,7 @@ function serveFile(reqPath, res) {
       // controls created later by result dialogs. Stored HTML stays untouched.
       fs.readFile(filePath, "utf8", (readErr, html) => {
         if (readErr) { res.writeHead(500); res.end("Could not load page"); return; }
-        const script = '<script src="/student-home-setting.js?v=1" defer></script><script src="/classroom-scores.js?v=1" defer></script><script src="/student-profile.js?v=1" defer></script>';
+        const script = '<script src="/student-home-setting.js?v=1" defer></script><script src="/score-reset-control.js?v=1" defer></script><script src="/classroom-scores.js?v=2" defer></script><script src="/student-profile.js?v=1" defer></script>';
         const page = /<\/head\s*>/i.test(html)
           ? html.replace(/<\/head\s*>/i, script + "</head>")
           : html + script;
@@ -1835,7 +1835,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     if(req.method !== "GET"){sendJson(res,405,{error:"Method not allowed"});return;}
-    try{const doc=await globalClassSession.read();sendJson(res,200,{sessionId:doc.sessionId});}
+    try{const doc=await globalClassSession.read();sendJson(res,200,{sessionId:doc.sessionId,gameSessions:doc.gameSessions||{}});}
     catch(error){sendJson(res,503,{error:"Class session unavailable."});}
     return;
   }
@@ -1889,11 +1889,20 @@ const server = http.createServer(async (req, res) => {
   }
 
   if ((requestUrl.pathname === "/api/hoop-hopper-scores" || requestUrl.pathname === "/api/game-scores")) {
-    let classSession;try{classSession=(await globalClassSession.read()).sessionId;}catch{sendJson(res,503,{error:"Class session unavailable."});return;}
-    if (req.method !== "GET" && req.method !== "POST") { res.writeHead(405, { Allow: "GET, POST" }); res.end("Method not allowed"); return; }
+    if (!['GET','POST','DELETE'].includes(req.method)) {
+      res.writeHead(405, {Allow:'GET, POST, DELETE'}); res.end(); return;
+    }
     try {
       const gameKey=requestUrl.pathname==='/api/hoop-hopper-scores'?'hoop-hopper':requestUrl.searchParams.get('game');
       if(!scoredGames.has(gameKey)){sendJson(res,400,{error:'Unknown scoring game.'});return;}
+      if (req.method === 'DELETE') {
+        if (!(await requireTeacher(req,res))) return;
+        await globalClassSession.resetGame(gameKey);
+        sendJson(res,200,{reset:true});
+        return;
+      }
+      const session = await globalClassSession.read();
+      const classSession = session.gameSessions?.[gameKey] || session.sessionId;
       const store=sharedStore(gameKey,classSession);
       let document;
       if (req.method === "POST") {
@@ -1927,7 +1936,7 @@ const server = http.createServer(async (req, res) => {
       } else document = await store.read();
       const options = supabase ? await loadSettingsFromSupabase() : loadSettings();
       const show = options.hoopHopperShowTopScores === true, names = show && options.hoopHopperShowScoreNames === true;
-      sendJson(res, 200, { classSession, show, showNames: names, scores: (names?document.students.filter(entry=>entry.name):document.students).slice(0,3).map(entry => names ? { score: entry.score, name: entry.name } : { score: entry.score }) });
+      sendJson(res, 200, { classSession, scopedBoard: Boolean(session.gameSessions?.[gameKey]), show, showNames: names, scores: (names?document.students.filter(entry=>entry.name):document.students).slice(0,3).map(entry => names ? { score: entry.score, name: entry.name } : { score: entry.score }) });
     } catch (error) { sendJson(res, error.status === 400 || error instanceof SyntaxError ? 400 : 503, { error: error.status === 400 ? "Invalid score." : "Scores are temporarily unavailable." }); }
     return;
   }

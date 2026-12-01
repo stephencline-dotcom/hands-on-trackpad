@@ -14,6 +14,7 @@ function format(ms){
 }
 function render(){
   if(!board)return;
+  if(visible)window.attachScoreReset?.(board,'Balloon Maze','/api/balloon-maze-scores',refresh);
   const list=board.querySelector('ol');
   list.replaceChildren();
 
