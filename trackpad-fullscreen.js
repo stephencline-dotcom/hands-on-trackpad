@@ -618,7 +618,51 @@ function applyTaskFlowState() {
   updateActiveTaskPrompt();
 }
 
-async function loadTaskRequirements() {
+// One settings request at a time; lesson input and Freeze have separate logic.
+let fullscreenSettingsBusy = false;
+let fullscreenSettingsNextAt = 0;
+let fullscreenSettingsFailures = 0;
+let fullscreenSettingsInitialized = false;
+async function readFullscreenSettings() {
+  let controller = null, timeout = null;
+  try {
+    let response;
+    if (window.trackpadBackgroundReads) {
+      response = await window.trackpadBackgroundReads.read(SETTINGS_API_PATH);
+    } else {
+      controller = new AbortController();
+      timeout = window.setTimeout(() => controller.abort(), 8000);
+      response = await fetch(SETTINGS_API_PATH, {cache:'no-store',credentials:'same-origin',signal:controller.signal});
+    }
+    const type = response.headers.get('content-type') || '';
+    if (!response.ok || response.redirected || !type.toLowerCase().includes('application/json') || response.headers.get('cf-mitigated') === 'challenge') throw Error('Settings response not confirmed.');
+    const data = await response.json();
+    if (!data || typeof data.task1Enabled !== 'boolean' || !Number.isFinite(Number(data.task1RequiredSeconds))) throw Error('Settings payload not confirmed.');
+    fullscreenSettingsFailures = 0;
+    return data;
+  } catch (error) {
+    fullscreenSettingsFailures = Math.min(4, fullscreenSettingsFailures + 1);
+    fullscreenSettingsNextAt = Date.now() + Math.min(60000, 10000 * 2 ** (fullscreenSettingsFailures - 1));
+    throw error;
+  } finally {
+    if (timeout !== null) window.clearTimeout(timeout);
+  }
+}
+async function runFullscreenSettingsCheck() {
+  if (document.hidden || fullscreenSettingsBusy || Date.now() < fullscreenSettingsNextAt) return;
+  fullscreenSettingsBusy = true;
+  fullscreenSettingsNextAt = Date.now() + 5000;
+  try {
+    if (fullscreenSettingsInitialized) await refreshSharedSettingsLiveCore();
+    else {await loadTaskRequirementsCore();fullscreenSettingsInitialized = true;}
+  } catch {
+    // A storage/UI failure must not start an overlapping request or break input.
+  } finally {fullscreenSettingsBusy = false;}
+}
+function loadTaskRequirements() {return runFullscreenSettingsCheck();}
+function refreshSharedSettingsLive() {return runFullscreenSettingsCheck();}
+
+async function loadTaskRequirementsCore() {
   let seconds = parseTask1Seconds(localStorage.getItem(TASK1_STORAGE_KEY));
   let task1IsEnabled = parseTaskEnabled(localStorage.getItem(TASK1_ENABLED_KEY), true);
   let clicks = parseTask2Clicks(localStorage.getItem(TASK2_STORAGE_KEY));
@@ -631,9 +675,8 @@ async function loadTaskRequirements() {
   let paused = parseTrainingPaused(localStorage.getItem(TRAINING_PAUSED_KEY));
 
   try {
-    const response = await fetch(SETTINGS_API_PATH, { cache: "no-store" });
-    if (response.ok) {
-      const data = await response.json();
+    const data = await readFullscreenSettings();
+    {
       seconds = parseTask1Seconds(data.task1RequiredSeconds);
       task1IsEnabled = parseTaskEnabled(data.task1Enabled, task1IsEnabled);
       clicks = parseTask2Clicks(data.task2RequiredClicks);
@@ -698,7 +741,7 @@ async function loadTaskRequirements() {
   applyTaskFlowState();
 }
 
-async function refreshSharedSettingsLive() {
+async function refreshSharedSettingsLiveCore() {
   let seconds = parseTask1Seconds(localStorage.getItem(TASK1_STORAGE_KEY));
   let task1IsEnabled = parseTaskEnabled(localStorage.getItem(TASK1_ENABLED_KEY), true);
   let clicks = parseTask2Clicks(localStorage.getItem(TASK2_STORAGE_KEY));
@@ -711,9 +754,8 @@ async function refreshSharedSettingsLive() {
   let paused = parseTrainingPaused(localStorage.getItem(TRAINING_PAUSED_KEY));
 
   try {
-    const response = await fetch(SETTINGS_API_PATH, { cache: "no-store" });
-    if (response.ok) {
-      const data = await response.json();
+    const data = await readFullscreenSettings();
+    {
       seconds = parseTask1Seconds(data.task1RequiredSeconds);
       task1IsEnabled = parseTaskEnabled(data.task1Enabled, task1IsEnabled);
       clicks = parseTask2Clicks(data.task2RequiredClicks);
@@ -1416,15 +1458,10 @@ if (task1TimerTime) {
 }
 updateTask3TimerVisual();
 
-window.setInterval(() => {
-  if (!task1Tracking && !task1SuccessShown && !holdingTrackpad && task2ClickCount === 0 && !task2SuccessShown && !task3Dragging && !task3SuccessShown) {
-    loadTaskRequirements();
-  }
-}, 5000);
-
-window.setInterval(() => {
-  refreshSharedSettingsLive();
-}, 1200);
+window.setInterval(refreshSharedSettingsLive, 5000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) refreshSharedSettingsLive();
+});
 
 document.addEventListener("pointermove", (event) => {
   if (trainingPaused) {
