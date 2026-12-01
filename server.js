@@ -1791,7 +1791,7 @@ function serveFile(reqPath, res) {
       // controls created later by result dialogs. Stored HTML stays untouched.
       fs.readFile(filePath, "utf8", (readErr, html) => {
         if (readErr) { res.writeHead(500); res.end("Could not load page"); return; }
-        const script = '<script src="/student-home-setting.js?v=1" defer></script><script src="/score-reset-control.js?v=1" defer></script><script src="/classroom-scores.js?v=2" defer></script><script src="/student-profile.js?v=1" defer></script>';
+        const script = '<script src="/student-home-setting.js?v=background-read1" defer></script><script src="/score-reset-control.js?v=background-read1" defer></script><script src="/classroom-scores.js?v=background-read1" defer></script><script src="/student-profile.js?v=background-read1" defer></script>';
         const page = /<\/head\s*>/i.test(html)
           ? html.replace(/<\/head\s*>/i, script + "</head>")
           : html + script;

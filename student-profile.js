@@ -1,6 +1,8 @@
 /* Saved student name shared with the site's result system. */
 (() => {
  'use strict';
+ const readBackground = url => window.trackpadBackgroundReads ? window.trackpadBackgroundReads.read(url) : fetch(url,{credentials:'same-origin',cache:'no-store'});
+ 'use strict';
  if(window.trackpadStudentProfile||/\/(?:admin(?:-settings)?|teacher)\.html$/i.test(location.pathname))return;
  const KEY='moving-sound-student-name-v1';let enabled=false,teacher=null,prompt=null,button=null,memoryName='';
  function clean(value){return String(value||'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,40);}
@@ -28,7 +30,7 @@
  }
  function configure(settings){enabled=settings?.studentNameEntryEnabled===true;syncButton();if(!enabled){if(prompt&&!prompt.hidden)close();return;}if(teacher===false&&!getName()&&(!prompt||prompt.hidden)&&!document.getElementById('studentNameInput'))edit();}
  let refreshBusy=false;
- async function refresh(){if(refreshBusy)return;refreshBusy=true;try{const [s,t]=await Promise.allSettled([fetch('/api/settings',{cache:'no-store',credentials:'same-origin'}),fetch('/api/teacher-session',{cache:'no-store',credentials:'same-origin'})]);if(t.status==='fulfilled'){const response=t.value,type=response.headers.get('content-type')||'';if(!response.redirected&&type.toLowerCase().includes('application/json')){const result=await response.json();if(response.ok&&result?.authenticated===true)teacher=true;else if(response.status===401&&result?.authenticated===false)teacher=false;}}if(s.status==='fulfilled'&&s.value.ok)configure(await s.value.json());else syncButton();}catch{syncButton();}finally{refreshBusy=false;}}
+ async function refresh(){if(refreshBusy)return;refreshBusy=true;try{const [s,t]=await Promise.allSettled([readBackground('/api/settings'),readBackground('/api/teacher-session')]);if(t.status==='fulfilled'){const response=t.value,type=response.headers.get('content-type')||'';if(!response.redirected&&type.toLowerCase().includes('application/json')){const result=await response.json();if(response.ok&&result?.authenticated===true)teacher=true;else if(response.status===401&&result?.authenticated===false)teacher=false;}}if(s.status==='fulfilled'&&s.value.ok)configure(await s.value.json());else syncButton();}catch{syncButton();}finally{refreshBusy=false;}}
 
  window.trackpadStudentProfile=Object.freeze({getName,getStudentId,edit,configure,refresh});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});

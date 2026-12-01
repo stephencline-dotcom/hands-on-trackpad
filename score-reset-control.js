@@ -1,4 +1,7 @@
 (() => {
+  if (window.attachScoreReset) return;
+ 'use strict';
+ const readBackground = url => window.trackpadBackgroundReads ? window.trackpadBackgroundReads.read(url) : fetch(url,{credentials:'same-origin',cache:'no-store'});
   const controls = new Map();
   let checking = false;
   let teacher = false;
@@ -6,7 +9,7 @@
     if (checking) return;
     checking = true;
     try {
-      const response = await fetch('/api/teacher-session', {credentials:'same-origin', cache:'no-store'});
+      const response = await readBackground('/api/teacher-session');
       teacher = response.ok && (await response.json()).authenticated === true;
     } catch {
       teacher = false;

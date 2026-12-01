@@ -4,6 +4,42 @@
   if(window.studentHomeButtonPolicy)return;
   // Settings/dashboard navigation remains available even on their login screen.
   if(/\/(?:admin(?:-settings)?|teacher)\.html$/i.test(location.pathname))return;
+  // Share simultaneous background GETs without changing fetch or auth state.
+  // Freeze polling and teacher heartbeats continue to use their original paths.
+  if (!window.trackpadBackgroundReads) {
+    const slots = new Map();
+    window.trackpadBackgroundReads = Object.freeze({read(url) {
+      if (!['/api/settings','/api/teacher-session'].includes(url)) {
+        return fetch(url,{credentials:'same-origin',cache:'no-store'});
+      }
+      let slot = slots.get(url);
+      if (!slot) {slot={pending:null,retryAt:0,failures:0};slots.set(url,slot);}
+      if (!slot.pending) {
+        if (Date.now()<slot.retryAt) return Promise.reject(new Error('Background check waiting to retry.'));
+        const controller=new AbortController();
+        const timeout=setTimeout(()=>controller.abort(),8000);
+        slot.pending=(async()=>{
+          try {
+            const response=await fetch(url,{credentials:'same-origin',cache:'no-store',signal:controller.signal});
+            const type=response.headers.get('content-type')||'';
+            const expectedStudentResponse=url==='/api/teacher-session'&&response.status===401;
+            if ((!response.ok&&!expectedStudentResponse)||response.redirected||!type.toLowerCase().includes('application/json')||response.headers.get('cf-mitigated')==='challenge') throw Error('Background response not confirmed.');
+            slot.failures=0;slot.retryAt=0;
+            return response;
+          } catch(error) {
+            slot.failures=Math.min(3,slot.failures+1);
+            slot.retryAt=Date.now()+Math.min(60000,15000*2**(slot.failures-1));
+            throw error;
+          } finally {clearTimeout(timeout);}
+        })();
+        const pending=slot.pending;
+        // Keep rejection handling attached; every caller gets its own response body.
+        pending.then(()=>{if(slot.pending===pending)slot.pending=null;},()=>{if(slot.pending===pending)slot.pending=null;});
+      }
+      return slot.pending.then(response=>response.clone());
+    }});
+  }
+  const readBackground = url => window.trackpadBackgroundReads.read(url);
   const KEY='studentHomeButtonEnabled',MARK='data-student-home-control';
   const controls=new Set();
   let enabled=true,teacher=false,pending=true,busy=false,stopped=false;
@@ -57,8 +93,8 @@
     busy=true;
     try{
       const [settingsResult,sessionResult]=await Promise.allSettled([
-        fetch('/api/settings',{credentials:'same-origin',cache:'no-store'}),
-        fetch('/api/teacher-session',{credentials:'same-origin',cache:'no-store'})
+        readBackground('/api/settings'),
+        readBackground('/api/teacher-session')
       ]);
       if(settingsResult.status==='fulfilled'&&settingsResult.value.ok){
         try{const settings=await settingsResult.value.json();if(typeof settings?.[KEY]==='boolean'){enabled=settings[KEY];try{localStorage.setItem(KEY,String(enabled));}catch{}}}catch{/* Preserve the last confirmed Home policy. */}
