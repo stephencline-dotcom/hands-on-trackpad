@@ -37,27 +37,33 @@
       return;
     }
 
-    const localEnabled = parseEnabled(localStorage.getItem(gameActiveKey), true);
-    if (!localEnabled) {
-      blockGameAccess();
-      return;
+    // A student's cached availability can be older than the teacher's setting.
+    // Check the current server value before redirecting; use cache on outages.
+    let enabled = true;
+    try {
+      enabled = parseEnabled(localStorage.getItem(gameActiveKey), true);
+    } catch {
+      // Storage restrictions must not prevent a server check.
     }
 
     try {
       const response = await fetch(SETTINGS_API_PATH, { cache: "no-store" });
-      if (!response.ok) {
-        return;
-      }
-
-      const settings = await response.json();
-      const remoteEnabled = parseEnabled(settings[gameActiveKey], localEnabled);
-      localStorage.setItem(gameActiveKey, String(remoteEnabled));
-
-      if (!remoteEnabled) {
-        blockGameAccess();
+      const type = response.headers.get("content-type") || "";
+      if (response.ok && !response.redirected && type.toLowerCase().includes("application/json")) {
+        const settings = await response.json();
+        enabled = parseEnabled(settings?.[gameActiveKey], enabled);
+        try {
+          localStorage.setItem(gameActiveKey, String(enabled));
+        } catch {
+          // A confirmed server value remains valid even if caching fails.
+        }
       }
     } catch {
-      // Keep local behavior when API is unavailable.
+      // Temporary failures preserve the last confirmed availability.
+    }
+
+    if (!enabled) {
+      blockGameAccess();
     }
   }
 
