@@ -406,6 +406,8 @@ const DEER_JUMP_IMPULSE = -360;
 let deerScore = 0;
 let deerMisses = 0;
 let deerGoalHits = 0;
+let deerUnlimited = false;
+try { deerUnlimited = localStorage.getItem('deerRunNoTimeLimit') === 'true'; } catch {}
 let deerTimeLeft = 0;
 
 let deerTimerAnimationId = 0;
@@ -1007,7 +1009,7 @@ function updateDeerStats() {
   }
 
   if (deerTimeDisplay) {
-    deerTimeDisplay.textContent =
+    deerTimeDisplay.textContent = deerUnlimited ? '∞' :
       String(
         Math.max(
           0,
@@ -1044,7 +1046,7 @@ function showDeerFailure(message) {
 }
 
 function stepDeerTimer(timestamp) {
-  if (!deerGameRunning) {
+  if (deerUnlimited || !deerGameRunning) {
     return;
   }
 
@@ -1600,7 +1602,31 @@ function handleDeerPointerUp(event) {
   }
 }
 
+let deerSettingsRequest = 0;
+async function refreshDeerTimeLimit() {
+  const request = ++deerSettingsRequest;
+  try {
+    const response = await fetch('/api/settings', {cache: 'no-store', credentials: 'same-origin'});
+    if (!response.ok) return;
+    const settings = await response.json();
+    if (request !== deerSettingsRequest || typeof settings.deerRunNoTimeLimit !== 'boolean') return;
+    const changed = deerUnlimited !== settings.deerRunNoTimeLimit;
+    deerUnlimited = settings.deerRunNoTimeLimit;
+    try { localStorage.setItem('deerRunNoTimeLimit', String(deerUnlimited)); } catch {}
+    if (changed) {
+      stopDeerTimer();
+      if (deerGameRunning && !deerUnlimited) {
+        deerTimerAnimationId = window.requestAnimationFrame(stepDeerTimer);
+      }
+      updateDeerStats();
+    }
+  } catch { /* Keep the most recent available setting. */ }
+}
+
+refreshDeerTimeLimit();
+
 function startDeerLevel(index) {
+  refreshDeerTimeLimit();
   currentLevelIndex =
     Math.max(
       0,
@@ -1654,11 +1680,9 @@ function startDeerLevel(index) {
     );
 
   stopDeerTimer();
-
-  deerTimerAnimationId =
-    window.requestAnimationFrame(
-      stepDeerTimer
-    );
+  if (!deerUnlimited) {
+    deerTimerAnimationId = window.requestAnimationFrame(stepDeerTimer);
+  }
 
   if (forestTreesBack) {
     forestTreesBack.classList.add(

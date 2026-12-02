@@ -262,6 +262,7 @@ const DEFAULT_SETTINGS = {
   carGameActive: true,
   jackGameActive: true,
   lightGameActive: true,
+  deerRunNoTimeLimit: false,
   lightTapStartingDifficulty: "easy",
   streetCarGameActive: true,
   dragonDodgeGameActive: true,
@@ -855,6 +856,7 @@ function loadSettings() {
         data.jackGameActive,
         DEFAULT_SETTINGS.jackGameActive
       ),
+      deerRunNoTimeLimit: parseTaskEnabled(data.deerRunNoTimeLimit, false),
       lightTapStartingDifficulty: normalizeLightTapStartingDifficulty(data.lightTapStartingDifficulty),
       lightGameActive: parseTaskEnabled(
         data.lightGameActive,
@@ -1265,6 +1267,7 @@ function saveSettings(settings) {
       settings.jackGameActive ?? existing.jackGameActive,
       DEFAULT_SETTINGS.jackGameActive
     ),
+    deerRunNoTimeLimit: parseTaskEnabled(settings.deerRunNoTimeLimit ?? existing.deerRunNoTimeLimit, false),
     lightTapStartingDifficulty: normalizeLightTapStartingDifficulty(settings.lightTapStartingDifficulty ?? existing.lightTapStartingDifficulty),
     lightGameActive: parseTaskEnabled(
       settings.lightGameActive ?? existing.lightGameActive,
