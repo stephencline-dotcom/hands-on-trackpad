@@ -640,7 +640,11 @@
 
             <article class="admin-mini-card admin-mini-card--wide">
               <h3>Light Tap Input</h3>
-              <label class="admin-task-label" for="lightTapStartingDifficulty">Starting difficulty</label>
+              <label class="admin-toggle-row" for="lightTapNoTimeLimit">
+                  <input id="lightTapNoTimeLimit" type="checkbox" />
+                  No time limit (all Light Tap levels and difficulties)
+                </label>
+                <label class="admin-task-label" for="lightTapStartingDifficulty">Starting difficulty</label>
               <select id="lightTapStartingDifficulty" class="admin-task-input">
                 <option value="easy">Easy — very slow</option>
                 <option value="medium">Medium — moderate</option>

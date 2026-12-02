@@ -623,9 +623,11 @@ function updateLives(value) {
   livesElement.textContent = String(value);
 }
 
+let lightTapUnlimited = false;
+try { lightTapUnlimited = localStorage.getItem('lightTapNoTimeLimit') === 'true'; } catch {}
 function updateTime(value) {
   arenaState.timeLeft = value;
-  timeElement.textContent = String(Math.max(0, Math.ceil(value)));
+  timeElement.textContent = lightTapUnlimited ? "∞" : String(Math.max(0, Math.ceil(value)));
 }
 
 function updateCarScore(value) {
@@ -2173,6 +2175,9 @@ async function loadAdminSettingsFromServer() {
     const settings =
       await response.json();
 
+    lightTapUnlimited = settings?.lightTapNoTimeLimit === true;
+    try { localStorage.setItem('lightTapNoTimeLimit', String(lightTapUnlimited)); } catch {}
+    updateTime(arenaState.timeLeft);
     applyLightTapStartingDifficulty(settings?.lightTapStartingDifficulty);
 
     const snapshot =
@@ -3555,9 +3560,9 @@ function step(timestamp) {
   const delta = Math.min(0.04, (timestamp - arenaState.lastTime) / 1000 || 0.016);
   arenaState.lastTime = timestamp;
 
-  updateTime(arenaState.timeLeft - delta);
+  if (!lightTapUnlimited) updateTime(arenaState.timeLeft - delta);
 
-  if (arenaState.timeLeft <= 0) {
+  if (!lightTapUnlimited && arenaState.timeLeft <= 0) {
     if (arenaState.levelHits < arenaState.levelGoal) {
       showLightTapFailureResult(`Level ${arenaState.currentLevelIndex + 1} failed: goal not reached`);
       return;
