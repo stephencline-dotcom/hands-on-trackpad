@@ -413,7 +413,8 @@ let deerTimerLastTimestamp = 0;
 
 function createDeerCrossfadeLoop(
   src,
-  overlapSeconds = 0.35
+  overlapSeconds = 0.35,
+  volume = 1
 ) {
   const tracks = [
     new Audio(src),
@@ -446,7 +447,7 @@ function createDeerCrossfadeLoop(
     tracks.forEach((track) => {
       track.pause();
       track.currentTime = 0;
-      track.volume = 1;
+      track.volume = volume;
     });
 
     activeIndex = 0;
@@ -495,10 +496,10 @@ function createDeerCrossfadeLoop(
         );
 
       current.volume =
-        1 - progress;
+        volume * (1 - progress);
 
       next.volume =
-        progress;
+        volume * progress;
 
       if (progress < 1) {
         fadeAnimationId =
@@ -511,9 +512,9 @@ function createDeerCrossfadeLoop(
 
       current.pause();
       current.currentTime = 0;
-      current.volume = 1;
+      current.volume = volume;
 
-      next.volume = 1;
+      next.volume = volume;
 
       activeIndex = nextIndex;
       crossfading = false;
@@ -585,7 +586,7 @@ function createDeerCrossfadeLoop(
       tracks[activeIndex];
 
     track.currentTime = 0;
-    track.volume = 1;
+    track.volume = volume;
 
     track.play().catch(() => {
       running = false;
@@ -601,7 +602,8 @@ function createDeerCrossfadeLoop(
 const forestAmbientSound =
   createDeerCrossfadeLoop(
     '/games/moving-sound-mini-game/sounds/forestnoise.mp3',
-    0.5
+    0.5,
+    0.15
   );
 
 const falconFlightSound =
