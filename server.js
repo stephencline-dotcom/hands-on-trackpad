@@ -347,6 +347,8 @@ const DEFAULT_SETTINGS = {
   pumpkinStudioGameActive: true,
   turkeyStudioGameActive: true,
   houseStudioGameActive: true,
+  onTheHillGentlePace: true,
+  onTheHillGameActive: true,
   wormDigGameActive: true,
   penguinDropGameActive: true,
   cookieStudioGameActive: true,
@@ -375,6 +377,8 @@ const DEFAULT_SETTINGS = {
   pumpkinStudioVoiceInstructions: true,
   turkeyStudioVoiceInstructions: false,
   houseStudioVoiceInstructions: false,
+  onTheHillAllowKeyboard: false,
+  onTheHillVoiceInstructions: false,
   wormDigVoiceInstructions: false,
   penguinDropVoiceInstructions: false,
   cookieStudioVoiceInstructions: false,
@@ -1063,6 +1067,8 @@ function loadSettings() {
       pumpkinStudioGameActive: parseTaskEnabled(data.pumpkinStudioGameActive, true),
       turkeyStudioGameActive: parseTaskEnabled(data.turkeyStudioGameActive, true),
       houseStudioGameActive: parseTaskEnabled(data.houseStudioGameActive, true),
+      onTheHillGentlePace: parseTaskEnabled(data.onTheHillGentlePace, true),
+      onTheHillGameActive: parseTaskEnabled(data.onTheHillGameActive, true),
       wormDigGameActive: parseTaskEnabled(data.wormDigGameActive, true),
       penguinDropGameActive: parseTaskEnabled(data.penguinDropGameActive, true),
       cookieStudioGameActive: parseTaskEnabled(data.cookieStudioGameActive, true),
@@ -1090,6 +1096,8 @@ function loadSettings() {
       pumpkinStudioVoiceInstructions: parseTaskEnabled(data.pumpkinStudioVoiceInstructions, true),
       turkeyStudioVoiceInstructions: parseTaskEnabled(data.turkeyStudioVoiceInstructions, false),
       houseStudioVoiceInstructions: parseTaskEnabled(data.houseStudioVoiceInstructions, false),
+      onTheHillAllowKeyboard: parseTaskEnabled(data.onTheHillAllowKeyboard, false),
+      onTheHillVoiceInstructions: parseTaskEnabled(data.onTheHillVoiceInstructions, false),
       wormDigVoiceInstructions: parseTaskEnabled(data.wormDigVoiceInstructions, false),
       penguinDropVoiceInstructions: parseTaskEnabled(data.penguinDropVoiceInstructions, false),
       cookieStudioVoiceInstructions: parseTaskEnabled(data.cookieStudioVoiceInstructions, false),
@@ -1519,6 +1527,8 @@ function saveSettings(settings) {
     pumpkinStudioGameActive: parseTaskEnabled(settings.pumpkinStudioGameActive ?? existing.pumpkinStudioGameActive, true),
     turkeyStudioGameActive: parseTaskEnabled(settings.turkeyStudioGameActive ?? existing.turkeyStudioGameActive, true),
     houseStudioGameActive: parseTaskEnabled(settings.houseStudioGameActive ?? existing.houseStudioGameActive, true),
+    onTheHillGentlePace: parseTaskEnabled(settings.onTheHillGentlePace ?? existing.onTheHillGentlePace, true),
+    onTheHillGameActive: parseTaskEnabled(settings.onTheHillGameActive ?? existing.onTheHillGameActive, true),
     wormDigGameActive: parseTaskEnabled(settings.wormDigGameActive ?? existing.wormDigGameActive, true),
     penguinDropGameActive: parseTaskEnabled(settings.penguinDropGameActive ?? existing.penguinDropGameActive, true),
     cookieStudioGameActive: parseTaskEnabled(settings.cookieStudioGameActive ?? existing.cookieStudioGameActive, true),
@@ -1547,6 +1557,8 @@ function saveSettings(settings) {
     pumpkinStudioVoiceInstructions: parseTaskEnabled(settings.pumpkinStudioVoiceInstructions ?? existing.pumpkinStudioVoiceInstructions, true),
     turkeyStudioVoiceInstructions: parseTaskEnabled(settings.turkeyStudioVoiceInstructions ?? existing.turkeyStudioVoiceInstructions, false),
     houseStudioVoiceInstructions: parseTaskEnabled(settings.houseStudioVoiceInstructions ?? existing.houseStudioVoiceInstructions, false),
+    onTheHillAllowKeyboard: parseTaskEnabled(settings.onTheHillAllowKeyboard ?? existing.onTheHillAllowKeyboard, false),
+    onTheHillVoiceInstructions: parseTaskEnabled(settings.onTheHillVoiceInstructions ?? existing.onTheHillVoiceInstructions, false),
     wormDigVoiceInstructions: parseTaskEnabled(settings.wormDigVoiceInstructions ?? existing.wormDigVoiceInstructions, false),
     penguinDropVoiceInstructions: parseTaskEnabled(settings.penguinDropVoiceInstructions ?? existing.penguinDropVoiceInstructions, false),
     cookieStudioVoiceInstructions: parseTaskEnabled(settings.cookieStudioVoiceInstructions ?? existing.cookieStudioVoiceInstructions, false),
@@ -1791,7 +1803,7 @@ function serveFile(reqPath, res) {
       // controls created later by result dialogs. Stored HTML stays untouched.
       fs.readFile(filePath, "utf8", (readErr, html) => {
         if (readErr) { res.writeHead(500); res.end("Could not load page"); return; }
-        const script = '<script src="/student-home-setting.js?v=background-read1" defer></script><script src="/score-reset-control.js?v=background-read1" defer></script><script src="/classroom-scores.js?v=background-read1" defer></script><script src="/student-profile.js?v=background-read1" defer></script>';
+        const script = '<script src="/student-home-setting.js?v=background-read1" defer></script><script src="/score-reset-control.js?v=background-read1" defer></script><script src="/classroom-scores.js?v=on-the-hill5" defer></script><script src="/student-profile.js?v=background-read1" defer></script>';
         const page = /<\/head\s*>/i.test(html)
           ? html.replace(/<\/head\s*>/i, script + "</head>")
           : html + script;
@@ -1823,7 +1835,7 @@ function balloonStore(sessionId){
  if(!balloonStores.has(sessionId))balloonStores.set(sessionId,createBalloonMazeScoreStore({supabase,dataDir:DATA_DIR,classSession:sessionId}));
  return balloonStores.get(sessionId);
 }
-const scoredGames = new Set(['worm-dig-treasure','worm-dig','penguin-drop','melon-heist','in-orbit','color-pump','hoop-hopper','car-game','deer-run','bug-meadow','haunted-street','monster-lunch','firefly-forest','sense-rescue','follow-bird-clicking','follow-bird-moving','light-tap','street-car','dragon-dodge','firefighter-rescue','martian-madness','golden-dot',...Array.from({length:4},(_,i)=>'zig-zag-trail-'+i),...Array.from({length:30},(_,i)=>'golden-dot-'+(i+1))]);
+const scoredGames = new Set(['on-the-hill','worm-dig-treasure','worm-dig','penguin-drop','melon-heist','in-orbit','color-pump','hoop-hopper','car-game','deer-run','bug-meadow','haunted-street','monster-lunch','firefly-forest','sense-rescue','follow-bird-clicking','follow-bird-moving','light-tap','street-car','dragon-dodge','firefighter-rescue','martian-madness','golden-dot',...Array.from({length:4},(_,i)=>'zig-zag-trail-'+i),...Array.from({length:30},(_,i)=>'golden-dot-'+(i+1))]);
 const server = http.createServer(async (req, res) => {
   const requestUrl = new URL(req.url, `http://${req.headers.host || "localhost"}`);
 
@@ -1931,6 +1943,12 @@ const server = http.createServer(async (req, res) => {
           const accessSettings = supabase ? await loadSettingsFromSupabase() : loadSettings();
           if (!parseTaskEnabled(accessSettings.wormDigGameActive, true)) { sendJson(res,403,{error:'This game is disabled.'}); return; }
           if (!Number.isInteger(body.score) || body.score<1 || body.score>100000) { sendJson(res,400,{error:'Invalid Worm Dig score.'}); return; }
+        }
+        /* On the Hill score availability */
+        if (gameKey === 'on-the-hill') {
+          const accessSettings = supabase ? await loadSettingsFromSupabase() : loadSettings();
+          if (!parseTaskEnabled(accessSettings.onTheHillGameActive, true)) { sendJson(res,403,{error:'This game is disabled.'}); return; }
+          if (!Number.isSafeInteger(body.score) || body.score<1 || body.score>1000000) { sendJson(res,400,{error:'Invalid On the Hill score.'}); return; }
         }
         document = await store.submit({ runId: body.runId, score: body.score, name: cleanScoreName(body.name), studentId: body.studentId });
       } else document = await store.read();
