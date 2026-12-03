@@ -32,14 +32,7 @@ function blockInput(e){
  if(!locked&&shared.freezeScreenFeatureEnabled&&shared.freezeScreenArmed&&e.pointerType!=='touch'&&performance.now()-armedAt>=650&&(e.type==='pointermove'||e.type==='pointerdown'))lock();
  if(locked){e.preventDefault();e.stopImmediatePropagation();}
 }
-let freezePageId = window.crypto?.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
-try { freezePageId=sessionStorage.getItem('trackpadFreezePageId')||freezePageId;sessionStorage.setItem('trackpadFreezePageId',freezePageId); } catch {}
-let freezePages=null, freezePagesAt=0;
-function receiptHeaders(url) {
- if(url!==STATE || teacher || teacherSession())return {};
- return {'X-Freeze-Page':freezePageId,'X-Freeze-Applied':epoch+'/'+revision+'/'+(locked && document.body.classList.contains('student-screen-frozen') && document.getElementById('studentFreezeOverlay')?.hidden===false?'locked':'open')};
-}
-async function read(url){const id=++issued,controller=new AbortController(),timeout=window.setTimeout(()=>controller.abort(),7000);try{const response=await fetch(url,{cache:'no-store',headers:receiptHeaders(url),signal:controller.signal});if(!response.ok||response.redirected)throw Error('Could not read Freeze controls.');const data=await response.json();if(typeof data?.freezeScreenFeatureEnabled!=='boolean'||typeof data?.freezeScreenArmed!=='boolean')throw Error('Unconfirmed classroom state.');applyShared(data,id);return data;}finally{window.clearTimeout(timeout);}}
+async function read(url){const id=++issued,controller=new AbortController(),timeout=window.setTimeout(()=>controller.abort(),7000);try{const response=await fetch(url,{cache:'no-store',signal:controller.signal});if(!response.ok||response.redirected)throw Error('Could not read Freeze controls.');const data=await response.json();if(typeof data?.freezeScreenFeatureEnabled!=='boolean'||typeof data?.freezeScreenArmed!=='boolean')throw Error('Unconfirmed classroom state.');applyShared(data,id);return data;}finally{window.clearTimeout(timeout);}}
 async function poll(){if(stopped||inFlight||busy||document.hidden)return;inFlight=true;try{await read(STATE);}catch{/* Keep the last confirmed classroom state while offline. */}finally{inFlight=false;}}
 async function change(url,body){
  if(busy||stopped||!teacher)return false;
@@ -56,13 +49,8 @@ function render(){
  ui.clock.classList.toggle('has-countdown',running);ui.readout.hidden=!running;ui.readout.textContent=running?timeText():'';ui.clock.title=running?'Freeze in '+timeText()+' — timer controls':'Freeze timer';ui.clock.setAttribute('aria-label',ui.clock.title);
  ui.display.textContent=running?timeText():shared.freezeScreenImmediate?'Class frozen':armed?'Freeze armed':'Ready';
  ui.start.disabled=busy||!enabled||!timerSupported;ui.cancel.disabled=busy||!authHealthy||!running;ui.release.disabled=busy||!authHealthy||(!armed&&!running);ui.logout.disabled=busy||!authHealthy;ui.minutes.disabled=ui.seconds.disabled=busy;
- const receipts=document.getElementById('teacherFreezeReceipts');
- if(receipts)receipts.textContent=!freezePages?'Waiting for student check-ins…':
-   Date.now()-freezePagesAt>12000?'Teacher connection delayed. Student counts are stale.':
-   freezePages.recent+' student tabs checking in · '+freezePages.frozen+' confirmed frozen · '+freezePages.silent+' silent (seen in last 15 min)';
- const retry=document.getElementById('teacherFreezeNow');if(retry)retry.disabled=busy||!enabled;
  ui.status.classList.toggle('is-error',!!errorText);
- ui.status.textContent=errorText||(!timerSupported?'Restart the Node server, then refresh to use the timer.':!enabled?'Enable Freeze Screen in Teacher Settings first.':shared.freezeScreenImmediate?'Time is up. Check student confirmations below.':running?'The class will freeze automatically when this reaches zero.':armed?'Freeze is armed. Use Release class when you are ready.':'Set working time, then start. Starting a timer releases the class until time is up.');
+ ui.status.textContent=errorText||(!timerSupported?'Restart the Node server, then refresh to use the timer.':!enabled?'Enable Freeze Screen in Teacher Settings first.':shared.freezeScreenImmediate?'Time is up. Student screens are frozen.':running?'The class will freeze automatically when this reaches zero.':armed?'Freeze is armed. Use Release class when you are ready.':'Set working time, then start. Starting a timer releases the class until time is up.');
 }
 function buildTeacherControls(){
  const freeze=element('button','teacherFreezeButton');freeze.type='button';freeze.className='teacher-freeze-button';freeze.addEventListener('click',()=>change(SETTINGS,{freezeScreenArmed:!shared.freezeScreenArmed}));document.body.append(freeze);
@@ -77,11 +65,7 @@ function buildTeacherControls(){
  for(const input of [minutes,seconds]){input.type='number';input.min='0';input.step='1';input.required=true;input.inputMode='numeric';}minutes.max='1440';seconds.max='59';minutes.value=String(Math.floor(saved/60));seconds.value=String(saved%60);minLabel.append(minutes);secLabel.append(seconds);fields.append(minLabel,secLabel);panel.append(fields);
  const actions=element('div');actions.className='freeze-timer-actions';const start=element('button','teacherFreezeTimerStart','Start timer'),cancel=element('button','teacherFreezeTimerCancel','Cancel timer'),release=element('button','teacherFreezeTimerRelease','Release class'),logout=element('button','teacherFreezeTimerLogout','Log out');
  for(const button of [start,cancel,release,logout]){button.type='button';actions.append(button);}panel.append(actions);
- const status=element('p','teacherFreezeTimerStatus');status.setAttribute('role','status');status.setAttribute('aria-live','polite');panel.append(status);
- const receipts=element('p','teacherFreezeReceipts');receipts.setAttribute('role','status');panel.append(receipts);
- const freezeNow=element('button','teacherFreezeNow','Freeze now');freezeNow.type='button';actions.append(freezeNow);
- freezeNow.addEventListener('click',()=>change(TIMER,{action:'freeze-now'}));
- document.body.append(panel);
+ const status=element('p','teacherFreezeTimerStatus');status.setAttribute('role','status');status.setAttribute('aria-live','polite');panel.append(status);document.body.append(panel);
  ui={freeze,clock,readout,panel,display,minutes,seconds,start,cancel,release,logout,status};
  clock.addEventListener('click',()=>{panel.hidden=!panel.hidden;clock.setAttribute('aria-expanded',String(!panel.hidden));render();if(!panel.hidden)minutes.focus();});
  close.addEventListener('click',()=>{panel.hidden=true;clock.setAttribute('aria-expanded','false');clock.focus();});
@@ -159,7 +143,7 @@ async function requestAuth(method='GET'){
   const type=response.headers.get('content-type')||'';
   if(response.redirected||response.headers.get('cf-mitigated')==='challenge'||!type.toLowerCase().includes('application/json'))throw Error('Authentication check temporarily unavailable');
   const data=await response.json();
-  if(response.ok&&data?.authenticated===true){if(method==='PUT' && data.freezePages){freezePages=data.freezePages;freezePagesAt=Date.now();}return true;}
+  if(response.ok&&data?.authenticated===true)return true;
   if(response.status===401&&(data?.authenticated===false||method==='PUT'&&data?.error==='Teacher session expired. Log in again.'))return false;
   throw Error('Authentication check temporarily unavailable');
  }finally{window.clearTimeout(timeout);}

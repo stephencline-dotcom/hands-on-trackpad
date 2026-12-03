@@ -197,27 +197,6 @@ function startFreezeDeadline(seconds) {
   scheduleFreezeDeadline();
 }
 
-// Anonymous page receipts are transient, like the live Freeze command.
-const freezePages = new Map();
-function noteFreezePage(req) {
-  const id = req.headers['x-freeze-page'];
-  if (typeof id !== 'string' || !/^[a-z0-9-]{16,64}$/i.test(id)) return;
-  if (!freezePages.has(id) && freezePages.size >= 1000) freezePages.delete(freezePages.keys().next().value);
-  freezePages.set(id, {at: Date.now(), receipt: req.headers['x-freeze-applied'] || ''});
-}
-function freezePageCounts() {
-  const state = freezeSnapshot(), now = Date.now();
-  const receipt = state.freezeStateEpoch + '/' + state.freezeStateRevision + '/locked';
-  let recent=0, frozen=0, silent=0;
-  for (const [id,page] of freezePages) {
-    if (now-page.at > 15*60000) { freezePages.delete(id); continue; }
-    if (now-page.at > 12000) { silent++; continue; }
-    recent++;
-    if (state.freezeScreenArmed && page.receipt === receipt) frozen++;
-  }
-  return {recent,frozen,silent};
-}
-
 function freezeSnapshot() {
   checkTeacherLease();
   reconcileFreezeDeadline();
@@ -388,12 +367,9 @@ const DEFAULT_SETTINGS = {
   basketFallGameActive: true,
   onTheHillGentlePace: true,
   onTheHillGameActive: true,
-  doodleRescueGameActive: true,
   wormDigGameActive: true,
-  pigPileGameActive: true,
   penguinDropGameActive: true,
   cookieStudioGameActive: true,
-  snowmanStudioGameActive: true,
   melonHeistGameActive: true,
   turkeyTrotGameActive: true,
   hoopHopperGameActive: true,
@@ -424,29 +400,22 @@ const DEFAULT_SETTINGS = {
   basketFallVoiceInstructions: false,
   onTheHillAllowKeyboard: false,
   onTheHillVoiceInstructions: false,
-  doodleRescueVoiceInstructions: false,
   wormDigVoiceInstructions: false,
-  pigPileVoiceInstructions: false,
   penguinDropVoiceInstructions: false,
   cookieStudioVoiceInstructions: false,
-  snowmanStudioVoiceInstructions: false,
   melonHeistVoiceInstructions: false,
   pumpkinStudioRequireClickAndDrag: false,
   turkeyStudioRequireClickAndDrag: false,
   houseStudioRequireClickAndDrag: false,
-  doodleRescueGentleMode: false,
-  doodleRescueUseArrowKeys: false,
   wormDigLongerWiggles: false,
   penguinDropHoldToFire: false,
   cookieStudioRequireClickAndDrag: false,
-  snowmanStudioRequireClickAndDrag: false,
   turkeyTrotMazeRequireClickAndDrag: false,
   turkeyTrotMazeDifficulty: "easy",
   pumpkinStudioMenuScrolling: false,
   turkeyStudioMenuScrolling: false,
   houseStudioMenuScrolling: false,
   cookieStudioMenuScrolling: false,
-  snowmanStudioMenuScrolling: false,
   threeLittlePigsGameActive: true,
   threeLittlePigsVoiceInstructions: true,
   threeLittlePigsRequireClickAndDrag: false,
@@ -1127,12 +1096,9 @@ function loadSettings() {
       basketFallGameActive: parseTaskEnabled(data.basketFallGameActive, true),
       onTheHillGentlePace: parseTaskEnabled(data.onTheHillGentlePace, true),
       onTheHillGameActive: parseTaskEnabled(data.onTheHillGameActive, true),
-      doodleRescueGameActive: parseTaskEnabled(data.doodleRescueGameActive, true),
       wormDigGameActive: parseTaskEnabled(data.wormDigGameActive, true),
-      pigPileGameActive: parseTaskEnabled(data.pigPileGameActive, true),
       penguinDropGameActive: parseTaskEnabled(data.penguinDropGameActive, true),
       cookieStudioGameActive: parseTaskEnabled(data.cookieStudioGameActive, true),
-      snowmanStudioGameActive: parseTaskEnabled(data.snowmanStudioGameActive, true),
       melonHeistGameActive: parseTaskEnabled(data.melonHeistGameActive, true),
       turkeyTrotGameActive: parseTaskEnabled(data.turkeyTrotGameActive, true),
       hoopHopperGameActive: parseTaskEnabled(data.hoopHopperGameActive, true),
@@ -1162,29 +1128,22 @@ function loadSettings() {
       basketFallVoiceInstructions: parseTaskEnabled(data.basketFallVoiceInstructions, false),
       onTheHillAllowKeyboard: parseTaskEnabled(data.onTheHillAllowKeyboard, false),
       onTheHillVoiceInstructions: parseTaskEnabled(data.onTheHillVoiceInstructions, false),
-      doodleRescueVoiceInstructions: parseTaskEnabled(data.doodleRescueVoiceInstructions, false),
       wormDigVoiceInstructions: parseTaskEnabled(data.wormDigVoiceInstructions, false),
-      pigPileVoiceInstructions: parseTaskEnabled(data.pigPileVoiceInstructions, false),
       penguinDropVoiceInstructions: parseTaskEnabled(data.penguinDropVoiceInstructions, false),
       cookieStudioVoiceInstructions: parseTaskEnabled(data.cookieStudioVoiceInstructions, false),
-      snowmanStudioVoiceInstructions: parseTaskEnabled(data.snowmanStudioVoiceInstructions, false),
       melonHeistVoiceInstructions: parseTaskEnabled(data.melonHeistVoiceInstructions, false),
       pumpkinStudioRequireClickAndDrag: parseTaskEnabled(data.pumpkinStudioRequireClickAndDrag, false),
       turkeyStudioRequireClickAndDrag: parseTaskEnabled(data.turkeyStudioRequireClickAndDrag, false),
       houseStudioRequireClickAndDrag: parseTaskEnabled(data.houseStudioRequireClickAndDrag, false),
-      doodleRescueGentleMode: parseTaskEnabled(data.doodleRescueGentleMode, false),
-      doodleRescueUseArrowKeys: parseTaskEnabled(data.doodleRescueUseArrowKeys, false),
       wormDigLongerWiggles: parseTaskEnabled(data.wormDigLongerWiggles, false),
       penguinDropHoldToFire: parseTaskEnabled(data.penguinDropHoldToFire, false),
       cookieStudioRequireClickAndDrag: parseTaskEnabled(data.cookieStudioRequireClickAndDrag, false),
-      snowmanStudioRequireClickAndDrag: parseTaskEnabled(data.snowmanStudioRequireClickAndDrag, false),
       turkeyTrotMazeRequireClickAndDrag: parseTaskEnabled(data.turkeyTrotMazeRequireClickAndDrag, false),
       turkeyTrotMazeDifficulty: ["easy","normal","hard","expert"].includes(data.turkeyTrotMazeDifficulty) ? data.turkeyTrotMazeDifficulty : "easy",
       pumpkinStudioMenuScrolling: parseTaskEnabled(data.pumpkinStudioMenuScrolling, false),
       turkeyStudioMenuScrolling: parseTaskEnabled(data.turkeyStudioMenuScrolling, false),
       houseStudioMenuScrolling: parseTaskEnabled(data.houseStudioMenuScrolling, false),
       cookieStudioMenuScrolling: parseTaskEnabled(data.cookieStudioMenuScrolling, false),
-      snowmanStudioMenuScrolling: parseTaskEnabled(data.snowmanStudioMenuScrolling, false),
       threeLittlePigsGameActive: parseTaskEnabled(data.threeLittlePigsGameActive, true),
       threeLittlePigsVoiceInstructions: parseTaskEnabled(data.threeLittlePigsVoiceInstructions, true),
       threeLittlePigsRequireClickAndDrag: parseTaskEnabled(data.threeLittlePigsRequireClickAndDrag, false),
@@ -1606,12 +1565,9 @@ function saveSettings(settings) {
     basketFallGameActive: parseTaskEnabled(settings.basketFallGameActive ?? existing.basketFallGameActive, true),
     onTheHillGentlePace: parseTaskEnabled(settings.onTheHillGentlePace ?? existing.onTheHillGentlePace, true),
     onTheHillGameActive: parseTaskEnabled(settings.onTheHillGameActive ?? existing.onTheHillGameActive, true),
-    doodleRescueGameActive: parseTaskEnabled(settings.doodleRescueGameActive ?? existing.doodleRescueGameActive, true),
     wormDigGameActive: parseTaskEnabled(settings.wormDigGameActive ?? existing.wormDigGameActive, true),
-    pigPileGameActive: parseTaskEnabled(settings.pigPileGameActive ?? existing.pigPileGameActive, true),
     penguinDropGameActive: parseTaskEnabled(settings.penguinDropGameActive ?? existing.penguinDropGameActive, true),
     cookieStudioGameActive: parseTaskEnabled(settings.cookieStudioGameActive ?? existing.cookieStudioGameActive, true),
-    snowmanStudioGameActive: parseTaskEnabled(settings.snowmanStudioGameActive ?? existing.snowmanStudioGameActive, true),
     melonHeistGameActive: parseTaskEnabled(settings.melonHeistGameActive ?? existing.melonHeistGameActive, true),
     turkeyTrotGameActive: parseTaskEnabled(settings.turkeyTrotGameActive ?? existing.turkeyTrotGameActive, true),
     hoopHopperGameActive: parseTaskEnabled(settings.hoopHopperGameActive ?? existing.hoopHopperGameActive, true),
@@ -1642,29 +1598,22 @@ function saveSettings(settings) {
     basketFallVoiceInstructions: parseTaskEnabled(settings.basketFallVoiceInstructions ?? existing.basketFallVoiceInstructions, false),
     onTheHillAllowKeyboard: parseTaskEnabled(settings.onTheHillAllowKeyboard ?? existing.onTheHillAllowKeyboard, false),
     onTheHillVoiceInstructions: parseTaskEnabled(settings.onTheHillVoiceInstructions ?? existing.onTheHillVoiceInstructions, false),
-    doodleRescueVoiceInstructions: parseTaskEnabled(settings.doodleRescueVoiceInstructions ?? existing.doodleRescueVoiceInstructions, false),
     wormDigVoiceInstructions: parseTaskEnabled(settings.wormDigVoiceInstructions ?? existing.wormDigVoiceInstructions, false),
-    pigPileVoiceInstructions: parseTaskEnabled(settings.pigPileVoiceInstructions ?? existing.pigPileVoiceInstructions, false),
     penguinDropVoiceInstructions: parseTaskEnabled(settings.penguinDropVoiceInstructions ?? existing.penguinDropVoiceInstructions, false),
     cookieStudioVoiceInstructions: parseTaskEnabled(settings.cookieStudioVoiceInstructions ?? existing.cookieStudioVoiceInstructions, false),
-    snowmanStudioVoiceInstructions: parseTaskEnabled(settings.snowmanStudioVoiceInstructions ?? existing.snowmanStudioVoiceInstructions, false),
     melonHeistVoiceInstructions: parseTaskEnabled(settings.melonHeistVoiceInstructions ?? existing.melonHeistVoiceInstructions, false),
     pumpkinStudioRequireClickAndDrag: parseTaskEnabled(settings.pumpkinStudioRequireClickAndDrag ?? existing.pumpkinStudioRequireClickAndDrag, false),
     turkeyStudioRequireClickAndDrag: parseTaskEnabled(settings.turkeyStudioRequireClickAndDrag ?? existing.turkeyStudioRequireClickAndDrag, false),
     houseStudioRequireClickAndDrag: parseTaskEnabled(settings.houseStudioRequireClickAndDrag ?? existing.houseStudioRequireClickAndDrag, false),
-    doodleRescueGentleMode: parseTaskEnabled(settings.doodleRescueGentleMode ?? existing.doodleRescueGentleMode, false),
-    doodleRescueUseArrowKeys: parseTaskEnabled(settings.doodleRescueUseArrowKeys ?? existing.doodleRescueUseArrowKeys, false),
     wormDigLongerWiggles: parseTaskEnabled(settings.wormDigLongerWiggles ?? existing.wormDigLongerWiggles, false),
     penguinDropHoldToFire: parseTaskEnabled(settings.penguinDropHoldToFire ?? existing.penguinDropHoldToFire, false),
     cookieStudioRequireClickAndDrag: parseTaskEnabled(settings.cookieStudioRequireClickAndDrag ?? existing.cookieStudioRequireClickAndDrag, false),
-    snowmanStudioRequireClickAndDrag: parseTaskEnabled(settings.snowmanStudioRequireClickAndDrag ?? existing.snowmanStudioRequireClickAndDrag, false),
     turkeyTrotMazeRequireClickAndDrag: parseTaskEnabled(settings.turkeyTrotMazeRequireClickAndDrag ?? existing.turkeyTrotMazeRequireClickAndDrag, false),
     turkeyTrotMazeDifficulty: ["easy","normal","hard","expert"].includes(settings.turkeyTrotMazeDifficulty ?? existing.turkeyTrotMazeDifficulty) ? (settings.turkeyTrotMazeDifficulty ?? existing.turkeyTrotMazeDifficulty) : "easy",
     pumpkinStudioMenuScrolling: parseTaskEnabled(settings.pumpkinStudioMenuScrolling ?? existing.pumpkinStudioMenuScrolling, false),
     turkeyStudioMenuScrolling: parseTaskEnabled(settings.turkeyStudioMenuScrolling ?? existing.turkeyStudioMenuScrolling, false),
     houseStudioMenuScrolling: parseTaskEnabled(settings.houseStudioMenuScrolling ?? existing.houseStudioMenuScrolling, false),
     cookieStudioMenuScrolling: parseTaskEnabled(settings.cookieStudioMenuScrolling ?? existing.cookieStudioMenuScrolling, false),
-    snowmanStudioMenuScrolling: parseTaskEnabled(settings.snowmanStudioMenuScrolling ?? existing.snowmanStudioMenuScrolling, false),
     threeLittlePigsGameActive: parseTaskEnabled(settings.threeLittlePigsGameActive ?? existing.threeLittlePigsGameActive, true),
     threeLittlePigsVoiceInstructions: parseTaskEnabled(settings.threeLittlePigsVoiceInstructions ?? existing.threeLittlePigsVoiceInstructions, true),
     threeLittlePigsRequireClickAndDrag: parseTaskEnabled(settings.threeLittlePigsRequireClickAndDrag ?? existing.threeLittlePigsRequireClickAndDrag, false),
@@ -1925,7 +1874,7 @@ function balloonStore(sessionId){
  if(!balloonStores.has(sessionId))balloonStores.set(sessionId,createBalloonMazeScoreStore({supabase,dataDir:DATA_DIR,classSession:sessionId}));
  return balloonStores.get(sessionId);
 }
-const scoredGames = new Set(['basket-fall','on-the-hill','doodle-rescue','worm-dig-treasure','worm-dig','pig-pile','penguin-drop','melon-heist','in-orbit','color-pump','hoop-hopper','car-game','deer-run','bug-meadow','haunted-street','monster-lunch','firefly-forest','sense-rescue','follow-bird-clicking','follow-bird-moving','light-tap','street-car','dragon-dodge','firefighter-rescue','martian-madness','golden-dot',...Array.from({length:4},(_,i)=>'zig-zag-trail-'+i),...Array.from({length:30},(_,i)=>'golden-dot-'+(i+1))]);
+const scoredGames = new Set(['basket-fall','on-the-hill','worm-dig-treasure','worm-dig','penguin-drop','melon-heist','in-orbit','color-pump','hoop-hopper','car-game','deer-run','bug-meadow','haunted-street','monster-lunch','firefly-forest','sense-rescue','follow-bird-clicking','follow-bird-moving','light-tap','street-car','dragon-dodge','firefighter-rescue','martian-madness','golden-dot',...Array.from({length:4},(_,i)=>'zig-zag-trail-'+i),...Array.from({length:30},(_,i)=>'golden-dot-'+(i+1))]);
 const server = http.createServer(async (req, res) => {
   const requestUrl = new URL(req.url, `http://${req.headers.host || "localhost"}`);
 
@@ -2028,24 +1977,11 @@ const server = http.createServer(async (req, res) => {
           if (!parseTaskEnabled(accessSettings.penguinDropGameActive, true)) { sendJson(res,403,{error:'This game is disabled.'}); return; }
           if (!Number.isInteger(body.score) || body.score < 1 || body.score > 86400) { sendJson(res,400,{error:'Invalid Penguin Drop time.'}); return; }
         }
-        /* Pig Pile score availability */
-        if (gameKey === 'pig-pile') {
-          const accessSettings = supabase ? await loadSettingsFromSupabase() : loadSettings();
-          if (!parseTaskEnabled(accessSettings.pigPileGameActive, true)) { sendJson(res,403,{error:'This game is disabled.'}); return; }
-          const solved=Math.floor(body.score/100),stars=body.score%100;
-          if (!Number.isInteger(body.score) || solved<1 || solved>20 || stars<solved || stars>solved*3) { sendJson(res,400,{error:'Invalid Pig Pile score.'}); return; }
-        }
         /* Worm Dig score availability */
         if (gameKey === 'worm-dig' || gameKey === 'worm-dig-treasure') {
           const accessSettings = supabase ? await loadSettingsFromSupabase() : loadSettings();
           if (!parseTaskEnabled(accessSettings.wormDigGameActive, true)) { sendJson(res,403,{error:'This game is disabled.'}); return; }
           if (!Number.isInteger(body.score) || body.score<1 || body.score>100000) { sendJson(res,400,{error:'Invalid Worm Dig score.'}); return; }
-        }
-        /* Doodle Rescue score availability */
-        if (gameKey === 'doodle-rescue') {
-          const accessSettings = supabase ? await loadSettingsFromSupabase() : loadSettings();
-          if (!parseTaskEnabled(accessSettings.doodleRescueGameActive, true)) { sendJson(res,403,{error:'This game is disabled.'}); return; }
-          if (!Number.isInteger(body.score) || body.score<1 || body.score>12999) { sendJson(res,400,{error:'Invalid Doodle Rescue score.'}); return; }
         }
         /* On the Hill score availability */
         if (gameKey === 'on-the-hill') {
@@ -2114,7 +2050,7 @@ const server = http.createServer(async (req, res) => {
         return;
       }
       renewFreezeLease(token, req);
-      sendJson(res, 200, { authenticated: true, freezePages: freezePageCounts() });
+      sendJson(res, 200, { authenticated: true });
       return;
     }
     if (req.method === "DELETE") {
@@ -2149,14 +2085,6 @@ const server = http.createServer(async (req, res) => {
     }
     try {
       const command = JSON.parse((await readRequestBody(req)) || "{}");
-      if (command?.action === "freeze-now") {
-        if (!liveClassroomState.freezeScreenFeatureEnabled) {sendJson(res,409,{error:"Enable Freeze Screen first."});return;}
-        freezeOwner=freezeTeacher;
-        renewFreezeLease(freezeOwner,req);
-        setLiveFreeze(true,true);
-        sendJson(res,200,freezeSnapshot());
-        return;
-      }
       if (command && command.action === "cancel") {
         freezeOwner = null;
         setLiveFreeze(false);
@@ -2192,8 +2120,6 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    noteFreezePage(req);
-    res.setHeader('Cache-Control','private, no-store');
     sendJson(
       res,
       200,
