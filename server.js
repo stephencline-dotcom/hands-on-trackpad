@@ -1,3 +1,6 @@
+function normalizeDeerCollisionDifficulty(value) {
+  return value === 'medium' || value === 'hard' ? value : 'easy';
+}
 function normalizeLightTapStartingDifficulty(value) {
   return ['easy', 'medium', 'hard'].includes(value) ? value : 'easy';
 }
@@ -264,6 +267,7 @@ const DEFAULT_SETTINGS = {
   lightGameActive: true,
   deerRunNoTimeLimit: false,
   lightTapNoTimeLimit: false,
+  deerRunCollisionDifficulty: "easy",
   lightTapStartingDifficulty: "easy",
   streetCarGameActive: true,
   dragonDodgeGameActive: true,
@@ -859,6 +863,7 @@ function loadSettings() {
       ),
       deerRunNoTimeLimit: parseTaskEnabled(data.deerRunNoTimeLimit, false),
       lightTapNoTimeLimit: parseTaskEnabled(data.lightTapNoTimeLimit, false),
+      deerRunCollisionDifficulty: normalizeDeerCollisionDifficulty(data.deerRunCollisionDifficulty),
       lightTapStartingDifficulty: normalizeLightTapStartingDifficulty(data.lightTapStartingDifficulty),
       lightGameActive: parseTaskEnabled(
         data.lightGameActive,
@@ -1271,6 +1276,7 @@ function saveSettings(settings) {
     ),
     deerRunNoTimeLimit: parseTaskEnabled(settings.deerRunNoTimeLimit ?? existing.deerRunNoTimeLimit, false),
     lightTapNoTimeLimit: parseTaskEnabled(settings.lightTapNoTimeLimit ?? existing.lightTapNoTimeLimit, false),
+    deerRunCollisionDifficulty: normalizeDeerCollisionDifficulty(settings.deerRunCollisionDifficulty ?? existing.deerRunCollisionDifficulty),
     lightTapStartingDifficulty: normalizeLightTapStartingDifficulty(settings.lightTapStartingDifficulty ?? existing.lightTapStartingDifficulty),
     lightGameActive: parseTaskEnabled(
       settings.lightGameActive ?? existing.lightGameActive,

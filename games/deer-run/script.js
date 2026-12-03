@@ -1214,6 +1214,16 @@ playerDeer.addEventListener('animationend', (event) => {
   }
 });
 
+function normalizeDeerCollisionDifficulty(value) {
+  return value === 'medium' || value === 'hard' ? value : 'easy';
+}
+let deerCollisionDifficulty = 'easy';
+try { deerCollisionDifficulty = normalizeDeerCollisionDifficulty(localStorage.getItem('deerRunCollisionDifficulty')); } catch {}
+function applyDeerCollisionDifficulty(value) {
+  deerCollisionDifficulty = normalizeDeerCollisionDifficulty(value);
+  try { localStorage.setItem('deerRunCollisionDifficulty', deerCollisionDifficulty); } catch {}
+}
+
 function checkForestObstacleResult(obstacle) {
   if (obstacle.resolved) {
     return;
@@ -1249,13 +1259,17 @@ function checkForestObstacleResult(obstacle) {
       verticalInset;
   }
 
+  // Inset only the collision test. The visible deer and the area used to click it stay full size.
+  const inset = deerCollisionDifficulty === 'easy' ? 0.30 : deerCollisionDifficulty === 'medium' ? 0.15 : 0;
+  const dx = deerRect.width * inset;
+  const dy = deerRect.height * inset;
   const horizontalOverlap =
-    deerRect.left < obstacleRect.right &&
-    deerRect.right > obstacleRect.left;
+    deerRect.left + dx < obstacleRect.right &&
+    deerRect.right - dx > obstacleRect.left;
 
   const verticalOverlap =
-    deerRect.top < obstacleRect.bottom &&
-    deerRect.bottom > obstacleRect.top;
+    deerRect.top + dy < obstacleRect.bottom &&
+    deerRect.bottom - dy > obstacleRect.top;
 
   if (
     horizontalOverlap &&
@@ -1609,6 +1623,8 @@ async function refreshDeerTimeLimit() {
     const response = await fetch('/api/settings', {cache: 'no-store', credentials: 'same-origin'});
     if (!response.ok) return;
     const settings = await response.json();
+    if (request !== deerSettingsRequest) return;
+    applyDeerCollisionDifficulty(settings?.deerRunCollisionDifficulty);
     if (request !== deerSettingsRequest || typeof settings.deerRunNoTimeLimit !== 'boolean') return;
     const changed = deerUnlimited !== settings.deerRunNoTimeLimit;
     deerUnlimited = settings.deerRunNoTimeLimit;

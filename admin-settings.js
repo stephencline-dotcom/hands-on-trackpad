@@ -3,6 +3,10 @@ function normalizeLightTapStartingDifficulty(value) {
 }
 const deerRunNoTimeLimitToggle = document.getElementById('deerRunNoTimeLimit');
 const lightTapNoTimeLimitToggle = document.getElementById('lightTapNoTimeLimit');
+function normalizeDeerCollisionDifficulty(value) {
+  return value === 'medium' || value === 'hard' ? value : 'easy';
+}
+const deerCollisionSelect = document.getElementById('deerRunCollisionDifficulty');
 const lightTapStartingDifficultySelect = document.getElementById('lightTapStartingDifficulty');
 const goldenDotHitsGoalInput=document.getElementById("goldenDotHitsGoal");
 const task1DurationInput = document.getElementById("task1Duration");
@@ -2560,6 +2564,7 @@ function resetDeerRunToDefaults() {
   }
 
   if (deerRunNoTimeLimitToggle) deerRunNoTimeLimitToggle.checked = false;
+  if (deerCollisionSelect) deerCollisionSelect.value = "easy";
   const defaultLevels =
     normalizeDeerRunLevels(
       DEFAULT_DEER_RUN_LEVELS
@@ -2622,6 +2627,7 @@ async function loadTask1Settings() {
   let lightGameActive = parseTaskEnabled(localStorage.getItem(LIGHT_GAME_ACTIVE_KEY), true);
   let deerRunNoTimeLimit = localStorage.getItem("deerRunNoTimeLimit") === "true";
   let lightTapNoTimeLimit = localStorage.getItem("lightTapNoTimeLimit") === "true";
+  let deerCollisionDifficulty = normalizeDeerCollisionDifficulty(localStorage.getItem("deerRunCollisionDifficulty"));
   let lightTapStartingDifficulty = normalizeLightTapStartingDifficulty(localStorage.getItem("lightTapStartingDifficulty"));
   let streetCarGameActive = parseTaskEnabled(localStorage.getItem(STREET_CAR_GAME_ACTIVE_KEY), true);
   let dragonDodgeGameActive = parseTaskEnabled(localStorage.getItem(DRAGON_DODGE_GAME_ACTIVE_KEY), true);
@@ -3160,6 +3166,7 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
       lightGameActive = parseTaskEnabled(data.lightGameActive, lightGameActive);
       deerRunNoTimeLimit = data.deerRunNoTimeLimit === true;
       lightTapNoTimeLimit = data.lightTapNoTimeLimit === true;
+      deerCollisionDifficulty = normalizeDeerCollisionDifficulty(data.deerRunCollisionDifficulty);
       lightTapStartingDifficulty = normalizeLightTapStartingDifficulty(data.lightTapStartingDifficulty);
       streetCarGameActive = parseTaskEnabled(data.streetCarGameActive, streetCarGameActive);
       dragonDodgeGameActive = parseTaskEnabled(data.dragonDodgeGameActive, dragonDodgeGameActive);
@@ -3449,6 +3456,7 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
       localStorage.setItem(LIGHT_GAME_ACTIVE_KEY, String(lightGameActive));
   localStorage.setItem("deerRunNoTimeLimit", String(deerRunNoTimeLimit));
   localStorage.setItem("lightTapNoTimeLimit", String(lightTapNoTimeLimit));
+  localStorage.setItem("deerRunCollisionDifficulty", deerCollisionDifficulty);
   localStorage.setItem("lightTapStartingDifficulty", lightTapStartingDifficulty);
       localStorage.setItem(STREET_CAR_GAME_ACTIVE_KEY, String(streetCarGameActive));
       localStorage.setItem(DRAGON_DODGE_GAME_ACTIVE_KEY, String(dragonDodgeGameActive));
@@ -3543,6 +3551,7 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
   if (lightGameActiveToggle) lightGameActiveToggle.checked = lightGameActive;
   if (deerRunNoTimeLimitToggle) deerRunNoTimeLimitToggle.checked = deerRunNoTimeLimit;
   if (lightTapNoTimeLimitToggle) lightTapNoTimeLimitToggle.checked = lightTapNoTimeLimit;
+  if (deerCollisionSelect) deerCollisionSelect.value = deerCollisionDifficulty;
   if (lightTapStartingDifficultySelect) lightTapStartingDifficultySelect.value = lightTapStartingDifficulty;
   if (streetCarGameActiveToggle) streetCarGameActiveToggle.checked = streetCarGameActive;
   if (dragonDodgeGameActiveToggle) dragonDodgeGameActiveToggle.checked = dragonDodgeGameActive;
@@ -3883,6 +3892,7 @@ async function saveTask1Settings() {
   const lightGameActive = Boolean(lightGameActiveToggle && lightGameActiveToggle.checked);
   const deerRunNoTimeLimit = Boolean(deerRunNoTimeLimitToggle?.checked);
   const lightTapNoTimeLimit = Boolean(lightTapNoTimeLimitToggle?.checked);
+  const deerCollisionDifficulty = normalizeDeerCollisionDifficulty(deerCollisionSelect?.value);
   const lightTapStartingDifficulty = normalizeLightTapStartingDifficulty(lightTapStartingDifficultySelect?.value);
   const streetCarGameActive = Boolean(streetCarGameActiveToggle && streetCarGameActiveToggle.checked);
   const dragonDodgeGameActive = Boolean(dragonDodgeGameActiveToggle && dragonDodgeGameActiveToggle.checked);
@@ -4456,6 +4466,7 @@ async function saveTask1Settings() {
   localStorage.setItem(LIGHT_GAME_ACTIVE_KEY, String(lightGameActive));
   localStorage.setItem("deerRunNoTimeLimit", String(deerRunNoTimeLimit));
   localStorage.setItem("lightTapNoTimeLimit", String(lightTapNoTimeLimit));
+  localStorage.setItem("deerRunCollisionDifficulty", deerCollisionDifficulty);
   localStorage.setItem("lightTapStartingDifficulty", lightTapStartingDifficulty);
   localStorage.setItem(STREET_CAR_GAME_ACTIVE_KEY, String(streetCarGameActive));
   localStorage.setItem(DRAGON_DODGE_GAME_ACTIVE_KEY, String(dragonDodgeGameActive));
@@ -4666,6 +4677,7 @@ async function saveTask1Settings() {
         lightGameActive,
         deerRunNoTimeLimit,
         lightTapNoTimeLimit,
+        deerRunCollisionDifficulty: deerCollisionDifficulty,
         lightTapStartingDifficulty,
         streetCarGameActive,
         dragonDodgeGameActive,
@@ -5056,6 +5068,7 @@ const allToggles = [
   lightGameActiveToggle,
   deerRunNoTimeLimitToggle,
   lightTapNoTimeLimitToggle,
+  deerCollisionSelect,
   lightTapStartingDifficultySelect,
   streetCarGameActiveToggle,
   dragonDodgeGameActiveToggle,
