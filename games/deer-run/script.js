@@ -1619,11 +1619,29 @@ function handleDeerPointerUp(event) {
 let deerSettingsRequest = 0;
 async function refreshDeerTimeLimit() {
   const request = ++deerSettingsRequest;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
   try {
-    const response = await fetch('/api/settings', {cache: 'no-store', credentials: 'same-origin'});
+    const response = await fetch('/api/settings?confirmed=1', {cache: 'no-store', credentials: 'same-origin', signal: controller.signal});
     if (!response.ok) return;
     const settings = await response.json();
     if (request !== deerSettingsRequest) return;
+    const savedLevels = settings.deerRunLevels ?? settings.movingSoundSettings?.deerRunLevels;
+    if (Array.isArray(savedLevels) && savedLevels.length === DEFAULT_DEER_RUN_LEVELS.length) {
+      deerLevels = DEFAULT_DEER_RUN_LEVELS.map((defaults, index) =>
+        normalizeDeerRunLevel(savedLevels[index], defaults));
+      try {
+        const cache = JSON.parse(localStorage.getItem(DEER_RUN_ADMIN_SETTINGS_KEY) || '{}');
+        localStorage.setItem(DEER_RUN_ADMIN_SETTINGS_KEY, JSON.stringify({...cache, deerRunLevels: deerLevels}));
+      } catch {}
+      if (!deerGameRunning) {
+        deerTimeLeft = getCurrentDeerLevel().timeLimit;
+        updateDeerStats();
+      }
+    }
+    if (typeof settings.deerRunRequireClickAndDrag === 'boolean') {
+      try { localStorage.setItem(DEER_RUN_REQUIRE_CLICK_AND_DRAG_KEY, String(settings.deerRunRequireClickAndDrag)); } catch {}
+    }
     applyDeerCollisionDifficulty(settings?.deerRunCollisionDifficulty);
     if (request !== deerSettingsRequest || typeof settings.deerRunNoTimeLimit !== 'boolean') return;
     const changed = deerUnlimited !== settings.deerRunNoTimeLimit;
@@ -1636,13 +1654,17 @@ async function refreshDeerTimeLimit() {
       }
       updateDeerStats();
     }
-  } catch { /* Keep the most recent available setting. */ }
+  } catch { /* Keep the most recent available setting. */ } finally { clearTimeout(timeout); }
 }
 
 refreshDeerTimeLimit();
 
-function startDeerLevel(index) {
-  refreshDeerTimeLimit();
+let deerStartRequest = 0;
+async function startDeerLevel(index) {
+  const sequence = ++deerStartRequest;
+  const previousIndex = currentLevelIndex;
+  await refreshDeerTimeLimit();
+  if (sequence !== deerStartRequest || previousIndex !== currentLevelIndex || isDeerInputBlocked()) return;
   currentLevelIndex =
     Math.max(
       0,

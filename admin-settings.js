@@ -1514,6 +1514,12 @@ function normalizeMonsterLunchLevels(levels) {
   );
 }
 
+function parseDeerSpawnDelay(value, min, max, fallback) {
+  if (value == null || String(value).trim() === '') return fallback;
+  const seconds = Number(value);
+  return Number.isFinite(seconds) ? Math.min(max, Math.max(min, seconds)) : fallback;
+}
+
 function normalizeDeerRunLevels(levels) {
   return normalizeLevelArray(
     levels,
@@ -1538,14 +1544,14 @@ function normalizeDeerRunLevels(levels) {
         defaults.missesAllowed
       ),
 
-      spawnDelayMin: parseLightTapLevelValue(
+      spawnDelayMin: parseDeerSpawnDelay(
         level.spawnDelayMin,
         0.5,
         10,
         defaults.spawnDelayMin
       ),
 
-      spawnDelayMax: parseLightTapLevelValue(
+      spawnDelayMax: parseDeerSpawnDelay(
         level.spawnDelayMax,
         0.5,
         10,
@@ -2596,6 +2602,7 @@ function resetDeerRunToDefaults() {
   );
 }
 
+let classroomSettingsLoaded = false;
 async function loadTask1Settings() {
   let task1Seconds = parseTask1Seconds(localStorage.getItem(TASK1_STORAGE_KEY));
   let task1Enabled = parseTaskEnabled(localStorage.getItem(TASK1_ENABLED_KEY), true);
@@ -2974,7 +2981,7 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
   );
 
   try {
-    const response = await fetch(SETTINGS_API_PATH, { cache: "no-store" });
+    const response = await fetch(SETTINGS_API_PATH + "?confirmed=1", { cache: "no-store" });
     if (response.ok) {
       const data = await response.json();
 
@@ -2999,6 +3006,17 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
             data.movingSoundSettings
           )
         );
+      }
+
+      classroomSettingsLoaded = true;
+      const savedDeerLevels = data.deerRunLevels ?? data.movingSoundSettings?.deerRunLevels;
+      if (Array.isArray(savedDeerLevels) && savedDeerLevels.length === 4) {
+        deerRunLevels = normalizeDeerRunLevels(savedDeerLevels);
+        saveStoredDeerRunLevels(deerRunLevels);
+      }
+      if (typeof data.deerRunRequireClickAndDrag === 'boolean') {
+        deerRunRequireClickAndDrag = data.deerRunRequireClickAndDrag;
+        localStorage.setItem(DEER_RUN_REQUIRE_CLICK_AND_DRAG_KEY, String(deerRunRequireClickAndDrag));
       }
 
       task1Seconds = parseTask1Seconds(data.task1RequiredSeconds);
@@ -3855,6 +3873,10 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
 }
 
 async function saveTask1Settings() {
+  if (!classroomSettingsLoaded) {
+    showSavedMessage("Classroom settings have not loaded. Refresh Teacher Settings before saving.");
+    return;
+  }
   const safeTask1Seconds = parseTask1Seconds(task1DurationInput.value);
   const task1Enabled = Boolean(task1EnabledToggle.checked);
   const safeTask2Clicks = parseTask2Clicks(task2ClicksInput.value);
@@ -4735,6 +4757,8 @@ async function saveTask1Settings() {
         monsterLunchGameActive,
         monsterLunchLevels,
         deerRunGameActive,
+        deerRunLevels,
+        deerRunRequireClickAndDrag,
         hauntedStreetGameActive,
         clambakeAdventureGameActive,
         clambakeAdventureDifficulty,

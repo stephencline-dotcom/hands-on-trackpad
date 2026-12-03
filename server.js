@@ -876,6 +876,8 @@ function loadSettings() {
         data.jackGameActive,
         DEFAULT_SETTINGS.jackGameActive
       ),
+      deerRunLevels: data.deerRunLevels ?? data.movingSoundSettings?.deerRunLevels,
+      deerRunRequireClickAndDrag: parseTaskEnabled(data.deerRunRequireClickAndDrag, false),
       deerRunNoTimeLimit: parseTaskEnabled(data.deerRunNoTimeLimit, false),
       lightTapNoTimeLimit: parseTaskEnabled(data.lightTapNoTimeLimit, false),
       deerRunCollisionDifficulty: normalizeDeerCollisionDifficulty(data.deerRunCollisionDifficulty),
@@ -1293,6 +1295,8 @@ function saveSettings(settings) {
       settings.jackGameActive ?? existing.jackGameActive,
       DEFAULT_SETTINGS.jackGameActive
     ),
+    deerRunLevels: settings.deerRunLevels ?? settings.movingSoundSettings?.deerRunLevels ?? existing.deerRunLevels,
+    deerRunRequireClickAndDrag: parseTaskEnabled(settings.deerRunRequireClickAndDrag ?? existing.deerRunRequireClickAndDrag, false),
     deerRunNoTimeLimit: parseTaskEnabled(settings.deerRunNoTimeLimit ?? existing.deerRunNoTimeLimit, false),
     lightTapNoTimeLimit: parseTaskEnabled(settings.lightTapNoTimeLimit ?? existing.lightTapNoTimeLimit, false),
     deerRunCollisionDifficulty: normalizeDeerCollisionDifficulty(settings.deerRunCollisionDifficulty ?? existing.deerRunCollisionDifficulty),
@@ -2147,6 +2151,7 @@ const server = http.createServer(async (req, res) => {
             ? {
                 ...localSettings,
                 ...remoteSettings,
+                deerRunLevels: remoteSettings.deerRunLevels ?? remoteSettings.movingSoundSettings?.deerRunLevels ?? localSettings.deerRunLevels,
               }
             : localSettings;
 
@@ -2176,6 +2181,10 @@ const server = http.createServer(async (req, res) => {
          * transitioning to persistent
          * storage.
          */
+        if (requestUrl.searchParams.get("confirmed") === "1") {
+          sendJson(res, 503, {error:"Classroom settings temporarily unavailable."});
+          return;
+        }
         const fallbackSettings =
           loadSettings();
 
@@ -2271,6 +2280,8 @@ const server = http.createServer(async (req, res) => {
           saveSettings({
             ...currentPersistentSettings,
             ...parsed,
+            deerRunLevels: parsed.deerRunLevels ?? currentPersistentSettings.deerRunLevels ??
+              parsed.movingSoundSettings?.deerRunLevels ?? currentPersistentSettings.movingSoundSettings?.deerRunLevels,
           });
 
         applyFreezeFeature(normalized.freezeScreenFeatureEnabled);
