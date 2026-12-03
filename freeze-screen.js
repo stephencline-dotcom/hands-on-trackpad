@@ -247,19 +247,16 @@ async function initialize(){
 
  startAuthRetry();
 
- document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden){
-   render();
-   poll();
-   verifyTeacher();
-  }
- });
-
- window.addEventListener('focus',()=>{
+ function reconnectFreeze() {
+  if(document.hidden || stopped)return;
   render();
   poll();
-  verifyTeacher();
- });
+  if(teacher) heartbeatTick();
+  else verifyTeacher();
+ }
+ document.addEventListener('visibilitychange',reconnectFreeze);
+ window.addEventListener('focus',reconnectFreeze);
+ window.addEventListener('online',reconnectFreeze);
 
  window.addEventListener('pageshow',()=>{
   startAuthRetry();

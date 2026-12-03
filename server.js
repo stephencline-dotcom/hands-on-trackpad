@@ -66,6 +66,8 @@ const teacherSessionStore = supabase
   ? createTeacherSessionStore({ supabase })
   : null;
 let freezeOwner = null;
+// A teacher-started timer can finish while the teacher tab is in the background.
+let timerOwnerGraceUntil = 0;
 function cookieToken(req) {
   const raw = (req.headers.cookie || "").split(";").map(x => x.trim()).find(x => x.startsWith(TEACHER_COOKIE + "="));
   return raw ? raw.slice(TEACHER_COOKIE.length + 1) : "";
@@ -125,7 +127,7 @@ function clearTeacherCookie(res) {
 function checkTeacherLease() {
   if (freezeOwner) {
     const session = teacherSessions.get(freezeOwner);
-    if (!session || Date.now() > session.expiresAt || Date.now() > session.freezeLeaseAt) {
+    if (!session || Date.now() > session.expiresAt || Date.now() > Math.max(session.freezeLeaseAt, timerOwnerGraceUntil)) {
       freezeOwner = null;
       setLiveFreeze(false);
     }
@@ -146,6 +148,7 @@ function clearFreezeDeadline() {
 }
 
 function setLiveFreeze(armed, immediate = false) {
+  timerOwnerGraceUntil = 0;
   clearFreezeDeadline();
   liveClassroomState.freezeScreenArmed = Boolean(armed);
   liveClassroomState.freezeScreenImmediate = Boolean(armed && immediate);
@@ -162,7 +165,13 @@ function applyFreezeFeature(enabled) {
 
 function reconcileFreezeDeadline() {
   if (liveClassroomState.freezeTimerEndsAt !== null && Date.now() >= liveClassroomState.freezeTimerEndsAt) {
+    const graceUntil = timerOwnerGraceUntil;
+    if (Date.now() > graceUntil) {
+      checkTeacherLease();
+      if (liveClassroomState.freezeTimerEndsAt === null) return;
+    }
     setLiveFreeze(liveClassroomState.freezeScreenFeatureEnabled, liveClassroomState.freezeScreenFeatureEnabled);
+    if (liveClassroomState.freezeScreenArmed) timerOwnerGraceUntil = graceUntil;
   }
 }
 
@@ -183,6 +192,8 @@ function scheduleFreezeDeadline() {
 function startFreezeDeadline(seconds) {
   setLiveFreeze(false);
   liveClassroomState.freezeTimerEndsAt = Date.now() + seconds * 1000;
+  // Release an unattended class one minute after the deadline unless the teacher reconnects.
+  timerOwnerGraceUntil = liveClassroomState.freezeTimerEndsAt + 60000;
   scheduleFreezeDeadline();
 }
 
