@@ -4,22 +4,34 @@ const ROW='hands-on-trackpad-balloon-maze-times-v1';
 const invalid=()=>Object.assign(new Error('Invalid Balloon Maze result'),{status:400});
 const cleanName=v=>typeof v==='string'?v.replace(/[\x00-\x1f\x7f]/g,' ').replace(/\s+/g,' ').trim().slice(0,40):'';
 function validate(v){
- if(!v||typeof v!=='object'||typeof v.studentId!=='string'||!/^[a-zA-Z0-9_-]{16,100}$/.test(v.studentId)||typeof v.runId!=='string'||!/^[a-zA-Z0-9_-]{16,100}$/.test(v.runId)||!Number.isInteger(v.level)||v.level<1||v.level>30||!Number.isInteger(v.timeMs)||v.timeMs<100||v.timeMs>3600000)throw invalid();
+ if(!v||typeof v!=='object'||typeof v.studentId!=='string'||!/^[a-zA-Z0-9_-]{16,100}$/.test(v.studentId)||typeof v.runId!=='string'||!/^[a-zA-Z0-9_-]{16,100}$/.test(v.runId)||!Number.isInteger(v.level)||v.level<1||v.level>30||!Number.isInteger(v.timeMs)||v.timeMs<100||v.timeMs>3600000||!Number.isInteger(v.attempts)||v.attempts<1||v.attempts>100000)throw invalid();
  const name=cleanName(v.name);if(!name||typeof v.sessionId!=='string'||v.sessionId.length>100)throw invalid();
- return {studentId:v.studentId,runId:v.runId,level:v.level,timeMs:v.timeMs,name,sessionId:v.sessionId};
+ return {studentId:v.studentId,runId:v.runId,level:v.level,timeMs:v.timeMs,attempts:v.attempts,name,sessionId:v.sessionId};
 }
 function fresh(){return {revision:crypto.randomUUID(),sessionId:crypto.randomUUID(),students:{}};}
 function normalize(raw){if(!raw||typeof raw.revision!=='string'||!raw.students||typeof raw.students!=='object'||Array.isArray(raw.students))throw Error('Score document invalid');return {...raw,sessionId:typeof raw.sessionId==='string'?raw.sessionId:'legacy-'+raw.revision};}
 function apply(doc,r){
  if(r.sessionId!==doc.sessionId)throw Object.assign(new Error('Class session changed'),{status:409});
  if(r.rename){const prev=doc.students[r.studentId];if(!prev||prev.name===r.name)return doc;return {...doc,revision:crypto.randomUUID(),students:{...doc.students,[r.studentId]:{...prev,name:r.name}}};}
- const prev=doc.students[r.studentId]||{name:r.name,times:Array(30).fill(null)};
+ const prev=doc.students[r.studentId]||{name:r.name,times:Array(30).fill(null),attempts:Array(30).fill(null)};
  const times=Array.from({length:30},(_,i)=>{const n=prev.times?.[i];return Number.isInteger(n)&&n>=100&&n<=3600000?n:null;});
- const old=times[r.level-1];if(old===null||r.timeMs<old)times[r.level-1]=r.timeMs;
- if(old===times[r.level-1]&&prev.name===r.name)return doc;
- return {...doc,revision:crypto.randomUUID(),students:{...doc.students,[r.studentId]:{name:r.name,times}}};
+ const attempts=Array.from({length:30},(_,i)=>{const n=prev.attempts?.[i];return Number.isInteger(n)&&n>=1&&n<=100000?n:null;});
+ const i=r.level-1,old=times[i],oldAttempts=attempts[i];
+ // Keep the best attempt count for each completed level; time breaks ties.
+ if(old===null||oldAttempts===null||r.attempts<oldAttempts||(r.attempts===oldAttempts&&r.timeMs<old)){
+   times[i]=r.timeMs;attempts[i]=r.attempts;
+ }
+ if(old===times[i]&&oldAttempts===attempts[i]&&prev.name===r.name)return doc;
+ return {...doc,revision:crypto.randomUUID(),students:{...doc.students,[r.studentId]:{name:r.name,times,attempts}}};
 }
-function leaderboard(doc){return Object.entries(doc.students).map(([id,v])=>{const times=Array.isArray(v.times)?v.times:[];const good=times.filter(x=>Number.isInteger(x)&&x>=100&&x<=3600000);return {id,name:cleanName(v.name)||'Student',levels:good.length,totalMs:good.reduce((a,b)=>a+b,0)};}).filter(v=>v.levels>0).sort((a,b)=>b.levels-a.levels||a.totalMs-b.totalMs||a.name.localeCompare(b.name)||a.id.localeCompare(b.id)).slice(0,3).map(({name,levels,totalMs})=>({name,levels,totalMs}));}
+function leaderboard(doc){return Object.entries(doc.students).map(([id,v])=>{
+ const times=Array.isArray(v.times)?v.times:[];
+ const completed=times.map((t,i)=>Number.isInteger(t)&&t>=100&&t<=3600000?i:-1).filter(i=>i>=0);
+ const level=completed.length?Math.max(...completed)+1:0;
+ const counts=completed.map(i=>v.attempts?.[i]);
+ const known=counts.every(n=>Number.isInteger(n)&&n>=1&&n<=100000);
+ return {id,name:cleanName(v.name)||'Student',levels:level,attempts:known?counts.reduce((a,b)=>a+b,0):null,totalMs:completed.reduce((sum,i)=>sum+times[i],0)};
+ }).filter(v=>v.levels>0).sort((a,b)=>b.levels-a.levels||((a.attempts??Infinity)-(b.attempts??Infinity))||a.totalMs-b.totalMs||a.name.localeCompare(b.name)||a.id.localeCompare(b.id)).slice(0,3).map(({name,levels,attempts,totalMs})=>({name,levels,attempts,totalMs}));}
 function createBalloonMazeScoreStore({supabase=null,dataDir,classSession="legacy"}){
  if(classSession!=="legacy"&&!/^[A-Za-z0-9_-]{16,100}$/.test(classSession))throw Error("Invalid class session");
  const rowId=classSession==="legacy"?ROW:ROW+"-class-"+classSession;

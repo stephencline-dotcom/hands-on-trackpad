@@ -3,7 +3,7 @@ const KEY='balloon-maze-leaderboard-outbox-v1',ID='balloon-maze-stable-student-i
 const uuid=()=>window.crypto?.randomUUID?.()||Date.now().toString(36)+'_'+Math.random().toString(36).slice(2)+'_'+Math.random().toString(36).slice(2);
 function identity(){let id=localStorage.getItem(ID);if(!id){id=uuid();localStorage.setItem(ID,id);}return id;}
 function name(){return (window.trackpadStudentProfile?.getName?.()||localStorage.getItem('moving-sound-student-name-v1')||'').trim().slice(0,40);}
-let outbox=[];try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(v))outbox=v.filter(x=>x&&Number.isInteger(x.level)&&Number.isInteger(x.timeMs)).slice(-100);}catch{}
+let outbox=[];try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(v))outbox=v.filter(x=>x&&Number.isInteger(x.level)&&Number.isInteger(x.timeMs)&&Number.isInteger(x.attempts)&&x.attempts>=1).slice(-100);}catch{}
 let busy=false,board=null,rows=[],visible=false,sessionId=null,classSession=null;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(outbox));}catch{}}
 function format(ms){
@@ -34,13 +34,13 @@ function render(){
     student.textContent=v?(v.name||'Player'):'Waiting for player';
 
     const levels=document.createElement('small');
-    levels.textContent=v?`${v.levels}/30 levels completed`:'No score yet';
+    levels.textContent=v?`Level ${v.levels}/30 completed`:'No score yet';
 
     details.append(student,levels);
 
     const time=document.createElement('span');
     time.className='bm-rank-time';
-    time.textContent=v?format(v.totalMs):'--:--.-';
+    time.textContent=v?(Number.isInteger(v.attempts)?`${v.attempts} attempts`:'Attempts unavailable'):'--';
 
     li.append(rank,details,time);
     list.append(li);
@@ -53,7 +53,7 @@ async function refresh(){
   if(!response.ok)throw Error('Leaderboard unavailable');
   const data=await response.json();
   if(typeof data.sessionId!=='string'||typeof data.classSession!=='string')throw Error('Class session unavailable');
-  classSession=data.classSession;
+  classSession=data.classSession;window.dispatchEvent(new CustomEvent('balloonMazeClassSession',{detail:classSession}));
   const changed=sessionId!==data.sessionId;
   sessionId=data.sessionId;
   // Old pending submissions must never cross into a new class session.
@@ -73,9 +73,9 @@ async function refresh(){
  }catch{/* Retain only current-session pending results for retry. */}
  finally{busy=false;}
 }
-function record(level,timeMs){const studentName=name();if(!studentName||!sessionId||!Number.isInteger(level)||level<1||level>30||!Number.isInteger(timeMs)||timeMs<100||timeMs>3600000){refresh();return false;}
- const item={studentId:identity(),name:studentName,level,timeMs,runId:uuid(),sessionId,classSession};outbox.push(item);outbox=outbox.slice(-100);persist();refresh();return true;}
-function init(){const host=document.querySelector('main');if(!host)return;board=document.createElement('section');board.className='bm-leaderboard';board.setAttribute('aria-label','Balloon Maze classroom top three');const h=document.createElement('h2');h.textContent='Classroom Top 3';const sub=document.createElement('p');sub.textContent='Most levels, then fastest total time';const ol=document.createElement('ol');board.append(h,sub,ol);const hud=host.querySelector('.hud');
+function record(level,timeMs,attempts){const studentName=name();if(!studentName||!sessionId||!Number.isInteger(level)||level<1||level>30||!Number.isInteger(timeMs)||timeMs<100||timeMs>3600000||!Number.isInteger(attempts)||attempts<1||attempts>100000){refresh();return false;}
+ const item={studentId:identity(),name:studentName,level,timeMs,attempts,runId:uuid(),sessionId,classSession};outbox.push(item);outbox=outbox.slice(-100);persist();refresh();return true;}
+function init(){const host=document.querySelector('main');if(!host)return;board=document.createElement('section');board.className='bm-leaderboard';board.setAttribute('aria-label','Balloon Maze classroom top three');const h=document.createElement('h2');h.textContent='Classroom Top 3';const sub=document.createElement('p');sub.textContent='Highest level, then fewest attempts, then time';const ol=document.createElement('ol');board.append(h,sub,ol);const hud=host.querySelector('.hud');
 if(hud)hud.insertAdjacentElement('afterend',board);
 else host.append(board);
 board.hidden=true;render();refresh();}

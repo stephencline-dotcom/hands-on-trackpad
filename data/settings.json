@@ -1,50 +1,101 @@
 {
-  "homeCardOrder": [],
-  "task1RequiredSeconds": 15,
+  "homeCardOrder": [
+    "fullscreenGameActive",
+    "followBirdGameActive",
+    "lightGameActive",
+    "johnnyAppleseedGameActive",
+    "deerRunGameActive",
+    "threeLittlePigsGameActive",
+    "turkeyTrotGameActive",
+    "turkeyStudioGameActive",
+    "chickenLittleGameActive",
+    "bugMeadowGameActive",
+    "monsterLunchGameActive",
+    "hauntedStreetGameActive",
+    "farmyardHelpersGameActive",
+    "harvestHeroesGameActive",
+    "mazeGameActive",
+    "senseBuilderGameActive",
+    "pumpkinStudioGameActive",
+    "jackGameActive",
+    "clambakeAdventureGameActive",
+    "tortoisePuzzleGameActive",
+    "sheepRoundupGameActive",
+    "carGameActive",
+    "streetCarGameActive",
+    "dragonDodgeGameActive",
+    "firefighterRescueGameActive",
+    "martianMadnessGameActive",
+    "fireflyForestGameActive",
+    "riverTrailGameActive",
+    "cookieStudioGameActive",
+    "houseStudioGameActive",
+    "tractorJobCrewGameActive",
+    "hoopHopperGameActive",
+    "goldenDotGameActive",
+    "zigZagGameActive",
+    "melonHeistGameActive",
+    "colorPumpGameActive",
+    "frogsFindThePathGameActive",
+    "blackHoleGameActive",
+    "inOrbitGameActive",
+    "balloonMazeGameActive",
+    "wormDigGameActive",
+    "penguinDropGameActive",
+    "doodleRescueGameActive",
+    "onTheHillGameActive",
+    "pigPileGameActive",
+    "snowmanStudioGameActive"
+  ],
+  "task1RequiredSeconds": 12,
   "task1Enabled": true,
-  "task2RequiredClicks": 20,
-  "task2Enabled": true,
-  "task3RequiredDragSeconds": 25,
-  "task3Enabled": true,
-  "task4RequiredScrollSeconds": 30,
-  "task4Enabled": true,
+  "task2RequiredClicks": 15,
+  "task2Enabled": false,
+  "task3RequiredDragSeconds": 15,
+  "task3Enabled": false,
+  "task4RequiredScrollSeconds": 10,
+  "task4Enabled": false,
   "fullscreenRequireClickAndDrag": false,
   "mazeRequireClickAndDrag": false,
   "carRequireClickAndDrag": false,
   "jackRequireClickAndDrag": false,
   "teacherSkipLevelEnabled": true,
-  "studentHomeButtonEnabled": true,
-  "studentNameEntryEnabled": true,
-  "hoopHopperShowScoreNames": true,
-  "hoopHopperShowTopScores": true,
+  "studentHomeButtonEnabled": false,
+  "studentNameEntryEnabled": false,
+  "hoopHopperShowScoreNames": false,
+  "hoopHopperShowTopScores": false,
   "freezeScreenFeatureEnabled": true,
   "freezeScreenArmed": true,
-  "fullscreenGameActive": true,
-  "mazeGameActive": true,
-  "carGameActive": true,
-  "jackGameActive": true,
+  "fullscreenGameActive": false,
+  "mazeGameActive": false,
+  "carGameActive": false,
+  "jackGameActive": false,
+  "deerRunNoTimeLimit": true,
+  "lightTapNoTimeLimit": true,
+  "deerRunCollisionDifficulty": "easy",
+  "lightTapStartingDifficulty": "easy",
   "lightGameActive": true,
-  "streetCarGameActive": true,
-  "dragonDodgeGameActive": true,
-  "firefighterRescueGameActive": true,
-  "martianMadnessGameActive": true,
-  "hauntedStreetGameActive": true,
+  "streetCarGameActive": false,
+  "dragonDodgeGameActive": false,
+  "firefighterRescueGameActive": false,
+  "martianMadnessGameActive": false,
+  "hauntedStreetGameActive": false,
   "hauntedStreetRequireClickAndDrag": false,
   "hauntedStreetClickToThrow": false,
   "hauntedStreetSoundEnabled": true,
   "hauntedStreetLevelSpeeds": [
-    55,
-    66,
-    79,
-    94,
-    112
+    50,
+    40,
+    50,
+    60,
+    80
   ],
   "hauntedStreetLevelMaximums": [
-    3,
-    4,
-    4,
     5,
-    6
+    2,
+    4,
+    6,
+    8
   ],
   "hauntedStreetLevelThrowIntervals": [
     650,
@@ -61,36 +112,36 @@
     520
   ],
   "hauntedStreetLevelGoals": [
-    7,
+    5,
+    8,
     10,
-    13,
-    17,
-    22
+    10,
+    15
   ],
-  "bugMeadowGameActive": true,
-  "senseBuilderGameActive": true,
+  "bugMeadowGameActive": false,
+  "senseBuilderGameActive": false,
   "senseBuilderRequireClickAndDrag": false,
   "senseBuilderLevels": [
-    true,
     false,
-    true,
-    false
-  ],
-  "tractorJobCrewLevels": [
-    true,
-    true,
-    true,
+    false,
     true,
     true
   ],
-  "tractorJobCrewGameActive": true,
+  "tractorJobCrewLevels": [
+    true,
+    false,
+    false,
+    false,
+    false
+  ],
+  "tractorJobCrewGameActive": false,
   "johnnyAppleseedGameActive": true,
-  "chickenLittleGameActive": true,
-  "tortoisePuzzleAdventureLength": "long",
-  "tortoisePuzzleVoiceInstructions": false,
-  "tortoisePuzzleGameActive": true,
-  "clambakeAdventureGameActive": true,
-  "clambakeAdventureDifficulty": "easy",
+  "chickenLittleGameActive": false,
+  "tortoisePuzzleAdventureLength": "medium",
+  "tortoisePuzzleVoiceInstructions": true,
+  "tortoisePuzzleGameActive": false,
+  "clambakeAdventureGameActive": false,
+  "clambakeAdventureDifficulty": "normal",
   "clambakeAdventureLevels": [
     true,
     true,
@@ -108,10 +159,10 @@
     true
   ],
   "chickenLittleLevelTimes": [
-    20,
-    45,
-    20,
-    45
+    40,
+    40,
+    40,
+    40
   ],
   "chickenLittleLevelSpeeds": [
     100,
@@ -122,29 +173,29 @@
   "chickenLittleLevelHits": [
     3,
     3,
-    3,
-    3
+    4,
+    6
   ],
-  "fireflyForestGameActive": true,
-  "followBirdGameActive": true,
+  "fireflyForestGameActive": false,
+  "followBirdGameActive": false,
   "followBirdClickingEnabled": false,
-  "monsterLunchGameActive": true,
+  "monsterLunchGameActive": false,
   "deerRunGameActive": true,
   "monsterLunchLevels": [
     {
       "goal": 5,
-      "missesAllowed": 3,
+      "missesAllowed": 4,
       "choiceCount": 3,
       "foodSize": 118,
       "timeLimitEnabled": false,
-      "timeLimit": 35,
+      "timeLimit": 40,
       "moveSpeed": 0,
       "snatcherDelaySeconds": 0
     },
     {
       "goal": 7,
-      "missesAllowed": 3,
-      "choiceCount": 5,
+      "missesAllowed": 4,
+      "choiceCount": 4,
       "foodSize": 88,
       "timeLimitEnabled": false,
       "timeLimit": 35,
@@ -152,38 +203,38 @@
       "snatcherDelaySeconds": 0
     },
     {
-      "goal": 8,
-      "missesAllowed": 3,
+      "goal": 10,
+      "missesAllowed": 6,
       "choiceCount": 5,
       "foodSize": 88,
-      "timeLimitEnabled": true,
-      "timeLimit": 35,
+      "timeLimitEnabled": false,
+      "timeLimit": 45,
       "moveSpeed": 5,
-      "snatcherDelaySeconds": 5
+      "snatcherDelaySeconds": 10
     },
     {
-      "goal": 10,
-      "missesAllowed": 3,
-      "choiceCount": 9,
+      "goal": 12,
+      "missesAllowed": 6,
+      "choiceCount": 7,
       "foodSize": 82,
       "timeLimitEnabled": true,
-      "timeLimit": 30,
+      "timeLimit": 55,
       "moveSpeed": 6,
-      "snatcherDelaySeconds": 3.5
+      "snatcherDelaySeconds": 8
     }
   ],
   "sheepRoundupLevel1SheepCount": 1,
   "sheepRoundupLevel2SheepCount": 3,
   "sheepRoundupLevel3SheepCount": 5,
-  "sheepRoundupLevel4SecondFox": true,
-  "sheepRoundupLevel4ExtraSheep": 5,
+  "sheepRoundupLevel4SecondFox": false,
+  "sheepRoundupLevel4ExtraSheep": 0,
   "sheepRoundupLevel5SecondFox": false,
   "sheepRoundupLevel5ExtraSheep": 0,
   "sheepRoundupLevel6SecondFox": false,
   "sheepRoundupLevel6ExtraSheep": 0,
   "sheepRoundupRequireClickAndDrag": false,
   "tortoisePuzzleRequireClickAndDrag": false,
-  "riverTrailGameActive": true,
+  "riverTrailGameActive": false,
   "riverTrailVoiceInstructions": false,
   "riverTrailRequireClickAndDrag": false,
   "riverTrailLevelCount": 5,
@@ -208,40 +259,55 @@
     }
   ],
   "riverTrailCampChance": 40,
-  "farmyardHelpersGameActive": true,
+  "farmyardHelpersGameActive": false,
   "farmyardHelpersVoiceInstructions": false,
   "farmyardHelpersRequireClickAndDrag": false,
   "johnnyAppleseedVoiceInstructions": false,
   "johnnyAppleseedRequireClickAndDrag": false,
   "johnnyAppleseedBlackbirdsEnabled": true,
-  "johnnyAppleseedBirdDelay": 5,
+  "johnnyAppleseedBirdDelay": 7,
   "johnnyAppleseedWeedDelay": 12,
-  "johnnyBeeSwallows": 5,
-  "johnnyBeeSwallowInterval": 5,
-  "johnnyBeeBears": 6,
+  "johnnyBeeSwallows": 3,
+  "johnnyBeeSwallowInterval": 8,
+  "johnnyBeeBears": 2,
   "johnnyBeeDoubleBears": true,
   "johnnyBeeBearDefenses": 3,
-  "johnnyHarvestSquirrelCount": 5,
+  "johnnyHarvestSquirrelCount": 3,
   "johnnyHarvestSquirrelInterval": 8,
-  "johnnyRaccoonTargetDifficulty": "hard",
+  "johnnyRaccoonTargetDifficulty": "normal",
   "clickOnceWaitEnabled": true,
   "clickOnceWaitMode": "repeated",
   "clickOnceWaitSpeech": false,
   "farmyardHelpersLevelCount": 4,
-  "harvestHeroesGameActive": true,
+  "harvestHeroesGameActive": false,
   "harvestHeroesVoiceInstructions": false,
   "harvestHeroesRequireClickAndDrag": false,
   "harvestHeroesLevelCount": 3,
-  "pumpkinStudioGameActive": true,
-  "turkeyStudioGameActive": true,
-  "turkeyTrotGameActive": true,
-  "hoopHopperGameActive": true,
-  "balloonMazeGameActive": true,
-  "balloonMazeShowTopScores": true,
-  "balloonMazeShowScoreNames": true,
-  "goldenDotGameActive": true,
+  "pumpkinStudioGameActive": false,
+  "turkeyStudioGameActive": false,
+  "houseStudioGameActive": false,
+  "basketFallGameActive": true,
+  "onTheHillGentlePace": false,
+  "onTheHillGameActive": false,
+  "doodleRescueGameActive": false,
+  "wormDigGameActive": false,
+  "pigPileGameActive": false,
+  "penguinDropGameActive": false,
+  "cookieStudioGameActive": false,
+  "snowmanStudioGameActive": false,
+  "melonHeistGameActive": false,
+  "turkeyTrotGameActive": false,
+  "hoopHopperGameActive": false,
+  "balloonMazeGameActive": false,
+  "frogsFindThePathGameActive": true,
+  "blackHoleGameActive": false,
+  "inOrbitGameActive": false,
+  "colorPumpGameActive": true,
+  "balloonMazeShowTopScores": false,
+  "balloonMazeShowScoreNames": false,
+  "goldenDotGameActive": false,
   "goldenDotHitsGoal": 50,
-  "zigZagGameActive": true,
+  "zigZagGameActive": false,
   "turkeyTrotLevel4Enabled": true,
   "turkeyTrotLevel3Enabled": true,
   "turkeyTrotLevel2Enabled": true,
@@ -250,22 +316,45 @@
   "turkeyTrotLevel2Count": 10,
   "turkeyTrotLevel3Count": 12,
   "turkeyTrotLevel4Count": 12,
-  "pumpkinStudioVoiceInstructions": true,
+  "pumpkinStudioVoiceInstructions": false,
   "turkeyStudioVoiceInstructions": false,
+  "houseStudioVoiceInstructions": false,
+  "basketFallAllowKeyboard": false,
+  "basketFallRequireClickAndDrag": false,
+  "basketFallVoiceInstructions": false,
+  "onTheHillAllowKeyboard": false,
+  "onTheHillVoiceInstructions": false,
+  "doodleRescueVoiceInstructions": false,
+  "wormDigVoiceInstructions": false,
+  "pigPileVoiceInstructions": false,
+  "penguinDropVoiceInstructions": false,
+  "cookieStudioVoiceInstructions": false,
+  "snowmanStudioVoiceInstructions": false,
+  "melonHeistVoiceInstructions": false,
   "pumpkinStudioRequireClickAndDrag": false,
   "turkeyStudioRequireClickAndDrag": false,
+  "houseStudioRequireClickAndDrag": false,
+  "doodleRescueGentleMode": false,
+  "doodleRescueUseArrowKeys": false,
+  "wormDigLongerWiggles": false,
+  "penguinDropHoldToFire": false,
+  "cookieStudioRequireClickAndDrag": false,
+  "snowmanStudioRequireClickAndDrag": false,
   "turkeyTrotMazeRequireClickAndDrag": false,
   "turkeyTrotMazeDifficulty": "normal",
-  "pumpkinStudioMenuScrolling": true,
+  "pumpkinStudioMenuScrolling": false,
   "turkeyStudioMenuScrolling": false,
-  "threeLittlePigsGameActive": true,
+  "houseStudioMenuScrolling": false,
+  "cookieStudioMenuScrolling": false,
+  "snowmanStudioMenuScrolling": false,
+  "threeLittlePigsGameActive": false,
   "threeLittlePigsVoiceInstructions": false,
   "threeLittlePigsRequireClickAndDrag": false,
-  "sheepRoundupGameActive": true,
-  "sheepRoundupVoiceInstructions": false,
+  "sheepRoundupGameActive": false,
+  "sheepRoundupVoiceInstructions": true,
   "sheepRoundupDifficulty": "gentle",
   "trackpadGuideEnabled": true,
-  "soundEnabled": true,
+  "soundEnabled": false,
   "trainingPaused": false,
   "jackFlameRainEnabled": true,
   "jackFlameRainSizePx": 24,
@@ -322,8 +411,8 @@
   },
   "jackBonusSurvivalSeconds": 20,
   "mazeGhostLevelsEnabled": [
-    true,
-    true,
+    false,
+    false,
     true,
     true,
     true,
@@ -334,8 +423,8 @@
     1,
     1,
     1,
-    1,
-    1
+    2,
+    2
   ],
   "carGameLevelsEnabled": [
     true,
@@ -386,30 +475,6 @@
     6.2
   ],
   "movingSoundSettings": {
-    "homeMenuVisibility": {
-      "showLightGame": true,
-      "showCarGame": true,
-      "showDragonGame": true,
-      "showFireGame": true,
-      "showMartianGame": true
-    },
-    "arenaLevels": [
-      {
-        "lives": 3,
-        "time": 30,
-        "goal": 10
-      },
-      {
-        "lives": 3,
-        "time": 25,
-        "goal": 12
-      },
-      {
-        "lives": 3,
-        "time": 20,
-        "goal": 15
-      }
-    ],
     "carLevels": [
       {
         "spawnInterval": 1.5,
@@ -440,6 +505,49 @@
         "goal": 12,
         "speedMin": 240,
         "speedMax": 360
+      }
+    ],
+    "fireLevels": [
+      {
+        "timeLimit": 30,
+        "missesAllowed": 3,
+        "goal": 8,
+        "spawnIntervalSeconds": 0.85,
+        "flameDurationSeconds": 1.58,
+        "helpSpawnChance": 0.3
+      },
+      {
+        "timeLimit": 26,
+        "missesAllowed": 3,
+        "goal": 11,
+        "spawnIntervalSeconds": 0.72,
+        "flameDurationSeconds": 1.35,
+        "helpSpawnChance": 0.33
+      },
+      {
+        "timeLimit": 22,
+        "missesAllowed": 3,
+        "goal": 14,
+        "spawnIntervalSeconds": 0.62,
+        "flameDurationSeconds": 1.15,
+        "helpSpawnChance": 0.36
+      }
+    ],
+    "arenaLevels": [
+      {
+        "lives": 3,
+        "time": 30,
+        "goal": 10
+      },
+      {
+        "lives": 3,
+        "time": 25,
+        "goal": 12
+      },
+      {
+        "lives": 3,
+        "time": 20,
+        "goal": 15
       }
     ],
     "dragonLevels": [
@@ -478,109 +586,6 @@
         "fireDurationSeconds": 0.7,
         "speedMin": 170,
         "speedMax": 245
-      }
-    ],
-    "fireLevels": [
-      {
-        "timeLimit": 30,
-        "missesAllowed": 3,
-        "goal": 8,
-        "spawnIntervalSeconds": 0.85,
-        "flameDurationSeconds": 1.58,
-        "helpSpawnChance": 0.3
-      },
-      {
-        "timeLimit": 26,
-        "missesAllowed": 3,
-        "goal": 11,
-        "spawnIntervalSeconds": 0.72,
-        "flameDurationSeconds": 1.35,
-        "helpSpawnChance": 0.33
-      },
-      {
-        "timeLimit": 22,
-        "missesAllowed": 3,
-        "goal": 14,
-        "spawnIntervalSeconds": 0.62,
-        "flameDurationSeconds": 1.15,
-        "helpSpawnChance": 0.36
-      }
-    ],
-    "martianLevels": [
-      {
-        "timeLimit": 30,
-        "missesAllowed": 3,
-        "goal": 6,
-        "peopleCount": 6,
-        "ufoCount": 1,
-        "walkerSpeedMin": 42,
-        "walkerSpeedMax": 68,
-        "ufoSpeed": 72,
-        "liftSpeed": 124
-      },
-      {
-        "timeLimit": 26,
-        "missesAllowed": 3,
-        "goal": 9,
-        "peopleCount": 7,
-        "ufoCount": 2,
-        "walkerSpeedMin": 54,
-        "walkerSpeedMax": 82,
-        "ufoSpeed": 86,
-        "liftSpeed": 146
-      },
-      {
-        "timeLimit": 22,
-        "missesAllowed": 4,
-        "goal": 12,
-        "peopleCount": 8,
-        "ufoCount": 3,
-        "walkerSpeedMin": 66,
-        "walkerSpeedMax": 96,
-        "ufoSpeed": 102,
-        "liftSpeed": 168
-      }
-    ],
-    "dragonPrincessEnabledByLevel": [
-      false,
-      false,
-      true,
-      true
-    ],
-    "dragonKnightEnabledByLevel": [
-      false,
-      false,
-      false,
-      true
-    ],
-    "bugMeadowLevels": [
-      {
-        "goal": 5,
-        "timeLimit": 35,
-        "missesAllowed": 3,
-        "birdCount": 0,
-        "birdSpeed": 1
-      },
-      {
-        "goal": 7,
-        "timeLimit": 35,
-        "missesAllowed": 3,
-        "birdCount": 1,
-        "birdSpeed": 2
-      },
-      {
-        "goal": 9,
-        "timeLimit": 30,
-        "missesAllowed": 3,
-        "birdCount": 2,
-        "birdSpeed": 3
-      },
-      {
-        "goal": 12,
-        "timeLimit": 30,
-        "missesAllowed": 4,
-        "birdCount": 3,
-        "birdSpeed": 4
       }
     ],
     "deerRunLevels": [
@@ -645,6 +650,120 @@
         "owlSpeed": 150
       }
     ],
+    "martianLevels": [
+      {
+        "timeLimit": 30,
+        "missesAllowed": 3,
+        "goal": 6,
+        "peopleCount": 6,
+        "ufoCount": 1,
+        "walkerSpeedMin": 42,
+        "walkerSpeedMax": 68,
+        "ufoSpeed": 72,
+        "liftSpeed": 124
+      },
+      {
+        "timeLimit": 26,
+        "missesAllowed": 3,
+        "goal": 9,
+        "peopleCount": 7,
+        "ufoCount": 2,
+        "walkerSpeedMin": 54,
+        "walkerSpeedMax": 82,
+        "ufoSpeed": 86,
+        "liftSpeed": 146
+      },
+      {
+        "timeLimit": 22,
+        "missesAllowed": 4,
+        "goal": 12,
+        "peopleCount": 8,
+        "ufoCount": 3,
+        "walkerSpeedMin": 66,
+        "walkerSpeedMax": 96,
+        "ufoSpeed": 102,
+        "liftSpeed": 168
+      }
+    ],
+    "bugMeadowLevels": [
+      {
+        "goal": 5,
+        "timeLimit": 35,
+        "missesAllowed": 3,
+        "birdCount": 0,
+        "birdSpeed": 1
+      },
+      {
+        "goal": 7,
+        "timeLimit": 35,
+        "missesAllowed": 3,
+        "birdCount": 1,
+        "birdSpeed": 2
+      },
+      {
+        "goal": 9,
+        "timeLimit": 30,
+        "missesAllowed": 3,
+        "birdCount": 2,
+        "birdSpeed": 3
+      },
+      {
+        "goal": 12,
+        "timeLimit": 30,
+        "missesAllowed": 4,
+        "birdCount": 3,
+        "birdSpeed": 4
+      }
+    ],
+    "homeMenuVisibility": {
+      "showCarGame": true,
+      "showFireGame": true,
+      "showLightGame": true,
+      "showDragonGame": true,
+      "showMartianGame": true
+    },
+    "monsterLunchLevels": [
+      {
+        "goal": 5,
+        "missesAllowed": 4,
+        "choiceCount": 3,
+        "foodSize": 118,
+        "timeLimitEnabled": false,
+        "timeLimit": 40,
+        "moveSpeed": 0,
+        "snatcherDelaySeconds": 0
+      },
+      {
+        "goal": 7,
+        "missesAllowed": 4,
+        "choiceCount": 4,
+        "foodSize": 88,
+        "timeLimitEnabled": false,
+        "timeLimit": 35,
+        "moveSpeed": 0,
+        "snatcherDelaySeconds": 0
+      },
+      {
+        "goal": 10,
+        "missesAllowed": 6,
+        "choiceCount": 5,
+        "foodSize": 88,
+        "timeLimitEnabled": false,
+        "timeLimit": 45,
+        "moveSpeed": 5,
+        "snatcherDelaySeconds": 10
+      },
+      {
+        "goal": 12,
+        "missesAllowed": 6,
+        "choiceCount": 7,
+        "foodSize": 82,
+        "timeLimitEnabled": true,
+        "timeLimit": 55,
+        "moveSpeed": 6,
+        "snatcherDelaySeconds": 8
+      }
+    ],
     "fireflyForestLevels": [
       {
         "goal": 5,
@@ -679,47 +798,17 @@
         "decoyCount": 5
       }
     ],
-    "monsterLunchLevels": [
-      {
-        "goal": 5,
-        "missesAllowed": 3,
-        "choiceCount": 3,
-        "foodSize": 118,
-        "timeLimitEnabled": false,
-        "timeLimit": 35,
-        "moveSpeed": 0,
-        "snatcherDelaySeconds": 0
-      },
-      {
-        "goal": 7,
-        "missesAllowed": 3,
-        "choiceCount": 5,
-        "foodSize": 88,
-        "timeLimitEnabled": false,
-        "timeLimit": 35,
-        "moveSpeed": 0,
-        "snatcherDelaySeconds": 0
-      },
-      {
-        "goal": 8,
-        "missesAllowed": 3,
-        "choiceCount": 5,
-        "foodSize": 88,
-        "timeLimitEnabled": true,
-        "timeLimit": 35,
-        "moveSpeed": 5,
-        "snatcherDelaySeconds": 5
-      },
-      {
-        "goal": 10,
-        "missesAllowed": 3,
-        "choiceCount": 9,
-        "foodSize": 82,
-        "timeLimitEnabled": true,
-        "timeLimit": 30,
-        "moveSpeed": 6,
-        "snatcherDelaySeconds": 3.5
-      }
+    "dragonKnightEnabledByLevel": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "dragonPrincessEnabledByLevel": [
+      false,
+      false,
+      true,
+      true
     ]
   }
 }
