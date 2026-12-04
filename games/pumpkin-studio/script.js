@@ -24,8 +24,7 @@ function point(e){const r=canvas.getBoundingClientRect(),scale=Math.min(r.width/
 canvas.addEventListener('pointerdown',e=>{if(!usable())return;hand?.updateFromPointerEvent(e);hand?.setPressed(true);canvas.focus();const p=point(e);if(carry&&!drag){commitMove();message('Right there! Add another picture whenever you like.',false);return;}const hit=M.pick(d,p.x,p.y);if(!hit){selected=null;sync();return;}selected=hit.id;carry={before:M.copy(d),offsetX:p.x-hit.x,offsetY:p.y-hit.y,id:hit.id};if(drag){try{canvas.setPointerCapture(e.pointerId);}catch{}}sync();message(drag?'Hold and move. Release to set it down.':'Move your piece. Click again to set it down.',false);});
 canvas.addEventListener('pointermove',e=>{
 if(!usable())return;hand?.updateFromPointerEvent(e);const pos=point(e);
-if(!carry){if(drag)return;const hit=M.pick(d,pos.x,pos.y);if(!hit){hoverLock=null;return;}if(hit.id===hoverLock)return;
-selected=hit.id;carry={before:M.copy(d),offsetX:pos.x-hit.x,offsetY:pos.y-hit.y,id:hit.id};sync();message('Move your piece. Click to set it down.',false);return;}
+if(!carry)return;
 const piece=d.parts.find(p=>p.id===carry.id);if(piece)M.move(piece,pos.x-carry.offsetX,pos.y-carry.offsetY);
 });
 canvas.addEventListener('pointerup',e=>{hand?.setPressed(false);if(!usable())return;if(drag){commitMove();try{canvas.releasePointerCapture(e.pointerId);}catch{}}});canvas.addEventListener('pointercancel',cancelMove);canvas.addEventListener('pointerleave',()=>{if(!drag)commitMove();});canvas.addEventListener('lostpointercapture',()=>{if(drag&&carry)cancelMove();});

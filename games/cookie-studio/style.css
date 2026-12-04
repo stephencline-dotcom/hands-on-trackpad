@@ -61,3 +61,45 @@ body[data-game-active-key="cookieStudioGameActive"]{background:#fff8e5;color:#69
 .studio .finish-tools #savePicture{background:linear-gradient(#fff8d8,#ffe7a5);border-color:#d8b05a}
 .studio .finish-tools #clearPlate{min-width:135px;background:linear-gradient(#effff0,#d1f0d5);border-color:#83bc95}
 @media(max-height:700px){.studio .finish-tools .picture-control{min-height:49px;padding:4px 9px}.studio .finish-tools .picture-control svg{width:35px;height:35px;flex-basis:35px}.studio .finish-tools .picture-control span{font-size:12px}}
+
+/* Student-friendly illustrated New Cookie button */
+#newCookieButton {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    min-width: 110px;
+    min-height: 58px;
+    padding: 5px 12px;
+    background: linear-gradient(#fff3a5,#ffc16e);
+    border: 3px solid #d18a38;
+    border-radius: 16px;
+    color: #764321;
+    box-shadow: 0 4px 0 #ae783a;
+}
+#newCookieButton svg {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+}
+#newCookieButton span {
+    font-size: 11px;
+    font-weight: 950;
+    line-height: 1.1;
+    white-space: nowrap;
+    letter-spacing: .2px;
+}
+#newCookieButton:hover:not(:disabled) {
+    background: linear-gradient(#fff7bd,#ffcf7f);
+}
+@media(max-height:740px) {
+    #newCookieButton {
+        min-height: 48px;
+        padding: 3px 9px;
+    }
+    #newCookieButton svg {
+        width: 30px;
+        height: 30px;
+    }
+}
