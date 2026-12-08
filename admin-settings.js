@@ -4781,6 +4781,7 @@ async function saveTask1Settings() {
         ...window.PumpkinStudioSettings.snapshot(),
         ...window.TurkeyStudioSettings.snapshot(),
         ...window.HouseStudioSettings.snapshot(),
+        ...window.TracingStudioSettings.snapshot(),
         ...window.BasketFallSettings.snapshot(),
         ...window.OnTheHillSettings.snapshot(),
         ...window.WormDigSettings.snapshot(),

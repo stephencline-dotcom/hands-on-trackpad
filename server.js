@@ -1,6 +1,9 @@
 function normalizeDeerCollisionDifficulty(value) {
   return value === 'medium' || value === 'hard' ? value : 'easy';
 }
+function normalizeTracingStudioDifficulty(value) {
+  return ["easy", "medium", "hard"].includes(value) ? value : "easy";
+}
 function normalizeLightTapStartingDifficulty(value) {
   return ['easy', 'medium', 'hard'].includes(value) ? value : 'easy';
 }
@@ -280,6 +283,7 @@ const DEFAULT_SETTINGS = {
   lightTapNoTimeLimit: false,
   deerRunCollisionDifficulty: "easy",
   lightTapStartingDifficulty: "easy",
+  tracingStudioDifficulty: "easy",
   streetCarGameActive: true,
   dragonDodgeGameActive: true,
   firefighterRescueGameActive: true,
@@ -364,6 +368,13 @@ const DEFAULT_SETTINGS = {
   pumpkinStudioGameActive: true,
   turkeyStudioGameActive: true,
   houseStudioGameActive: true,
+  tracingStudioGameActive: true,
+  tracingStudioBuildingsEnabled: true,
+  tracingStudioAnimalsEnabled: true,
+  tracingStudioObjectsEnabled: true,
+  tracingStudioShapesEnabled: true,
+  tracingStudioNumbersEnabled: true,
+  tracingStudioLettersEnabled: true,
   basketFallGameActive: true,
   onTheHillGentlePace: true,
   onTheHillGameActive: true,
@@ -395,6 +406,7 @@ const DEFAULT_SETTINGS = {
   pumpkinStudioVoiceInstructions: true,
   turkeyStudioVoiceInstructions: false,
   houseStudioVoiceInstructions: false,
+  tracingStudioVoiceInstructions: false,
   basketFallAllowKeyboard: false,
   basketFallRequireClickAndDrag: false,
   basketFallVoiceInstructions: false,
@@ -407,6 +419,7 @@ const DEFAULT_SETTINGS = {
   pumpkinStudioRequireClickAndDrag: false,
   turkeyStudioRequireClickAndDrag: false,
   houseStudioRequireClickAndDrag: false,
+  tracingStudioRequireClickAndDrag: false,
   wormDigLongerWiggles: false,
   penguinDropHoldToFire: false,
   cookieStudioRequireClickAndDrag: false,
@@ -882,6 +895,7 @@ function loadSettings() {
       lightTapNoTimeLimit: parseTaskEnabled(data.lightTapNoTimeLimit, false),
       deerRunCollisionDifficulty: normalizeDeerCollisionDifficulty(data.deerRunCollisionDifficulty),
       lightTapStartingDifficulty: normalizeLightTapStartingDifficulty(data.lightTapStartingDifficulty),
+      tracingStudioDifficulty: normalizeTracingStudioDifficulty(data.tracingStudioDifficulty),
       lightGameActive: parseTaskEnabled(
         data.lightGameActive,
         DEFAULT_SETTINGS.lightGameActive
@@ -1093,6 +1107,13 @@ function loadSettings() {
       pumpkinStudioGameActive: parseTaskEnabled(data.pumpkinStudioGameActive, true),
       turkeyStudioGameActive: parseTaskEnabled(data.turkeyStudioGameActive, true),
       houseStudioGameActive: parseTaskEnabled(data.houseStudioGameActive, true),
+      tracingStudioGameActive: parseTaskEnabled(data.tracingStudioGameActive, true),
+      tracingStudioBuildingsEnabled: parseTaskEnabled(data.tracingStudioBuildingsEnabled, true),
+      tracingStudioAnimalsEnabled: parseTaskEnabled(data.tracingStudioAnimalsEnabled, true),
+      tracingStudioObjectsEnabled: parseTaskEnabled(data.tracingStudioObjectsEnabled, true),
+      tracingStudioShapesEnabled: parseTaskEnabled(data.tracingStudioShapesEnabled, true),
+      tracingStudioNumbersEnabled: parseTaskEnabled(data.tracingStudioNumbersEnabled, true),
+      tracingStudioLettersEnabled: parseTaskEnabled(data.tracingStudioLettersEnabled, true),
       basketFallGameActive: parseTaskEnabled(data.basketFallGameActive, true),
       onTheHillGentlePace: parseTaskEnabled(data.onTheHillGentlePace, true),
       onTheHillGameActive: parseTaskEnabled(data.onTheHillGameActive, true),
@@ -1123,6 +1144,7 @@ function loadSettings() {
       pumpkinStudioVoiceInstructions: parseTaskEnabled(data.pumpkinStudioVoiceInstructions, true),
       turkeyStudioVoiceInstructions: parseTaskEnabled(data.turkeyStudioVoiceInstructions, false),
       houseStudioVoiceInstructions: parseTaskEnabled(data.houseStudioVoiceInstructions, false),
+      tracingStudioVoiceInstructions: parseTaskEnabled(data.tracingStudioVoiceInstructions, false),
       basketFallAllowKeyboard: parseTaskEnabled(data.basketFallAllowKeyboard, false),
       basketFallRequireClickAndDrag: parseTaskEnabled(data.basketFallRequireClickAndDrag, false),
       basketFallVoiceInstructions: parseTaskEnabled(data.basketFallVoiceInstructions, false),
@@ -1135,6 +1157,7 @@ function loadSettings() {
       pumpkinStudioRequireClickAndDrag: parseTaskEnabled(data.pumpkinStudioRequireClickAndDrag, false),
       turkeyStudioRequireClickAndDrag: parseTaskEnabled(data.turkeyStudioRequireClickAndDrag, false),
       houseStudioRequireClickAndDrag: parseTaskEnabled(data.houseStudioRequireClickAndDrag, false),
+      tracingStudioRequireClickAndDrag: parseTaskEnabled(data.tracingStudioRequireClickAndDrag, false),
       wormDigLongerWiggles: parseTaskEnabled(data.wormDigLongerWiggles, false),
       penguinDropHoldToFire: parseTaskEnabled(data.penguinDropHoldToFire, false),
       cookieStudioRequireClickAndDrag: parseTaskEnabled(data.cookieStudioRequireClickAndDrag, false),
@@ -1301,6 +1324,7 @@ function saveSettings(settings) {
     lightTapNoTimeLimit: parseTaskEnabled(settings.lightTapNoTimeLimit ?? existing.lightTapNoTimeLimit, false),
     deerRunCollisionDifficulty: normalizeDeerCollisionDifficulty(settings.deerRunCollisionDifficulty ?? existing.deerRunCollisionDifficulty),
     lightTapStartingDifficulty: normalizeLightTapStartingDifficulty(settings.lightTapStartingDifficulty ?? existing.lightTapStartingDifficulty),
+    tracingStudioDifficulty: normalizeTracingStudioDifficulty(settings.tracingStudioDifficulty ?? existing.tracingStudioDifficulty),
     lightGameActive: parseTaskEnabled(
       settings.lightGameActive ?? existing.lightGameActive,
       DEFAULT_SETTINGS.lightGameActive
@@ -1562,6 +1586,13 @@ function saveSettings(settings) {
     pumpkinStudioGameActive: parseTaskEnabled(settings.pumpkinStudioGameActive ?? existing.pumpkinStudioGameActive, true),
     turkeyStudioGameActive: parseTaskEnabled(settings.turkeyStudioGameActive ?? existing.turkeyStudioGameActive, true),
     houseStudioGameActive: parseTaskEnabled(settings.houseStudioGameActive ?? existing.houseStudioGameActive, true),
+    tracingStudioGameActive: parseTaskEnabled(settings.tracingStudioGameActive ?? existing.tracingStudioGameActive, true),
+    tracingStudioBuildingsEnabled: parseTaskEnabled(settings.tracingStudioBuildingsEnabled ?? existing.tracingStudioBuildingsEnabled, true),
+    tracingStudioAnimalsEnabled: parseTaskEnabled(settings.tracingStudioAnimalsEnabled ?? existing.tracingStudioAnimalsEnabled, true),
+    tracingStudioObjectsEnabled: parseTaskEnabled(settings.tracingStudioObjectsEnabled ?? existing.tracingStudioObjectsEnabled, true),
+    tracingStudioShapesEnabled: parseTaskEnabled(settings.tracingStudioShapesEnabled ?? existing.tracingStudioShapesEnabled, true),
+    tracingStudioNumbersEnabled: parseTaskEnabled(settings.tracingStudioNumbersEnabled ?? existing.tracingStudioNumbersEnabled, true),
+    tracingStudioLettersEnabled: parseTaskEnabled(settings.tracingStudioLettersEnabled ?? existing.tracingStudioLettersEnabled, true),
     basketFallGameActive: parseTaskEnabled(settings.basketFallGameActive ?? existing.basketFallGameActive, true),
     onTheHillGentlePace: parseTaskEnabled(settings.onTheHillGentlePace ?? existing.onTheHillGentlePace, true),
     onTheHillGameActive: parseTaskEnabled(settings.onTheHillGameActive ?? existing.onTheHillGameActive, true),
@@ -1593,6 +1624,7 @@ function saveSettings(settings) {
     pumpkinStudioVoiceInstructions: parseTaskEnabled(settings.pumpkinStudioVoiceInstructions ?? existing.pumpkinStudioVoiceInstructions, true),
     turkeyStudioVoiceInstructions: parseTaskEnabled(settings.turkeyStudioVoiceInstructions ?? existing.turkeyStudioVoiceInstructions, false),
     houseStudioVoiceInstructions: parseTaskEnabled(settings.houseStudioVoiceInstructions ?? existing.houseStudioVoiceInstructions, false),
+    tracingStudioVoiceInstructions: parseTaskEnabled(settings.tracingStudioVoiceInstructions ?? existing.tracingStudioVoiceInstructions, false),
     basketFallAllowKeyboard: parseTaskEnabled(settings.basketFallAllowKeyboard ?? existing.basketFallAllowKeyboard, false),
     basketFallRequireClickAndDrag: parseTaskEnabled(settings.basketFallRequireClickAndDrag ?? existing.basketFallRequireClickAndDrag, false),
     basketFallVoiceInstructions: parseTaskEnabled(settings.basketFallVoiceInstructions ?? existing.basketFallVoiceInstructions, false),
@@ -1605,6 +1637,7 @@ function saveSettings(settings) {
     pumpkinStudioRequireClickAndDrag: parseTaskEnabled(settings.pumpkinStudioRequireClickAndDrag ?? existing.pumpkinStudioRequireClickAndDrag, false),
     turkeyStudioRequireClickAndDrag: parseTaskEnabled(settings.turkeyStudioRequireClickAndDrag ?? existing.turkeyStudioRequireClickAndDrag, false),
     houseStudioRequireClickAndDrag: parseTaskEnabled(settings.houseStudioRequireClickAndDrag ?? existing.houseStudioRequireClickAndDrag, false),
+    tracingStudioRequireClickAndDrag: parseTaskEnabled(settings.tracingStudioRequireClickAndDrag ?? existing.tracingStudioRequireClickAndDrag, false),
     wormDigLongerWiggles: parseTaskEnabled(settings.wormDigLongerWiggles ?? existing.wormDigLongerWiggles, false),
     penguinDropHoldToFire: parseTaskEnabled(settings.penguinDropHoldToFire ?? existing.penguinDropHoldToFire, false),
     cookieStudioRequireClickAndDrag: parseTaskEnabled(settings.cookieStudioRequireClickAndDrag ?? existing.cookieStudioRequireClickAndDrag, false),
