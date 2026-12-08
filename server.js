@@ -417,6 +417,7 @@ const DEFAULT_SETTINGS = {
   tracingStudioNumbersEnabled: true,
   tracingStudioLettersEnabled: true,
   basketFallGameActive: true,
+  parkingPathGameActive: true,
   onTheHillGentlePace: true,
   onTheHillGameActive: true,
   wormDigGameActive: true,
@@ -1199,6 +1200,7 @@ function loadSettings() {
       tracingStudioNumbersEnabled: parseTaskEnabled(data.tracingStudioNumbersEnabled, true),
       tracingStudioLettersEnabled: parseTaskEnabled(data.tracingStudioLettersEnabled, true),
       basketFallGameActive: parseTaskEnabled(data.basketFallGameActive, true),
+      parkingPathGameActive: parseTaskEnabled(data.parkingPathGameActive, true),
       onTheHillGentlePace: parseTaskEnabled(data.onTheHillGentlePace, true),
       onTheHillGameActive: parseTaskEnabled(data.onTheHillGameActive, true),
       wormDigGameActive: parseTaskEnabled(data.wormDigGameActive, true),
@@ -1721,6 +1723,7 @@ function saveSettings(settings) {
     tracingStudioNumbersEnabled: parseTaskEnabled(settings.tracingStudioNumbersEnabled ?? existing.tracingStudioNumbersEnabled, true),
     tracingStudioLettersEnabled: parseTaskEnabled(settings.tracingStudioLettersEnabled ?? existing.tracingStudioLettersEnabled, true),
     basketFallGameActive: parseTaskEnabled(settings.basketFallGameActive ?? existing.basketFallGameActive, true),
+    parkingPathGameActive: parseTaskEnabled(settings.parkingPathGameActive ?? existing.parkingPathGameActive, true),
     onTheHillGentlePace: parseTaskEnabled(settings.onTheHillGentlePace ?? existing.onTheHillGentlePace, true),
     onTheHillGameActive: parseTaskEnabled(settings.onTheHillGameActive ?? existing.onTheHillGameActive, true),
     wormDigGameActive: parseTaskEnabled(settings.wormDigGameActive ?? existing.wormDigGameActive, true),
@@ -2036,7 +2039,7 @@ function balloonStore(sessionId){
  if(!balloonStores.has(sessionId))balloonStores.set(sessionId,createBalloonMazeScoreStore({supabase,dataDir:DATA_DIR,classSession:sessionId}));
  return balloonStores.get(sessionId);
 }
-const scoredGames = new Set(['basket-fall','on-the-hill','worm-dig-treasure','worm-dig','penguin-drop','melon-heist','in-orbit','color-pump','hoop-hopper','car-game','deer-run','bug-meadow','haunted-street','monster-lunch','firefly-forest','sense-rescue','follow-bird-clicking','follow-bird-moving','light-tap','street-car','dragon-dodge','firefighter-rescue','martian-madness','golden-dot',...Array.from({length:4},(_,i)=>'zig-zag-trail-'+i),...Array.from({length:30},(_,i)=>'golden-dot-'+(i+1))]);
+const scoredGames = new Set(['parking-path','basket-fall','on-the-hill','worm-dig-treasure','worm-dig','penguin-drop','melon-heist','in-orbit','color-pump','hoop-hopper','car-game','deer-run','bug-meadow','haunted-street','monster-lunch','firefly-forest','sense-rescue','follow-bird-clicking','follow-bird-moving','light-tap','street-car','dragon-dodge','firefighter-rescue','martian-madness','golden-dot',...Array.from({length:4},(_,i)=>'zig-zag-trail-'+i),...Array.from({length:30},(_,i)=>'golden-dot-'+(i+1))]);
 const server = http.createServer(async (req, res) => {
   const requestUrl = new URL(req.url, `http://${req.headers.host || "localhost"}`);
 
@@ -2150,6 +2153,11 @@ const server = http.createServer(async (req, res) => {
           const accessSettings = supabase ? await loadSettingsFromSupabase() : loadSettings();
           if (!parseTaskEnabled(accessSettings.onTheHillGameActive, true)) { sendJson(res,403,{error:'This game is disabled.'}); return; }
           if (!Number.isSafeInteger(body.score) || body.score<1 || body.score>1000000) { sendJson(res,400,{error:'Invalid On the Hill score.'}); return; }
+        }
+        if (gameKey === 'parking-path') {
+          const accessSettings = supabase ? await loadSettingsFromSupabase() : loadSettings();
+          if (!parseTaskEnabled(accessSettings.parkingPathGameActive, true)) { sendJson(res,403,{error:'This game is disabled.'}); return; }
+          if (!Number.isSafeInteger(body.score) || body.score < 1 || body.score > 30) { sendJson(res,400,{error:'Invalid Parking Path score.'}); return; }
         }
         /* Basket Fall score availability */
         if (gameKey === 'basket-fall') {

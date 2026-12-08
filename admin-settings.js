@@ -4784,6 +4784,7 @@ async function saveTask1Settings() {
         ...window.ColorNumberSettings.snapshot(),
         ...window.TracingStudioSettings.snapshot(),
         ...window.BasketFallSettings.snapshot(),
+        ...window.ParkingPathSettings.snapshot(),
         ...window.OnTheHillSettings.snapshot(),
         ...window.WormDigSettings.snapshot(),
         ...window.PenguinDropSettings.snapshot(),
