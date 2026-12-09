@@ -1,0 +1,23 @@
+(()=>{'use strict';
+const KEY='balloon-maze-leaderboard-outbox-v1',ID='balloon-maze-stable-student-id-v1';
+const uuid=()=>window.crypto?.randomUUID?.()||Date.now().toString(36)+'_'+Math.random().toString(36).slice(2)+'_'+Math.random().toString(36).slice(2);
+function identity(){let id=localStorage.getItem(ID);if(!id){id=uuid();localStorage.setItem(ID,id);}return id;}
+function name(){return (window.trackpadStudentProfile?.getName?.()||localStorage.getItem('moving-sound-student-name-v1')||'').trim().slice(0,40);}
+let outbox=[];try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(v))outbox=v.filter(x=>x&&Number.isInteger(x.level)&&Number.isInteger(x.timeMs)).slice(-100);}catch{}
+let busy=false,board=null,rows=[],visible=false;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(outbox));}catch{}}
+function format(ms){const s=Math.floor(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
+function render(){if(!board)return;board.querySelector('ol').replaceChildren();for(let i=0;i<3;i++){const v=rows[i],li=document.createElement('li');li.textContent=v?`${i+1}. ${v.name||'Player'} — ${v.levels}/30 levels · ${format(v.totalMs)}`:`${i+1}. —`;board.querySelector('ol').append(li);}}
+async function refresh(){if(busy)return;busy=true;try{
+ for(const item of [...outbox]){const response=await fetch('/api/balloon-maze-scores',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(item)});if(!response.ok)throw Error('Score upload unavailable');outbox=outbox.filter(v=>v.runId!==item.runId);persist();}
+ const response=await fetch('/api/balloon-maze-scores',{cache:'no-store',credentials:'same-origin'});if(!response.ok)throw Error('Leaderboard unavailable');const data=await response.json();rows=Array.isArray(data.scores)?data.scores:[];visible=data.show===true;if(board)board.hidden=!visible;render();
+ }catch{/* Keep results for retry. */}finally{busy=false;}}
+function record(level,timeMs){const studentName=name();if(!studentName||!Number.isInteger(level)||level<1||level>30||!Number.isInteger(timeMs)||timeMs<100||timeMs>3600000)return false;
+ const item={studentId:identity(),name:studentName,level,timeMs,runId:uuid()};outbox.push(item);outbox=outbox.slice(-100);persist();refresh();return true;}
+function init(){const host=document.querySelector('main');if(!host)return;board=document.createElement('section');board.className='bm-leaderboard';board.setAttribute('aria-label','Balloon Maze classroom top three');const h=document.createElement('h2');h.textContent='Classroom Top 3';const sub=document.createElement('p');sub.textContent='Most levels, then fastest total time';const ol=document.createElement('ol');board.append(h,sub,ol);host.append(board);board.hidden=true;render();refresh();}
+window.balloonMazeLeaderboard=Object.freeze({record,refresh});
+window.addEventListener('trackpadStudentNameChanged',()=>{const n=name();if(n){for(const item of outbox)item.name=n;persist();fetch('/api/balloon-maze-scores',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({rename:true,studentId:identity(),name:n})}).then(refresh).catch(()=>{});}refresh();});
+window.addEventListener('online',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+setInterval(()=>{if(!document.hidden)refresh();},15000);
+})();

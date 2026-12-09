@@ -1,0 +1,15 @@
+{
+  "installedAt": "2026-10-15T19:29:13.882Z",
+  "files": [
+    {
+      "path": "games/three-little-pigs/index.html",
+      "existed": true,
+      "newHash": "04ddcd6394657190f7eb5704bf25561916dd1b702abe62d168ceeb5a5c1c3615"
+    },
+    {
+      "path": "games/three-little-pigs/script.js",
+      "existed": true,
+      "newHash": "2f301ec659d6ad281ed850b713a10225f5ec063d9379ed09a5fa282b0b5f205c"
+    }
+  ]
+}

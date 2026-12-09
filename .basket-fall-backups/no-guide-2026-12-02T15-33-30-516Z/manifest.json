@@ -1,0 +1,18 @@
+[
+  {
+    "path": "games/basket-fall/game.js",
+    "existed": true
+  },
+  {
+    "path": "games/basket-fall/index.html",
+    "existed": true
+  },
+  {
+    "path": "games/basket-fall/style.css",
+    "existed": true
+  },
+  {
+    "path": "admin-settings.html",
+    "existed": true
+  }
+]

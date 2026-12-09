@@ -1,0 +1,100 @@
+{
+    "projectPath":  "C:\\Users\\stephen.cline\\Documents\\hands-on-trackpad",
+    "files":  [
+                  {
+                      "path":  "admin-layout.css",
+                      "existed":  false,
+                      "installedHash":  "EAF9509CEBBECBAE4656A3B3641EE773849CB9FF0845EE200C93188473A9FD6F"
+                  },
+                  {
+                      "path":  "admin-settings.html",
+                      "existed":  true,
+                      "installedHash":  "4D4458EC760FDB96DB79CD005CCEA8C59695320464A782851396D8AA3594B616"
+                  },
+                  {
+                      "path":  "car-game.js",
+                      "existed":  true,
+                      "installedHash":  "2B1892FD049F2E78ACC5A7283C86CFA615117FA2FCDB59D7172E12BEBAD24BFC"
+                  },
+                  {
+                      "path":  "classroom-scores.js",
+                      "existed":  false,
+                      "installedHash":  "FAFFD34ABD2FAF5E9CCBD238459E9E53144531BF63EB277572C1B10CF2E80973"
+                  },
+                  {
+                      "path":  "follow-the-bird.js",
+                      "existed":  true,
+                      "installedHash":  "2DDDE66EB34E34408A80695C82BD1A1033F296D032B7BA222DE395FD392D8243"
+                  },
+                  {
+                      "path":  "games/bug-meadow/script.js",
+                      "existed":  true,
+                      "installedHash":  "E0B86BE4116608926E7B4B79E7F72C97415CBAD409303F6C25B35FEDE3F5C8E8"
+                  },
+                  {
+                      "path":  "games/deer-run/script.js",
+                      "existed":  true,
+                      "installedHash":  "75CEBD35B16B68649FC5B7048112BDCF6E5A9BCC4445AF81782E9A0C438D22C4"
+                  },
+                  {
+                      "path":  "games/firefly-forest/script.js",
+                      "existed":  true,
+                      "installedHash":  "5B9E4D282A86854EDE107C351AEA057872E12D9CD3FC00B0B3C79AB2F022219D"
+                  },
+                  {
+                      "path":  "games/golden-dot/game.js",
+                      "existed":  true,
+                      "installedHash":  "1CBA12C461A11EF346929BFA7F488BA30B1A7A433807939F799A31D18A0E9854"
+                  },
+                  {
+                      "path":  "games/haunted-street/script.js",
+                      "existed":  true,
+                      "installedHash":  "D9E940683C08B9CBDD4A3F69647FE6C80D4D678BB73736C13729A24A6A83AA89"
+                  },
+                  {
+                      "path":  "games/hoop-hopper/game.js",
+                      "existed":  true,
+                      "installedHash":  "F862C363445668A9870657514B74583BAC99CB7C0E86F1CBC58A77B8B169A031"
+                  },
+                  {
+                      "path":  "games/hoop-hopper/style.css",
+                      "existed":  true,
+                      "installedHash":  "9E9DAFDAD1F9D09A0F4F26ECC09F4963180B3B594B26B2D211E137E8365C80D6"
+                  },
+                  {
+                      "path":  "games/monster-lunch/script.js",
+                      "existed":  true,
+                      "installedHash":  "94FC75AE1C0E737B37BDDFE8B020F62CD8280D64F04BBEFCA5C5FA73CE02A1A1"
+                  },
+                  {
+                      "path":  "games/moving-sound-mini-game/script.js",
+                      "existed":  true,
+                      "installedHash":  "AD9B92A82AB167587A1A39531F3D1D1B4719EC9A26CDB09E9CB4F494491998C1"
+                  },
+                  {
+                      "path":  "games/sense-builder/script.js",
+                      "existed":  true,
+                      "installedHash":  "9D3E91EB9AB726297853F93BA103D91C737D9C837239D492B2A660EEAFBA1D9F"
+                  },
+                  {
+                      "path":  "games/zig-zag-trail/game.js",
+                      "existed":  true,
+                      "installedHash":  "E9F5C2DD950DEB5C8FA2D9F5D02249DC2D8F038EF18AE682E48F8081B2FC192C"
+                  },
+                  {
+                      "path":  "hoop-score-store.js",
+                      "existed":  true,
+                      "installedHash":  "C66E4EB71AD454612D69574C5A7E0D628D91AA1041C50687443A1B6FB5D05851"
+                  },
+                  {
+                      "path":  "server.js",
+                      "existed":  true,
+                      "installedHash":  "6B08D708E6111A0BA2427F5011F42B539A92AF92F0FE6A044011D923DEF7F89E"
+                  },
+                  {
+                      "path":  "student-profile.js",
+                      "existed":  true,
+                      "installedHash":  "056806CC24FB552C1601E8916557B8572DB2BA23271FE47918D60EA2156FEDA0"
+                  }
+              ]
+}

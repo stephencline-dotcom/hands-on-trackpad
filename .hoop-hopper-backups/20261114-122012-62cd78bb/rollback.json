@@ -1,0 +1,50 @@
+{
+    "projectPath":  "C:\\Users\\stephen.cline\\Documents\\hands-on-trackpad",
+    "files":  [
+                  {
+                      "path":  "admin-settings.html",
+                      "existed":  true,
+                      "installedHash":  "2477C209E58B0B34812E42F43533F1CDB81D00ED5AC83CBB060F8A9D9BD0A75A"
+                  },
+                  {
+                      "path":  "admin-settings.js",
+                      "existed":  true,
+                      "installedHash":  "D8CF2CA75E3A42B49DB6ABE0A8CD1F9B51EA346EDAA32F2F186675EE6423F8BA"
+                  },
+                  {
+                      "path":  "games/hoop-hopper/game.js",
+                      "existed":  true,
+                      "installedHash":  "6834E69B6A96C361CF07C6F42F044596D83FB923D05C092375FA3830E3392BCD"
+                  },
+                  {
+                      "path":  "games/hoop-hopper/index.html",
+                      "existed":  true,
+                      "installedHash":  "1616357B14D7053CC012AEB9E89C4B65097C5171293EB6072A6F555C234FE06A"
+                  },
+                  {
+                      "path":  "games/hoop-hopper/model.js",
+                      "existed":  true,
+                      "installedHash":  "7C7ECB2E9A011BDBF9358C6980FAF39C25B14B65A8C00E046C5E632E36CFC3F5"
+                  },
+                  {
+                      "path":  "games/hoop-hopper/style.css",
+                      "existed":  true,
+                      "installedHash":  "B36D0A84F459AA9B122CA08FE716E12CA6DBE2F95825D4DB8BDF76E1190D6F82"
+                  },
+                  {
+                      "path":  "hoop-score-store.js",
+                      "existed":  false,
+                      "installedHash":  "B07533C6F75E1DA469BE4AA6270CF19D860CEAFE6C00869AA14D704D50A4DA61"
+                  },
+                  {
+                      "path":  "server.js",
+                      "existed":  true,
+                      "installedHash":  "DFC7658B8A2C2B431CC69D674B732A38ADBA48EB29D120D3AF0C29FF17FEF3E6"
+                  },
+                  {
+                      "path":  "student-profile.js",
+                      "existed":  false,
+                      "installedHash":  "6A47954B2FC72365FEACB2A813EC673DD45280D8FCE03F26E8199E86F4804C98"
+                  }
+              ]
+}

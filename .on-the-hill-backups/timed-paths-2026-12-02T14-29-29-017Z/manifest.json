@@ -1,0 +1,22 @@
+[
+  {
+    "path": "games/on-the-hill/core.js",
+    "existed": true
+  },
+  {
+    "path": "games/on-the-hill/art.js",
+    "existed": true
+  },
+  {
+    "path": "games/on-the-hill/game.js",
+    "existed": true
+  },
+  {
+    "path": "games/on-the-hill/index.html",
+    "existed": true
+  },
+  {
+    "path": "games/on-the-hill/style.css",
+    "existed": true
+  }
+]

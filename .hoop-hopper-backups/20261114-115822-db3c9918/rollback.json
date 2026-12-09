@@ -1,0 +1,20 @@
+{
+    "projectPath":  "C:\\Users\\stephen.cline\\Documents\\hands-on-trackpad",
+    "files":  [
+                  {
+                      "path":  "games/hoop-hopper/game.js",
+                      "existed":  true,
+                      "installedHash":  "1B51BCB707E1F76D7C0EDDEE64AA46FE0302BC564FC703D8DE510F402D5EA6A0"
+                  },
+                  {
+                      "path":  "games/hoop-hopper/index.html",
+                      "existed":  true,
+                      "installedHash":  "2BCDDFC5D68640F2FB4BCE706709436FFAC21E13555D52DB697005190DD65570"
+                  },
+                  {
+                      "path":  "games/hoop-hopper/model.js",
+                      "existed":  true,
+                      "installedHash":  "1261C26D6D96CB2350056EE73A3F077CCFC27E0C309CC16293F2D1B6B9F10098"
+                  }
+              ]
+}

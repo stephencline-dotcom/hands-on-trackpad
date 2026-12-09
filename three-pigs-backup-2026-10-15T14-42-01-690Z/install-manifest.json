@@ -1,0 +1,65 @@
+{
+  "installedAt": "2026-10-15T14:42:01.932Z",
+  "files": [
+    {
+      "path": "admin-settings.html",
+      "existed": true,
+      "newHash": "2c2e656b40014b7ad0b01b11fe073babff98474679f8c07a64d7659fe73c1228"
+    },
+    {
+      "path": "admin-settings.js",
+      "existed": true,
+      "newHash": "47f9fbe5fd9e92379060a1d784bc48c6236888ec866fdd40120d2d1fd57423c3"
+    },
+    {
+      "path": "games/three-little-pigs/README.md",
+      "existed": false,
+      "newHash": "cbce8b922a732878f0440aa154c688a7510f2f907c1ba2663ff825184e31ddac"
+    },
+    {
+      "path": "games/three-little-pigs/admin.js",
+      "existed": false,
+      "newHash": "82990214562080f3aa2ae511a190f86b6c379c2afc59f83062a80371119d157f"
+    },
+    {
+      "path": "games/three-little-pigs/art.js",
+      "existed": false,
+      "newHash": "4c1c2722459abda43602143266564047a59c1db104e5456871f47d3b7f6879f2"
+    },
+    {
+      "path": "games/three-little-pigs/engine.js",
+      "existed": false,
+      "newHash": "a226e858569376331cb7b51c51d4c91b2287597d374a30653a37340433671b25"
+    },
+    {
+      "path": "games/three-little-pigs/index.html",
+      "existed": false,
+      "newHash": "ae7cc7ff8f1866ca47d459bb00eefef985e36e8dc13bdd8ca7e9f9bb6177ecf3"
+    },
+    {
+      "path": "games/three-little-pigs/script.js",
+      "existed": false,
+      "newHash": "7332a4fbf1f64243f4e3761c014e419afcc5b606007ceabdc25839d560257d9d"
+    },
+    {
+      "path": "games/three-little-pigs/style.css",
+      "existed": false,
+      "newHash": "8d0c14e728d95955ecb77d86960ad5e3b44fe8dc8cc4bece4a1f5ab22b5cf7ab"
+    },
+    {
+      "path": "games/three-little-pigs/thumb.svg",
+      "existed": false,
+      "newHash": "e9d034136788ddafa46e22db8cc58519a3f8f45932d89ab21bb389c435c0a859"
+    },
+    {
+      "path": "index.html",
+      "existed": true,
+      "newHash": "b40922ffd4cd093908395b1eea825dd621409d1b1c5cf21969f9c5dc9bf46f07"
+    },
+    {
+      "path": "server.js",
+      "existed": true,
+      "newHash": "05d26dd2f9120a568c37c98372dc92c333ddf619c3874047dd4a35260122e224"
+    }
+  ]
+}

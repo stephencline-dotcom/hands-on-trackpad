@@ -1,0 +1,20 @@
+{
+    "projectPath":  "C:\\Users\\stephen.cline\\Documents\\hands-on-trackpad",
+    "files":  [
+                  {
+                      "path":  "classroom-scores.js",
+                      "existed":  true,
+                      "installedHash":  "D6200671ADB6B11543EEF97C67D51D9C86BA3E4A3FBBA17259174F87D14CF252"
+                  },
+                  {
+                      "path":  "games/golden-dot/game.js",
+                      "existed":  true,
+                      "installedHash":  "DDC5C6602980354038426FFF6B137665FA250D68C60B789BFC72E64094105874"
+                  },
+                  {
+                      "path":  "server.js",
+                      "existed":  true,
+                      "installedHash":  "D2CCE50B14C9738B8C2121344403DEB6C43B7A5F1E2C75C95262C7AE5C816903"
+                  }
+              ]
+}

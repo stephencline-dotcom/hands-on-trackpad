@@ -1,0 +1,46 @@
+/* Endless world geometry. Retain only nearby road, so long runs stay inexpensive. */
+(function(root){
+  'use strict';
+  const levels=[
+    {name:'Cloud Garden',sky:['#5fbfcf','#d6f6e5'],top:'#91e6c2',side:'#328b92',edge:'#e9ffb4',accent:'#fff199'},
+    {name:'Coral Coast',sky:['#ed9f98','#ffe9b2'],top:'#9ce9e5',side:'#338da6',edge:'#e7ffff',accent:'#fff0a6'},
+    {name:'Twilight Peaks',sky:['#6c65a7','#edb7b2'],top:'#bfb5f5',side:'#655395',edge:'#f3d4ff',accent:'#fff09f'},
+    {name:'Starlight Summit',sky:['#111e50','#6573a8'],top:'#83c9ed',side:'#385c92',edge:'#bcf8ff',accent:'#ffea8b'}
+  ];
+  const patterns=[
+    {name:'Quick steps',lengths:[145,160,140,155,150,145]},
+    {name:'Big sweeps',lengths:[330,290,360,315]},
+    {name:'Short zig, long zag',lengths:[145,360,155,310,140,380]},
+    {name:'Long zig, short zag',lengths:[350,150,320,140,380,160]},
+    {name:'Staircase',lengths:[175,185,195,180,170,190]},
+    {name:'Surprise mix',lengths:[300,145,220,360,160,260]},
+    {name:'Breathe and dash',lengths:[375,325,155,140,165,145]},
+    {name:'Rolling rhythm',lengths:[180,270,180,270,170,290]},
+    {name:'Tight turns',lengths:[135,145,165,150,135,170]},
+    {name:'Winding way',lengths:[215,330,145,265,185,355]}
+  ];
+  function random(s){let n=s.seed;n^=n<<13;n^=n>>>17;n^=n<<5;s.seed=n>>>0;return s.seed/4294967296;}
+  function point(s,index){return s.path[index-s.base];}
+  function widthAt(index){return 106-Math.min(34,index*.32);}
+  function extend(s){while(s.base+s.path.length<s.segment+12){const index=s.base+s.path.length-1,last=s.path.at(-1);let length;
+      if(index<2){length=index===0?255:285;last.pattern='Warm-up';}
+      else{if(s.patternOffset>=s.pattern.lengths.length){let selected=Math.floor(random(s)*patterns.length);if(selected===s.patternIndex)selected=(selected+1)%patterns.length;s.patternIndex=selected;s.pattern=patterns[selected];s.patternOffset=0;}
+        length=s.pattern.lengths[s.patternOffset++]+(random(s)-.5)*36;last.pattern=s.pattern.name;}
+      // Early runs mix wide and medium turns. Later ones add tight bursts, with
+      // occasional long straights to recover. Every generated leg stays fixed.
+      length=Math.max(widthAt(index)*1.4,length);
+      last.width=widthAt(index)+(last.pattern==='Big sweeps'?8:0);
+      s.path.push({x:last.x+(index%2===0?length:0),y:last.y+(index%2===1?length:0),width:widthAt(index+1),pattern:last.pattern});
+    }
+    const remove=Math.max(0,s.segment-s.base-4);if(remove){s.path.splice(0,remove);s.base+=remove;}
+  }
+  function create(index=0,seed){const state={index,level:{...levels[index],width:106,speed:175},path:[{x:0,y:0,width:106,pattern:'Warm-up'}],base:0,segment:0,x:0,y:0,axis:0,correct:0,misses:0,gems:0,fall:0,ended:false,seed:(seed===undefined?(Math.random()*4294967295)>>>0:seed>>>0)||1,pattern:patterns[0],patternIndex:0,patternOffset:patterns[0].lengths.length};extend(state);return state;}
+  function distance(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy)));return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy);}
+  function remaining(s){const next=point(s,s.segment+1);return s.segment%2===0?next.x-s.x:next.y-s.y;}
+  function canTurn(s){const next=point(s,s.segment+1);return !s.ended&&s.axis===s.segment%2&&Math.hypot(s.x-next.x,s.y-next.y)<=s.level.width*.57;}
+  function turn(s){if(s.ended)return false;if(canTurn(s)){const next=point(s,s.segment+1);s.x=next.x;s.y=next.y;s.segment++;s.axis=s.segment%2;s.correct++;s.gems++;extend(s);s.level.width=point(s,s.segment).width;return true;}s.axis=1-s.axis;s.misses++;return false;}
+  function step(s,dt){if(s.ended)return 'ended';s.level.speed=175+Math.min(125,s.segment*1.35);s.x+=s.axis===0?s.level.speed*dt:0;s.y+=s.axis===1?s.level.speed*dt:0;
+    if(distance(s,point(s,s.segment),point(s,s.segment+1))>s.level.width*.5-9){s.misses++;s.ended=true;return 'fall';}return 'roll';}
+  const api={levels,patterns,point,widthAt,create,distance,remaining,canTurn,turn,step,extend};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ZigZagModel=api;
+})(typeof window!=='undefined'?window:globalThis);

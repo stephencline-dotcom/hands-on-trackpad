@@ -1,0 +1,25 @@
+{
+  "installedAt": "2026-10-15T16:06:55.043Z",
+  "files": [
+    {
+      "path": "games/three-little-pigs/art.js",
+      "existed": true,
+      "newHash": "1cb2995d4e948c27e31710fae309a8638eb7cb33d29bf01ad40e993a2a3c3ea8"
+    },
+    {
+      "path": "games/three-little-pigs/escape-route.js",
+      "existed": false,
+      "newHash": "9b6b11f229fcab72c382cb14b06ac07e93087f09e62c539bd852d288743f471f"
+    },
+    {
+      "path": "games/three-little-pigs/index.html",
+      "existed": true,
+      "newHash": "f0b4fa5925aea743c08fcf17cc79a0ddca3b9e985a818c012e89324e558f3f09"
+    },
+    {
+      "path": "games/three-little-pigs/script.js",
+      "existed": true,
+      "newHash": "3fa261263e4c99edc792072f37b480ff74cdc6ecce7fc64981b44a3983a0e40f"
+    }
+  ]
+}

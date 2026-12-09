@@ -1,0 +1,35 @@
+{
+  "installedAt": "2026-10-15T19:32:21.602Z",
+  "files": [
+    {
+      "path": "games/pumpkin-studio/index.html",
+      "existed": true,
+      "newHash": "de364a5a363f66adb4735afbc49b98925e8964c1cfa84796f82f7cb703a4e8ad"
+    },
+    {
+      "path": "games/pumpkin-studio/script.js",
+      "existed": true,
+      "newHash": "1a9e04a392a5a1a6405a34daa1cdf52652733a029e9bcbb2638e2c61d4e86ae9"
+    },
+    {
+      "path": "games/pumpkin-studio/style.css",
+      "existed": true,
+      "newHash": "9d18168bf63ef70055957de042d6d8aa2c1f80c01ebb2ff793748f8c2dfa1329"
+    },
+    {
+      "path": "games/three-little-pigs/index.html",
+      "existed": true,
+      "newHash": "30db80df59a65c9cf966e3681648ff9bb9ce46b6a4fa0c7f91afd374d5e5cdb7"
+    },
+    {
+      "path": "games/three-little-pigs/script.js",
+      "existed": true,
+      "newHash": "f17bb04784a278b91cc2dc9cc12a0cbaa8ed88fbaa8ce21abb945ade8f3c005a"
+    },
+    {
+      "path": "games/three-little-pigs/style.css",
+      "existed": true,
+      "newHash": "5acecc302e79c2f677106abf29683369074771c5e969b991e42f0686e9bf32b6"
+    }
+  ]
+}

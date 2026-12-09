@@ -1,0 +1,50 @@
+{
+    "projectPath":  "C:\\Users\\stephen.cline\\Documents\\hands-on-trackpad",
+    "files":  [
+                  {
+                      "path":  "admin-settings.html",
+                      "existed":  true,
+                      "installedHash":  "55A3EC760A6DFA51EFA6A33A54394E2449F5C6CB9353984443BC91F4F7E8E43F"
+                  },
+                  {
+                      "path":  "admin-settings.js",
+                      "existed":  true,
+                      "installedHash":  "586EF4E7BF59F5544F6DEE3ADD6670293F1131361249B8BC0F0CBFBEC2B18595"
+                  },
+                  {
+                      "path":  "games/hoop-hopper/game.js",
+                      "existed":  false,
+                      "installedHash":  "A9F8C0E4E6DF73C97D4E92D93E50FD0E7AA76C902E75D26E16B70210FCE8543B"
+                  },
+                  {
+                      "path":  "games/hoop-hopper/index.html",
+                      "existed":  false,
+                      "installedHash":  "1A1CC1ACC803712B1D5362910D6C2D2E785C9CB236BE4A01EC7CD37F007F5DD7"
+                  },
+                  {
+                      "path":  "games/hoop-hopper/model.js",
+                      "existed":  false,
+                      "installedHash":  "C89A41A9A1284D9B319904427F16C703370374A401B53C387837C28686161C03"
+                  },
+                  {
+                      "path":  "games/hoop-hopper/style.css",
+                      "existed":  false,
+                      "installedHash":  "C4D307107E1B2863520F15843749D8F398B271AB2D4807D09A77276B64F4F14F"
+                  },
+                  {
+                      "path":  "games/hoop-hopper/thumb.svg",
+                      "existed":  false,
+                      "installedHash":  "0B1A6F31BE8767507E2AB3D961D410D299EAB412B39F4811310084CC07AEBDD2"
+                  },
+                  {
+                      "path":  "index.html",
+                      "existed":  true,
+                      "installedHash":  "368F7DFF18B05FFED31D4BEAA0187ACA78FBCE315890ABD5A0999B1F3752500E"
+                  },
+                  {
+                      "path":  "server.js",
+                      "existed":  true,
+                      "installedHash":  "831E210549F79293F5338F9425CEEC605B7E9771A90F89A8918127919F0B7BCD"
+                  }
+              ]
+}

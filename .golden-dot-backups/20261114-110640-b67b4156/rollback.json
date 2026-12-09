@@ -1,0 +1,50 @@
+{
+    "projectPath":  "C:\\Users\\stephen.cline\\Documents\\hands-on-trackpad",
+    "files":  [
+                  {
+                      "path":  "admin-settings.html",
+                      "existed":  true,
+                      "installedHash":  "B39D5DB81D85FE0D79436D056AD798601B5CC7B753FB0CFD0A939A346C6C6EC3"
+                  },
+                  {
+                      "path":  "admin-settings.js",
+                      "existed":  true,
+                      "installedHash":  "E529D99015FAA661D9C3C7F8ED49E77919853688D2DF20CBCDB06F849F8A16BF"
+                  },
+                  {
+                      "path":  "games/golden-dot/game.js",
+                      "existed":  false,
+                      "installedHash":  "CB4A18EF8572F0ED79ECEC7C420A4DB85A4D11140ADB430F71165EA7D6006AEE"
+                  },
+                  {
+                      "path":  "games/golden-dot/index.html",
+                      "existed":  false,
+                      "installedHash":  "E1F12657A07E49819AEA2D80977A9F7A15A94BCFC2E77DBD235C4EB5C0103762"
+                  },
+                  {
+                      "path":  "games/golden-dot/model.js",
+                      "existed":  false,
+                      "installedHash":  "5203C53E9ECE66411D29BE81A3FB1BFB9F788576AF9AAAEFE99E5C2E2E8D636A"
+                  },
+                  {
+                      "path":  "games/golden-dot/style.css",
+                      "existed":  false,
+                      "installedHash":  "74EA5D8C31EAC027C10E8E6F703061B0B9C5C5011710111723DD445DA58ABC03"
+                  },
+                  {
+                      "path":  "games/golden-dot/thumb.svg",
+                      "existed":  false,
+                      "installedHash":  "06A29E8065409C085E1AFC4DAA627952B6BF910BFFF288D0F07F7A8332235563"
+                  },
+                  {
+                      "path":  "index.html",
+                      "existed":  true,
+                      "installedHash":  "B07ED72A1155EFD7B140BF028E95184C2A9D13E953BA46CB740205053B3FAC80"
+                  },
+                  {
+                      "path":  "server.js",
+                      "existed":  true,
+                      "installedHash":  "FDC884F163AEC768E5F75AD2DAF3A2EF79FDE93482774F3C5273A63C20BC011B"
+                  }
+              ]
+}

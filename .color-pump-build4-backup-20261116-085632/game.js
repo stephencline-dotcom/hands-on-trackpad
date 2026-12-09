@@ -1,0 +1,75 @@
+(()=>{'use strict';
+const $=id=>document.getElementById(id),canvas=$('play'),ctx=canvas.getContext('2d');
+const W=440,H=720,KEY='color-pump-progress-v1',COLORS=['#29caff','#ff463c','#ffe22b','#9b6aff'];
+const levels=[
+ {name:'Color Stream',speed:105,length:2050,seed:11,rows:[['dots',0],['sides',0],['gate',0],['dots',0],['sides',0],['gate',0],['dots',0],['finish',0]]},
+ {name:'Color Traffic',speed:118,length:3650,seed:22,rows:[['dots',0],['gate',1],['pushwall',0],['sides',0],['lane',1],['pushwall',1],['gate',0],['sweep',0],['lane',0],['pushwall',2],['gate',1],['finish',0]]},
+ {name:'Zigzag Rush',speed:130,length:4600,seed:33,rows:[['lane',0],['pushwall',1],['sweep',0],['gate',1],['lane',1],['pushwall',2],['sides',1],['sweep',1],['lane',0],['pushwall',0],['gate',0],['sweep',0],['pushwall',1],['finish',0]]}
+];
+let progress={unlocked:1,times:[null,null,null]};try{const p=JSON.parse(localStorage.getItem(KEY)||'null');if(p&&Array.isArray(p.times)){progress.unlocked=Math.max(1,Math.min(3,Number(p.unlocked)||1));progress.times=p.times.slice(0,3);}}catch{}
+let level=0,mode='ready',preview=false,player={x:220,y:550,size:21},objects=[],particles=[],travel=0,elapsed=0,drag=false,target=null,dragPointer=null,last=performance.now(),sound=true,audio=null,session=null,boardBusy=false,demoClock=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(progress));}catch{}}
+function tone(freq=480,duration=.12){if(!sound)return;try{audio ||=new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=freq;g.gain.setValueAtTime(.035,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+duration);}catch{}}
+function fmt(ms){const t=Math.floor(ms/100);return `${Math.floor(t/600)}:${String(Math.floor(t/10)%60).padStart(2,'0')}.${t%10}`;}
+function burst(x,y,color,count=18){for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,s=60+Math.random()*200;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.65,color});}}
+function obstacle(type,x,y,size,color,extra={}){return {type,x,y,size,color,baseX:x,vx:0,vy:0,hit:false,...extra};}
+function makeCourse(i){
+ const d=levels[i],out=[],space=d.length/(d.rows.length+1);
+ d.rows.forEach(([kind,variant],index)=>{
+  const y=-160-index*space;
+  if(kind==='dots')for(const x of [95,165,275,345])out.push(obstacle('circle',x,y+(x%3)*19,16,0));
+  if(kind==='sides'){
+   for(const x of [43,75,365,397])out.push(obstacle('block',x,y,22,1));
+   for(const x of [190,250])out.push(obstacle('circle',x,y-35,17,0));
+  }
+  if(kind==='gate'){
+   const opening=variant?285:155;
+   for(let x=20;x<420;x+=27){if(Math.abs(x-opening)<65)continue;out.push(obstacle('block',x,y,13,index%2?2:1));}
+   out.push(obstacle('circle',opening,y-50,17,0));
+  }
+  if(kind==='sweep'){
+   for(let x=42;x<420;x+=31){if(x>180&&x<270)continue;out.push(obstacle('block',x,y,14,1,{moving:true,phase:index*.8}));}
+   for(const x of [197,243])out.push(obstacle('circle',x,y-44,15,0));
+  }
+  // A matching-color wall, bordered by dangerous red blocks. Students must push through blue.
+  if(kind==='pushwall'){
+   const center=[220,175,265][variant%3],halfWidth=variant===2?67:80;
+   for(let x=14;x<=426;x+=27){
+    const blue=Math.abs(x-center)<=halfWidth;
+    for(const offset of [0,28])out.push(obstacle(blue?'circle':'block',x,y+offset,blue?12:13,blue?0:1));
+   }
+  }
+  // Staggered traffic: broad readable lanes rather than random impossible clutter.
+  if(kind==='lane'){
+   const center=variant?315:125;
+   for(let x=20;x<420;x+=27){if(Math.abs(x-center)<74)continue;out.push(obstacle('block',x,y,13,1));}
+   for(const x of [center-25,center,center+25])out.push(obstacle('circle',x,y+31,12,0));
+  }
+  if(kind==='finish')out.push(obstacle('finish',220,y,1,2));
+ });
+ return out;
+}
+function dialog(primary,fn,secondary,other){$('overlay').hidden=false;$('primary').textContent=primary;$('primary').onclick=fn;$('demo').hidden=!secondary;if(secondary){$('demo').textContent=secondary;$('demo').onclick=other;}}
+function setup(i,teacher=false){level=i;preview=teacher;mode='ready';player={x:220,y:550,size:21};objects=makeCourse(i);particles=[];travel=0;elapsed=0;drag=false;target=null;demoClock=0;$('levelsPanel').hidden=true;$('level').textContent=`Level ${i+1} / 3`;$('headline').textContent=`Level ${i+1} — ${levels[i].name}`;$('instructions').textContent=teacher?'Teacher preview: no scores or progress saved.':'Click and HOLD the blue square. Steer as the course scrolls toward you. Blue is safe to push; avoid red, yellow, and purple.';$('progress').textContent='0% through course';dialog('Start Playing',()=>{mode='playing';$('overlay').hidden=true;},'Show Me',()=>{preview=true;mode='demo';$('overlay').hidden=true;});}
+function fail(){if(mode!=='playing')return;mode='failed';release();tone(170,.3);burst(player.x,player.y,'#ff4b65',40);$('headline').textContent='Color Crash!';$('instructions').textContent='Avoid different colors. Try steering earlier!';dialog('Try Again',()=>setup(level,preview),'Levels',showLevels);}
+function win(){if(mode!=='playing')return;mode='won';release();tone(850,.3);burst(player.x,player.y,'#ffe22b',65);const ms=Math.max(100,Math.round(elapsed));if(!preview){if(progress.times[level]===null||ms<progress.times[level])progress.times[level]=ms;progress.unlocked=Math.max(progress.unlocked,Math.min(3,level+2));save();submit(ms);} $('headline').textContent='🌟 Course Complete!';$('instructions').textContent=`Time: ${fmt(ms)}${preview?' — demonstration, not scored.':''}`;dialog(level===2?'Choose Levels':'Next Level',()=>level===2?showLevels():setup(level+1,preview),'Play Again',()=>setup(level,preview));}
+function intersects(o){const dx=Math.abs(player.x-o.x),dy=Math.abs(player.y-o.y);if(o.type==='circle'){const cx=Math.max(player.x-player.size/2,Math.min(o.x,player.x+player.size/2)),cy=Math.max(player.y-player.size/2,Math.min(o.y,player.y+player.size/2));return Math.hypot(cx-o.x,cy-o.y)<o.size;}return dx<player.size/2+o.size&&dy<player.size/2+o.size;}
+function collide(){for(const o of objects){if(o.hit||o.type==='finish'||o.y<-45||o.y>H+45)continue;if(!intersects(o))continue;if(o.color!==0){fail();return;}const dx=o.x-player.x,dy=o.y-player.y,d=Math.max(1,Math.hypot(dx,dy));o.vx+=(dx/d)*110;o.vy+=(dy/d)*70;o.x=Math.max(o.size+8,Math.min(W-o.size-8,o.x+dx/d*2));o.y+=dy/d*2;if(Math.random()<.15)burst(o.x,o.y,COLORS[0],2);}}
+function moveTo(x,y){const dx=x-player.x,dy=y-player.y,steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/3));for(let k=0;k<steps;k++){player.x=Math.max(21,Math.min(W-21,player.x+dx/steps));player.y=Math.max(65,Math.min(H-32,player.y+dy/steps));collide();if(mode==='failed')return;}}
+function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
+function frozen(){return document.body.classList.contains('student-screen-frozen')||document.getElementById('studentFreezeOverlay')?.hidden===false;}
+canvas.addEventListener('pointerdown',e=>{if(mode!=='playing'||frozen()||e.button!==0)return;const p=point(e);if(Math.hypot(p.x-player.x,p.y-player.y)>40)return;e.preventDefault();drag=true;dragPointer=e.pointerId;target=p;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!drag||dragPointer!==e.pointerId||mode!=='playing')return;e.preventDefault();target=point(e);});
+function release(){drag=false;target=null;dragPointer=null;}canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);window.addEventListener('blur',release);document.addEventListener('visibilitychange',()=>{if(document.hidden)release();});
+function showLevels(){release();mode='ready';$('overlay').hidden=true;$('levelsPanel').hidden=false;const grid=$('levelButtons');grid.replaceChildren();levels.forEach((d,i)=>{const b=document.createElement('button');b.textContent=`${i+1} · ${d.name}`;b.disabled=i>=progress.unlocked;b.onclick=()=>setup(i);grid.append(b);});}
+$('choose').onclick=showLevels;$('closeLevels').onclick=()=>setup(level,preview);$('pause').onclick=()=>{if(mode==='playing'){mode='paused';release();$('headline').textContent='Paused';$('instructions').textContent='The course is stopped. Resume when ready.';dialog('Resume',()=>{mode='playing';$('overlay').hidden=true;},'Restart',()=>setup(level,preview));}};$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'🔊 Sound':'🔇 Muted';};
+window.trackpadTeacherSkipAdapter={advance(){if(level>=2)return false;setup(level+1,true);return true;}};
+function draw(now){ctx.clearRect(0,0,W,H);const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#180c29');g.addColorStop(1,'#270e36');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.strokeStyle='#ffffff0b';ctx.lineWidth=1;for(let x=0;x<W;x+=36){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=travel%48;y<H;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+ ctx.fillStyle='#ffe12d';for(const x of [6,W-18])for(let y=travel%34-34;y<H;y+=34){ctx.fillRect(x,y,12,22);}for(const o of objects){if(o.y<-45||o.y>H+45)continue;if(o.type==='finish'){ctx.strokeStyle='#ffe22b';ctx.lineWidth=5;ctx.setLineDash([10,9]);ctx.beginPath();ctx.moveTo(16,o.y);ctx.lineTo(W-16,o.y);ctx.stroke();ctx.setLineDash([]);continue;}ctx.save();ctx.shadowColor=COLORS[o.color];ctx.shadowBlur=12;ctx.fillStyle=COLORS[o.color];if(o.type==='circle'){ctx.beginPath();ctx.arc(o.x,o.y,o.size,0,Math.PI*2);ctx.fill();}else{ctx.translate(o.x,o.y);ctx.rotate(o.angle||0);ctx.fillRect(-o.size,-o.size,o.size*2,o.size*2);}ctx.restore();}
+ for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/.65);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;ctx.save();ctx.translate(player.x,player.y);ctx.shadowColor='#29caff';ctx.shadowBlur=22;ctx.fillStyle='#29caff';ctx.fillRect(-11,-11,22,22);ctx.shadowBlur=0;ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.strokeRect(-11,-11,22,22);ctx.restore();if(drag){ctx.strokeStyle='#ffffff77';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(player.x,player.y,21,0,Math.PI*2);ctx.stroke();}ctx.fillStyle='#ffffffaa';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('HOLD + DRAG TO STEER',W/2,H-13);}
+function frame(now){const dt=Math.min(.04,(now-last)/1000);last=now;const active=(mode==='playing'||mode==='demo')&&!frozen();if(active){if(mode==='playing')elapsed+=dt*1000;else demoClock+=dt;const speed=levels[level].speed;const steps=Math.max(1,Math.ceil(speed*dt/3));for(let i=0;i<steps;i++){const amount=speed*dt/steps;travel+=amount;for(const o of objects){o.y+=amount+o.vy*dt/steps;o.x+=o.vx*dt/steps;o.vx*=.992;o.vy*=.985;if(o.moving)o.x=o.baseX+Math.sin(travel/95+o.phase)*22;}if(mode==='demo'){const desired=220+Math.sin(demoClock*.8)*42;player.x+=(desired-player.x)*.04;}else if(drag&&target){const dx=target.x-player.x,dy=target.y-player.y,d=Math.hypot(dx,dy);const max=420*dt/steps;if(d>1)moveTo(player.x+dx*Math.min(1,max/d),player.y+dy*Math.min(1,max/d));}collide();if(mode==='failed')break;}if(travel>=levels[level].length){if(mode==='demo')setup(level,true);else if(mode==='playing')win();}}
+ for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;}particles=particles.filter(p=>p.life>0);$('timer').textContent=fmt(elapsed);$('progress').textContent=`${Math.min(100,Math.floor(travel/levels[level].length*100))}% through course`;draw(now);requestAnimationFrame(frame);}requestAnimationFrame(frame);
+let busy=false;async function refreshBoard(){if(busy)return;busy=true;try{const response=await fetch('/api/game-scores?game=color-pump',{cache:'no-store'});if(!response.ok)return;const d=await response.json();session=d.classSession;$('board').hidden=!d.show;const ol=$('board').querySelector('ol');ol.replaceChildren();for(let i=0;i<3;i++){const li=document.createElement('li'),s=d.scores?.[i];li.textContent=s?`${i+1}. ${s.name||'Player'} — ${Math.floor(s.score/100000000)} levels · ${fmt(99999999-(s.score%100000000))}`:`${i+1}. —`;ol.append(li);}}catch{}finally{busy=false;}}
+async function submit(ms){try{if(!session)await refreshBoard();if(!session)return;const studentId=window.trackpadStudentProfile?.getStudentId?.()||localStorage.getItem('color-pump-id')||crypto.randomUUID();localStorage.setItem('color-pump-id',studentId);const name=(window.trackpadStudentProfile?.getName?.()||localStorage.getItem('moving-sound-student-name-v1')||'Player').slice(0,40);const count=progress.times.filter(x=>Number.isFinite(x)).length,total=progress.times.reduce((a,x)=>a+(Number.isFinite(x)?x:0),0);const score=count*100000000+Math.max(1,99999999-Math.min(99999998,total));await fetch('/api/game-scores?game=color-pump',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({classSession:session,studentId,name,runId:crypto.randomUUID(),score})});refreshBoard();}catch{}}
+refreshBoard();setInterval(refreshBoard,15000);setup(0);
+})();

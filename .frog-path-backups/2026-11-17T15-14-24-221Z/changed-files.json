@@ -1,0 +1,18 @@
+[
+  {
+    "path": "frog-path-score-store.js",
+    "previouslyExisted": true
+  },
+  {
+    "path": "games/frogs-find-the-path/game.js",
+    "previouslyExisted": true
+  },
+  {
+    "path": "games/frogs-find-the-path/index.html",
+    "previouslyExisted": true
+  },
+  {
+    "path": "games/frogs-find-the-path/score-client.js",
+    "previouslyExisted": true
+  }
+]

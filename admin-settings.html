@@ -50,6 +50,7 @@
 <label class="admin-toggle-row" for="blackHoleGameActive"><input id="blackHoleGameActive" type="checkbox" checked><span>Black Hole</span></label>
 <label class="admin-toggle-row" for="inOrbitGameActive"><input id="inOrbitGameActive" type="checkbox" checked><span>In Orbit</span></label>
 <label class="admin-toggle-row" for="balloonMazeGameActive"><input id="balloonMazeGameActive" type="checkbox" checked><span>Balloon Maze</span></label>
+<label class="admin-toggle-row" for="splatterPaintGameActive"><input id="splatterPaintGameActive" type="checkbox" checked><span>Splatter Paint</span></label>
 <label class="admin-toggle-row" for="colorPumpGameActive"><input id="colorPumpGameActive" type="checkbox" checked><span>Color Pump</span></label>
 <label class="admin-toggle-row" for="bugMeadowGameActive">
                   <input id="bugMeadowGameActive" type="checkbox" checked />
@@ -195,6 +196,7 @@
                 Firefly Forest
               </button>
 <button class="admin-tab-button" type="button" role="tab" id="tabFollowBird" aria-controls="panelFollowBird" aria-selected="false" data-tab="followbird">Follow the Bird</button>
+<button class="admin-tab-button" type="button" role="tab" id="tabSplatterPaint" aria-controls="panelSplatterPaint" aria-selected="false" data-tab="splatterpaint">Splatter Paint</button>
 <button class="admin-tab-button" type="button" role="tab" id="tabQuick" aria-controls="panelQuick" aria-selected="false" data-tab="quick">
                 Fullscreen Trackpad
               </button>
@@ -250,6 +252,7 @@
           <button id="backToAvailabilityBtn" class="admin-back-availability" type="button" hidden>Back to Activity Availability</button>
 
 <section class="admin-tab-content" id="panelGoldenDot" role="tabpanel" aria-labelledby="tabGoldenDot" aria-hidden="true"><section class="admin-task-card"><h2>Golden Dot</h2><label class="admin-toggle-row" for="goldenDotHitsGoal"><span>Golden Dot — hits per level (5–50)</span><input id="goldenDotHitsGoal" class="admin-task-input" type="number" min="5" max="50" step="1" value="50" style="width:85px"></label></section></section>
+<section class="admin-tab-content" id="panelSplatterPaint" role="tabpanel" aria-labelledby="tabSplatterPaint" aria-hidden="true"><section class="admin-task-card"><h2>Splatter Paint</h2><p class="admin-task-help">Enable or disable this activity in Activity Availability. Click Save Settings below to apply changes for students.</p><label class="admin-toggle-row" for="splatterPaintRequireClickAndDrag"><input id="splatterPaintRequireClickAndDrag" type="checkbox" /><span>Require click and drag</span></label><label class="admin-toggle-row" for="splatterPaintSoundEnabled"><input id="splatterPaintSoundEnabled" type="checkbox" checked /><span>Sound effects</span></label></section></section>
 <section class="admin-tab-content" id="panelFollowBird" role="tabpanel" aria-labelledby="tabFollowBird" aria-hidden="true"><section class="admin-task-card"><h2>Follow the Bird</h2><label class="admin-toggle-row" for="followBirdClickingEnabled">
                   <input id="followBirdClickingEnabled" type="checkbox" />
                   <span>Enable Follow the Bird Clicking Mode</span>
@@ -2648,7 +2651,7 @@
       </section>
     </main>
     <script src="freeze-screen.js?v=timer-1"></script>
-    <script src="games/pumpkin-studio/admin.js?v=2"></script><script src="games/turkey-design-studio/admin.js?v=1"></script><script src="games/dream-house-studio/admin.js?v=1"></script><script src="games/color-by-number/model.js?v=seasonal2"></script><script src="games/color-by-number/admin.js?v=seasonal2"></script><script src="games/tracing-studio/admin.js?v=boundary6"></script><script src="games/parking-path/admin.js?v=dispatch1"></script><script src="games/basket-fall/admin.js?v=round-reactions9"></script><script src="games/on-the-hill/admin.js?v=1"></script><script src="games/worm-dig/admin.js?v=1"></script><script src="games/penguin-drop/admin.js?v=1"></script><script src="games/cookie-studio/admin.js?v=1"></script><script src="games/melon-heist/admin.js?v=1"></script>
+    <script src="games/pumpkin-studio/admin.js?v=2"></script><script src="games/turkey-design-studio/admin.js?v=1"></script><script src="games/dream-house-studio/admin.js?v=1"></script><script src="games/color-by-number/model.js?v=seasonal2"></script><script src="games/color-by-number/admin.js?v=seasonal2"></script><script src="games/tracing-studio/admin.js?v=boundary6"></script><script src="games/parking-path/admin.js?v=1"></script><script src="games/basket-fall/admin.js?v=round-reactions9"></script><script src="games/on-the-hill/admin.js?v=1"></script><script src="games/worm-dig/admin.js?v=1"></script><script src="games/penguin-drop/admin.js?v=1"></script><script src="games/cookie-studio/admin.js?v=1"></script><script src="games/melon-heist/admin.js?v=1"></script>
     <script src="games/three-little-pigs/admin.js?v=1"></script>
     <script src="games/harvest-heroes/admin.js?v=1"></script>
     <script src="games/river-trail/visitor-settings.js?v=1"></script>

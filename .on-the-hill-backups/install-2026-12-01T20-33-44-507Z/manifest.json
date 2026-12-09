@@ -1,0 +1,50 @@
+[
+  {
+    "path": "index.html",
+    "existed": true
+  },
+  {
+    "path": "admin-settings.html",
+    "existed": true
+  },
+  {
+    "path": "admin-settings.js",
+    "existed": true
+  },
+  {
+    "path": "server.js",
+    "existed": true
+  },
+  {
+    "path": "classroom-scores.js",
+    "existed": true
+  },
+  {
+    "path": "games/on-the-hill/admin.js",
+    "existed": false
+  },
+  {
+    "path": "games/on-the-hill/art.js",
+    "existed": false
+  },
+  {
+    "path": "games/on-the-hill/core.js",
+    "existed": false
+  },
+  {
+    "path": "games/on-the-hill/game.js",
+    "existed": false
+  },
+  {
+    "path": "games/on-the-hill/index.html",
+    "existed": false
+  },
+  {
+    "path": "games/on-the-hill/style.css",
+    "existed": false
+  },
+  {
+    "path": "games/on-the-hill/thumb.svg",
+    "existed": false
+  }
+]

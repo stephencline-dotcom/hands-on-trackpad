@@ -1,0 +1,65 @@
+{
+  "installedAt": "2026-10-15T16:43:32.791Z",
+  "files": [
+    {
+      "path": "admin-settings.html",
+      "existed": true,
+      "newHash": "f6e47fe6ee793cc8a0f828b2f143eca434a229a985f268c564ef2b3717e60ca0"
+    },
+    {
+      "path": "admin-settings.js",
+      "existed": true,
+      "newHash": "3af30d61c7703fa4eebde09a00f6102b93f3455bc75e5ed95af4a1eff39a3703"
+    },
+    {
+      "path": "games/pumpkin-studio/README.md",
+      "existed": false,
+      "newHash": "bc6fa383014d4886de9c12a8c91e5583eb0cc3ffde8c364450fedba3e41944f8"
+    },
+    {
+      "path": "games/pumpkin-studio/admin.js",
+      "existed": false,
+      "newHash": "f930a8d4402b941e108cf0834b925da125c35d3d5388f0af52dfc9dd4475b5c9"
+    },
+    {
+      "path": "games/pumpkin-studio/art.js",
+      "existed": false,
+      "newHash": "801a5a1a8ff8e658c3e39d051c19fe8d185732101b0d1b75a1b7b7989ea7db6a"
+    },
+    {
+      "path": "games/pumpkin-studio/index.html",
+      "existed": false,
+      "newHash": "9c9e5d855642dd1c7a7af93c89910f4c88d149fc795e1731f9d8043987315849"
+    },
+    {
+      "path": "games/pumpkin-studio/model.js",
+      "existed": false,
+      "newHash": "cdd493872580d5f019e3f453b57301463f27adb56640ee6ef4c7b497c77f6082"
+    },
+    {
+      "path": "games/pumpkin-studio/script.js",
+      "existed": false,
+      "newHash": "8614249ce9c8652c5a0b8442e0472c22a6654f1995fdebf6fa6e34a5b15485dd"
+    },
+    {
+      "path": "games/pumpkin-studio/style.css",
+      "existed": false,
+      "newHash": "3ebfd4b5f57cb9a8e1b9596fa10de3490d2ce3443af4102e02992e36076bea4c"
+    },
+    {
+      "path": "games/pumpkin-studio/thumb.svg",
+      "existed": false,
+      "newHash": "5db61691aa7bcbe36a0cb96188327d25ee6e692a084a2253b8ab4b83c1028243"
+    },
+    {
+      "path": "index.html",
+      "existed": true,
+      "newHash": "ad7f4dde4e8c20af955123ef96267451b811b3e70533cbe5cac319f740c42416"
+    },
+    {
+      "path": "server.js",
+      "existed": true,
+      "newHash": "f82d92a042091bc07a6052db6590d83a6b525cb709da2f7094c4aa460c3af22f"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "installedAt": "2026-10-15T15:22:22.390Z",
+  "files": [
+    {
+      "path": "games/three-little-pigs/action-icons.svg",
+      "existed": false,
+      "newHash": "1b76031b2b784db1f460360f2da5a0cf5997ddb0e385c19e1d76ffa98e07f819"
+    },
+    {
+      "path": "games/three-little-pigs/index.html",
+      "existed": true,
+      "newHash": "0e484ea460adc8113ad9833ba84c58d1791b7970365be35ec61278c3d33125ef"
+    },
+    {
+      "path": "games/three-little-pigs/script.js",
+      "existed": true,
+      "newHash": "64e5827087e34213a0916c9ae1d4b3d103f8119408f4500f1e34e74dd4805d26"
+    },
+    {
+      "path": "games/three-little-pigs/style.css",
+      "existed": true,
+      "newHash": "aafe35c6abb07b8c1fe3739cca4e02438121783f55306d75e32a2eb4878da2cd"
+    }
+  ]
+}

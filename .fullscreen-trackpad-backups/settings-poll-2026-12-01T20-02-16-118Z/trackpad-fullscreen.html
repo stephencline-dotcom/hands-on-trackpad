@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trackpad Hand Trainer - Fullscreen Trackpad</title>
+    <link rel="stylesheet" href="style.css" />
+      <link rel="stylesheet" href="freeze-screen.css" />
+</head>
+  <body class="trackpad-full-page" data-game-active-key="fullscreenGameActive">
+    <audio id="clickHoldAudio" src="sounds/click and hold.mp3" preload="auto" loop></audio>
+    <audio id="slideAndClickAudio" src="sounds/clickandslide.mp3" preload="auto" loop></audio>
+    <audio id="justSlideAudio" src="sounds/justslide.mp3" preload="auto" loop></audio>
+    <audio id="bunnyEarsAudio" src="sounds/bunny-ears.mp3" preload="auto" loop></audio>
+
+    <div id="audioUnlockZone" class="audio-unlock-zone" role="button" tabindex="0" aria-label="Enable sound">
+      <span class="audio-unlock-dot" aria-hidden="true"></span>
+      <span class="audio-unlock-label">Tap to Enable Sound</span>
+    </div>
+
+    <div id="bunnyRain" class="bunny-rain" aria-hidden="true"></div>
+
+    <aside id="task1Timer" class="task1-timer" aria-label="Task 1 timer" hidden>
+      <div class="task1-timer-label">TASK 1</div>
+      <div class="task1-timer-track">
+        <div id="task1TimerFill" class="task1-timer-fill"></div>
+      </div>
+      <div id="task1TimerTime" class="task1-timer-time">0.0s</div>
+    </aside>
+
+    <aside id="task2Counter" class="task2-counter" aria-label="Task 2 click counter" hidden>
+      <div class="task2-counter-label">TASK 2 CLICKS</div>
+      <div id="task2CounterValue" class="task2-counter-value">0 / 0</div>
+      <div class="task2-counter-track">
+        <div id="task2CounterFill" class="task2-counter-fill"></div>
+      </div>
+    </aside>
+
+    <aside id="task3Timer" class="task3-timer" aria-label="Task 3 drag timer" hidden>
+      <div class="task3-timer-label">TASK 3 DRAG</div>
+      <div class="task3-timer-track">
+        <div id="task3TimerFill" class="task3-timer-fill"></div>
+      </div>
+      <div id="task3TimerTime" class="task3-timer-time">0.0s</div>
+    </aside>
+
+    <aside id="task4Timer" class="task3-timer" aria-label="Task 4 scrolling timer" hidden>
+      <div class="task3-timer-label">TASK 4 SCROLL</div>
+      <div class="task3-timer-track">
+        <div id="task4TimerFill" class="task3-timer-fill"></div>
+      </div>
+      <div id="task4TimerTime" class="task3-timer-time">0.0s</div>
+    </aside>
+
+    <div id="task1SuccessPopup" class="task1-success-popup" role="status" aria-live="polite">Way to go!</div>
+    <div id="task1BalloonLayer" class="task1-balloon-layer" aria-hidden="true"></div>
+    <div id="trainingPausedOverlay" class="training-paused-overlay" role="status" aria-live="polite" hidden>
+      <div class="training-paused-card">Training is paused by admin.</div>
+    </div>
+
+    <main class="trackpad-full-shell game-shell">
+      <header class="trackpad-full-header game-header">
+        <a class="trackpad-home-link" href="index.html" aria-label="Home" title="Home">
+          <img class="home-btn-icon" src="images/home-icon.svg" alt="" aria-hidden="true" />
+        </a>
+        <div class="game-heading">
+          <p class="game-category">Training</p>
+          <h1 class="game-title">Fullscreen Trackpad Trainer</h1>
+        </div>
+      </header>
+
+      <p class="game-instructions">Follow the active task and complete each trackpad challenge.</p>
+
+      <section class="game-stats" aria-live="polite">
+        <div class="game-stat">
+          <span class="label">Active Task</span>
+          <span id="activeTaskPrompt" class="value active-task-prompt" role="status">Task: Slide</span>
+        </div>
+      </section>
+
+      <section class="trackpad-stage game-stage" aria-label="Fullscreen trackpad interaction area">
+        <section id="scene" class="scene scene-fullscreen" aria-label="Interactive trackpad trainer">
+          <img class="trackpad" src="images/trackpad.png" alt="Trackpad" draggable="false" />
+          <img id="task3Present" class="task3-present" src="images/present.svg" alt="Present" draggable="false" hidden />
+          <img id="leftHand" class="hand left-hand" src="images/left-hand-transparent.png" alt="Left hand" draggable="false" />
+          <img id="rightHand" class="hand right-hand" src="images/right-hand-transparent.png" alt="Right hand" draggable="false" />
+          <img id="bunnyEars" class="bunny-ears" src="images/bunny-ears.png" alt="Bunny ears" draggable="false" />
+          <div id="pressIndicator" class="press-indicator" aria-hidden="true"></div>
+        </section>
+      </section>
+
+      <section class="game-guide" aria-label="Trackpad Guide">
+        <p class="pad-label">Trackpad Guide</p>
+        <section class="scene" aria-label="Trackpad hand position reference">
+          <img class="trackpad" src="images/trackpad.png" alt="Trackpad" draggable="false" />
+          <img class="hand left-hand" src="images/left-hand-transparent.png" alt="Left hand" draggable="false" />
+          <img class="hand right-hand" src="images/right-hand-transparent.png" alt="Right hand" draggable="false" />
+          <div class="press-indicator" aria-hidden="true"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="game-access.js"></script>
+    <script src="movement-mode.js"></script>
+    <script src="trackpad-guide.js"></script>
+    <script src="trackpad-fullscreen.js"></script>
+    <script src="freeze-screen.js"></script>
+<script src="input-device-guard.js"></script>
+</body>
+</html>

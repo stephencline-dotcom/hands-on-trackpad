@@ -1,0 +1,1525 @@
+/* Deer Run game-specific visuals only.
+   Shared game shell/layout comes from:
+   ../moving-sound-mini-game/styles.css
+*/
+
+.deer-run-page {
+  margin: 0;
+  min-height: 100svh;
+}
+
+.deer-arena {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #bde7ff;
+  user-select: none;
+}
+
+.forest-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.forest-sky {
+  position: absolute;
+  inset: 0 0 42%;
+  background:
+    radial-gradient(
+      circle at 78% 18%,
+      rgba(255, 244, 174, 0.95) 0 28px,
+      rgba(255, 244, 174, 0.35) 29px 52px,
+      transparent 53px
+    ),
+    linear-gradient(
+      180deg,
+      #7fcdf4 0%,
+      #bce7f3 62%,
+      #d9f0df 100%
+    );
+}
+
+.forest-trees {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.forest-trees-back {
+  bottom: 31%;
+  height: 46%;
+  opacity: 0.76;
+  background:
+    radial-gradient(
+      circle at 25px 42px,
+      #6d9855 0 34px,
+      transparent 35px
+    ),
+    radial-gradient(
+      circle at 92px 68px,
+      #5e8b49 0 42px,
+      transparent 43px
+    ),
+    radial-gradient(
+      circle at 155px 35px,
+      #769f5b 0 36px,
+      transparent 37px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 50px,
+      #765a3b 51px 63px,
+      transparent 64px 120px
+    );
+  background-size:
+    190px 120px,
+    215px 130px,
+    225px 115px,
+    125px 100%;
+  background-repeat:
+    repeat-x,
+    repeat-x,
+    repeat-x,
+    repeat-x;
+}
+
+.forest-trees-front {
+  bottom: 24%;
+  height: 54%;
+  background:
+    radial-gradient(
+      ellipse at 45px 58px,
+      #315f38 0 48px,
+      transparent 49px
+    ),
+    radial-gradient(
+      ellipse at 150px 84px,
+      #3b7040 0 58px,
+      transparent 59px
+    ),
+    radial-gradient(
+      ellipse at 250px 48px,
+      #285632 0 50px,
+      transparent 51px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 88px,
+      #5b402b 89px 107px,
+      #704d30 108px 114px,
+      transparent 115px 188px
+    );
+  background-size:
+    290px 150px,
+    330px 160px,
+    355px 145px,
+    190px 100%;
+  background-repeat:
+    repeat-x,
+    repeat-x,
+    repeat-x,
+    repeat-x;
+}
+
+.forest-ground {
+  position: absolute;
+  inset: 68% 0 0;
+  background:
+    radial-gradient(
+      ellipse at 8% 18%,
+      #5f8f45 0 18px,
+      transparent 19px
+    ),
+    radial-gradient(
+      ellipse at 31% 12%,
+      #74a653 0 22px,
+      transparent 23px
+    ),
+    radial-gradient(
+      ellipse at 64% 20%,
+      #507f3d 0 20px,
+      transparent 21px
+    ),
+    radial-gradient(
+      ellipse at 88% 10%,
+      #6b9b4c 0 24px,
+      transparent 25px
+    ),
+    linear-gradient(
+      180deg,
+      #67994b 0%,
+      #4f7a3c 28%,
+      #76593b 29%,
+      #8b6945 58%,
+      #6f5036 100%
+    );
+}
+
+.player-deer {
+  position: absolute;
+  z-index: 15;
+  left: 24%;
+  bottom: 22%;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  font-size: 4rem;
+  line-height: 1;
+  transform: translate(-50%, 0);
+  touch-action: none;
+  filter:
+    drop-shadow(
+      0 6px 5px rgba(15, 23, 42, 0.25)
+    );
+}
+
+.deer-start-button {
+  position: absolute;
+  z-index: 25;
+  left: 50%;
+  bottom: 36px;
+  transform: translateX(-50%);
+  min-width: 140px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #172033;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow:
+    0 6px 14px rgba(15, 23, 42, 0.2);
+}
+
+.deer-status {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: 7px;
+  transform: translateX(-50%);
+  width: min(92%, 650px);
+  margin: 0;
+  color: #f8fafc;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.8);
+}
+
+.deer-arena-timer {
+  position: absolute;
+  z-index: 20;
+  top: 10px;
+  right: 12px;
+  min-width: 64px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #172033;
+  text-align: center;
+  box-shadow:
+    0 5px 14px rgba(15, 23, 42, 0.16);
+}
+
+.deer-arena-timer-label {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.deer-arena-timer-value {
+  display: block;
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+/* Match the compact Bug Meadow shell. */
+
+.deer-run-page .game-header .back-button .home-btn-icon {
+  width: 19px;
+  height: 19px;
+  max-width: 19px;
+  max-height: 19px;
+  display: block;
+  object-fit: contain;
+}
+
+.deer-run-page .imported-trackpad-guide.game-guide {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  padding: 0.12rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+}
+
+.deer-run-page .imported-trackpad-guide-label {
+  margin: 0;
+  text-align: center;
+}
+
+.deer-run-page .imported-trackpad-scene {
+  width: 390px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.deer-run-page .game-shell {
+  align-content: start;
+  gap: 0.32rem;
+}
+
+.deer-run-page .game-stage-wrap,
+.deer-run-page .game-stage {
+  margin-bottom: 0;
+}
+
+/* Deer faces forward into the run. */
+.player-deer {
+  transform: translate(-50%, 0) scaleX(-1);
+}
+
+.player-deer {
+  cursor: grab;
+}
+
+.player-deer.is-dragging {
+  cursor: grabbing;
+}
+
+/* DEER RUN FOREST SCROLL */
+
+.forest-trees-back,
+.forest-trees-front {
+  will-change: background-position;
+}
+
+.forest-trees-back.is-running {
+  animation:
+    deerForestBackScroll 7s linear infinite;
+}
+
+.forest-trees-front.is-running {
+  animation:
+    deerForestFrontScroll 4.2s linear infinite;
+}
+
+@keyframes deerForestBackScroll {
+  from {
+    background-position-x: 0;
+  }
+
+  to {
+    background-position-x: -250px;
+  }
+}
+
+@keyframes deerForestFrontScroll {
+  from {
+    background-position-x: 0;
+  }
+
+  to {
+    background-position-x: -380px;
+  }
+}
+
+/* DEER RUN FOREST OBSTACLES */
+
+.forest-obstacle {
+  position: absolute;
+  z-index: 12;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.forest-obstacle-rabbit {
+  font-size: 3rem;
+  line-height: 1;
+  filter:
+    drop-shadow(
+      0 4px 4px rgba(15, 23, 42, 0.22)
+    );
+}
+
+.forest-obstacle-image {
+  display: block;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.forest-obstacle-rabbit {
+  animation:
+    deerRabbitHop 0.55s ease-in-out infinite;
+}
+
+@keyframes deerRabbitHop {
+  0%,
+  100% {
+    transform:
+      translate(-50%, -50%)
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      translateY(-18px);
+  }
+}
+
+.forest-obstacle-falcon {
+  animation:
+    deerFalconGlide 0.8s ease-in-out infinite;
+}
+
+.forest-obstacle-falcon .forest-obstacle-image {
+  width: 82px;
+  height: 82px;
+}
+
+@keyframes deerFalconGlide {
+  0%,
+  100% {
+    transform:
+      translate(-50%, -50%)
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      translateY(-6px);
+  }
+}
+
+/* Falcon travels right-to-left, so face it into its flight path. */
+.forest-obstacle-falcon .forest-obstacle-image {
+  transform: scaleX(-1);
+}
+
+/* DEER RUN FOX */
+
+.forest-obstacle-fox {
+  animation:
+    deerFoxRun 0.28s ease-in-out infinite;
+}
+
+.forest-obstacle-fox .forest-obstacle-image {
+  width: 82px;
+  height: 82px;
+}
+
+@keyframes deerFoxRun {
+  0%,
+  100% {
+    transform:
+      translate(-50%, -50%)
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      translateY(-4px);
+  }
+}
+
+/* DEER RUN OWL */
+
+.forest-obstacle-owl {
+  width: 30px;
+  height: 30px;
+  animation:
+    deerOwlFly 0.7s ease-in-out infinite;
+}
+
+.forest-obstacle-owl .forest-obstacle-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes deerOwlFly {
+  0%,
+  100% {
+    transform:
+      translate(-50%, -50%)
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      translateY(-5px);
+  }
+}
+
+.forest-obstacle-fox {
+  animation:
+    deerFoxRun 0.28s ease-in-out infinite;
+}
+
+.forest-obstacle-fox .forest-obstacle-image {
+  width: 82px;
+  height: 82px;
+}
+
+@keyframes deerFoxRun {
+  0%,
+  100% {
+    transform:
+      translate(-50%, -50%)
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      translateY(-4px);
+  }
+}
+
+.forest-obstacle-owl {
+  width: 28px;
+  height: 28px;
+  animation:
+    deerOwlFly 0.7s ease-in-out infinite;
+}
+
+.forest-obstacle-owl .forest-obstacle-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes deerOwlFly {
+  0%,
+  100% {
+    transform:
+      translate(-50%, -50%)
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      translateY(-5px);
+  }
+}
+
+/* FOREST DEPTH DETAILS */
+
+.forest-ground::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34%;
+  background:
+    repeating-linear-gradient(
+      105deg,
+      transparent 0 15px,
+      rgba(44, 100, 49, 0.8) 16px 18px,
+      transparent 19px 34px
+    );
+  opacity: 0.8;
+}
+
+.forest-ground::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  height: 10px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(66, 45, 29, 0.26) 0 14px,
+      transparent 15px 31px
+    );
+  border-radius: 50%;
+}
+
+/* SCROLLING FOREST FLOOR DETAILS */
+
+.forest-details {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  height: 28%;
+  pointer-events: none;
+
+  background:
+    /* flowers */
+    radial-gradient(
+      circle at 38px 72%,
+      #f9a8d4 0 4px,
+      transparent 5px
+    ),
+    radial-gradient(
+      circle at 44px 68%,
+      #fff7ed 0 3px,
+      transparent 4px
+    ),
+
+    /* mushrooms */
+    radial-gradient(
+      ellipse at 118px 78%,
+      #dc2626 0 9px,
+      transparent 10px
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0 112px,
+      #f3e5c8 113px 121px,
+      transparent 122px 100%
+    ),
+
+    /* rocks */
+    radial-gradient(
+      ellipse at 210px 82%,
+      #7c8793 0 18px,
+      #5f6974 19px 24px,
+      transparent 25px
+    ),
+
+    /* yellow flowers */
+    radial-gradient(
+      circle at 286px 70%,
+      #facc15 0 5px,
+      transparent 6px
+    ),
+
+    /* small log */
+    linear-gradient(
+      8deg,
+      transparent 0 71%,
+      #6b4428 72% 80%,
+      transparent 81%
+    );
+
+  background-size:
+    340px 100%,
+    340px 100%,
+    340px 100%,
+    340px 100%,
+    340px 100%,
+    340px 100%,
+    340px 100%;
+
+  background-repeat:
+    repeat-x;
+}
+
+.forest-details.is-running {
+  animation:
+    deerForestDetailsScroll 4.2s linear infinite;
+}
+
+@keyframes deerForestDetailsScroll {
+  from {
+    background-position-x:
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0;
+  }
+
+  to {
+    background-position-x:
+      -340px,
+      -340px,
+      -340px,
+      -340px,
+      -340px,
+      -340px,
+      -340px;
+  }
+}
+
+/* CLEAN UP FOREST FLOOR DECORATIONS */
+
+/* Remove the artificial grass-line overlay. */
+.forest-ground::before {
+  display: none;
+}
+
+/* Simplify scrolling details to natural-looking rocks and flowers. */
+.forest-details {
+  background:
+    radial-gradient(
+      ellipse at 75px 82%,
+      #7c8793 0 18px,
+      #5f6974 19px 24px,
+      transparent 25px
+    ),
+    radial-gradient(
+      circle at 180px 72%,
+      #facc15 0 5px,
+      transparent 6px
+    ),
+    radial-gradient(
+      circle at 265px 76%,
+      #f9a8d4 0 5px,
+      transparent 6px
+    ),
+    radial-gradient(
+      circle at 271px 72%,
+      #fff7ed 0 3px,
+      transparent 4px
+    );
+
+  background-size:
+    340px 100%,
+    340px 100%,
+    340px 100%,
+    340px 100%;
+
+  background-repeat:
+    repeat-x;
+}
+
+@keyframes deerForestDetailsScroll {
+  from {
+    background-position-x:
+      0,
+      0,
+      0,
+      0;
+  }
+
+  to {
+    background-position-x:
+      -340px,
+      -340px,
+      -340px,
+      -340px;
+  }
+}
+
+/* ========================================
+   DEER RUN - TRACKPAD GUIDE TOGGLE TEST
+======================================== */
+
+body.trackpad-guide-off
+.imported-trackpad-guide {
+  display: none !important;
+}
+
+/*
+ * With the guide removed, allow the shell
+ * to devote the reclaimed space to the game.
+ */
+
+body.trackpad-guide-off
+.deer-run-shell {
+  min-height: 100vh;
+}
+
+body.trackpad-guide-off
+.arena-wrap {
+  flex: 1;
+  min-height: 0;
+}
+
+body.trackpad-guide-off
+.arena-frame {
+  height: calc(100vh - 245px);
+  min-height: 500px;
+  max-height: none;
+}
+
+body.trackpad-guide-off
+.deer-arena {
+  height: 100%;
+  min-height: 500px;
+}
+
+/*
+ * Shorter Chromebook screens.
+ */
+
+@media (max-height: 800px) {
+
+  body.trackpad-guide-off
+  .arena-frame {
+    height: calc(100vh - 215px);
+    min-height: 430px;
+  }
+
+  body.trackpad-guide-off
+  .deer-arena {
+    min-height: 430px;
+  }
+}
+
+/* ========================================
+   DEER RUN - GUIDE OFF COMPACT TOP BAR
+======================================== */
+
+/*
+ * When the Trackpad Guide is disabled,
+ * put directions and stats on one compact row.
+ */
+
+body.trackpad-guide-off
+.deer-run-shell {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto;
+
+  grid-template-rows:
+    auto
+    auto
+    minmax(0, 1fr);
+
+  column-gap: 18px;
+  row-gap: 8px;
+
+  align-items: center;
+}
+
+/* Header still spans the full width. */
+
+body.trackpad-guide-off
+.game-header {
+  grid-column: 1 / -1;
+  grid-row: 1;
+
+  margin-bottom: 0;
+}
+
+/* Directions become the left side of one slim row. */
+
+body.trackpad-guide-off
+.game-instructions {
+  grid-column: 1;
+  grid-row: 2;
+
+  align-self: center;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 0 4px;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  font-size:
+    clamp(0.88rem, 1.15vw, 1.05rem);
+
+  line-height: 1.15;
+}
+
+/* Stats sit on the right side of that same row. */
+
+body.trackpad-guide-off
+.game-stats {
+  grid-column: 2;
+  grid-row: 2;
+
+  width: auto;
+
+  margin: 0;
+  padding: 0;
+
+  justify-self: end;
+  align-self: center;
+}
+
+body.trackpad-guide-off
+.game-stats-row {
+  display: flex;
+
+  gap: 6px;
+
+  margin: 0;
+}
+
+body.trackpad-guide-off
+.game-stat {
+  min-width: 0;
+
+  padding:
+    6px 10px;
+
+  border-radius: 999px;
+}
+
+body.trackpad-guide-off
+.game-stat .label {
+  font-size: 0.72rem;
+}
+
+body.trackpad-guide-off
+.game-stat .value {
+  font-size: 1rem;
+}
+
+/* Arena immediately follows the compact bar. */
+
+body.trackpad-guide-off
+.arena-wrap {
+  grid-column: 1 / -1;
+  grid-row: 3;
+
+  align-self: stretch;
+
+  width: 100%;
+  min-height: 0;
+
+  margin: 0;
+}
+
+/*
+ * Use essentially all remaining viewport height.
+ */
+
+body.trackpad-guide-off
+.arena-frame {
+  width: min(100%, 1380px);
+
+  height:
+    calc(100vh - 165px);
+
+  min-height: 500px;
+
+  margin:
+    0 auto;
+
+  max-height: none;
+}
+
+body.trackpad-guide-off
+.deer-arena {
+  width: 100%;
+  height: 100%;
+
+  min-height: 500px;
+}
+
+/* Hide score if the shared layout marks it preserve-only. */
+
+body.trackpad-guide-off
+.game-preserve-only {
+  display: none;
+}
+
+/* Smaller Chromebook displays */
+
+@media (max-height: 800px) {
+
+  body.trackpad-guide-off
+  .deer-run-shell {
+    row-gap: 5px;
+  }
+
+  body.trackpad-guide-off
+  .game-stat {
+    padding:
+      4px 8px;
+  }
+
+  body.trackpad-guide-off
+  .arena-frame {
+    height:
+      calc(100vh - 145px);
+
+    min-height: 430px;
+  }
+
+  body.trackpad-guide-off
+  .deer-arena {
+    min-height: 430px;
+  }
+}
+
+/* ========================================
+   DEER RUN - GUIDE OFF VIEWPORT FIT
+======================================== */
+
+body.trackpad-guide-off {
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.trackpad-guide-off
+.deer-run-shell {
+  box-sizing: border-box;
+
+  height: 100vh;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+body.trackpad-guide-off
+.arena-wrap {
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.trackpad-guide-off
+.arena-frame {
+  box-sizing: border-box;
+
+  height: 100%;
+  min-height: 0;
+}
+
+body.trackpad-guide-off
+.deer-arena {
+  box-sizing: border-box;
+
+  height: 100%;
+  min-height: 0;
+}
+
+/* ========================================
+   DEER RUN - COMPACT GUIDE ON TOP AREA
+======================================== */
+
+/*
+ * Keep directions and stats on one compact row
+ * when the Trackpad Guide is visible.
+ */
+
+body:not(.trackpad-guide-off)
+.deer-run-shell {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto;
+
+  grid-template-rows:
+    auto
+    auto
+    auto
+    auto;
+
+  column-gap: 14px;
+  row-gap: 6px;
+
+  align-items: center;
+}
+
+/* Header spans the full page. */
+
+body:not(.trackpad-guide-off)
+.game-header {
+  grid-column: 1 / -1;
+  grid-row: 1;
+
+  margin-bottom: 0;
+
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* Slightly tighten the title area. */
+
+body:not(.trackpad-guide-off)
+.game-category {
+  margin-bottom: 2px;
+}
+
+body:not(.trackpad-guide-off)
+.game-title {
+  margin: 0;
+
+  line-height: 1.05;
+}
+
+/* Directions on the left. */
+
+body:not(.trackpad-guide-off)
+.game-instructions {
+  grid-column: 1;
+  grid-row: 2;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 0 4px;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  font-size:
+    clamp(0.82rem, 1vw, 0.98rem);
+
+  line-height: 1.1;
+}
+
+/* Stats on the same row, right side. */
+
+body:not(.trackpad-guide-off)
+.game-stats {
+  grid-column: 2;
+  grid-row: 2;
+
+  width: auto;
+
+  margin: 0;
+  padding: 0;
+
+  justify-self: end;
+}
+
+body:not(.trackpad-guide-off)
+.game-stats-row {
+  display: flex;
+
+  gap: 5px;
+
+  margin: 0;
+}
+
+body:not(.trackpad-guide-off)
+.game-stat {
+  min-width: 0;
+
+  padding:
+    4px 8px;
+
+  border-radius: 999px;
+}
+
+body:not(.trackpad-guide-off)
+.game-stat .label {
+  font-size: 0.65rem;
+}
+
+body:not(.trackpad-guide-off)
+.game-stat .value {
+  font-size: 0.92rem;
+}
+
+/* Game stage directly underneath. */
+
+body:not(.trackpad-guide-off)
+.arena-wrap {
+  grid-column: 1 / -1;
+  grid-row: 3;
+
+  margin-top: 0;
+}
+
+/*
+ * Trackpad Guide gets the full width underneath
+ * and sits closer to the game.
+ */
+
+body:not(.trackpad-guide-off)
+.imported-trackpad-guide {
+  grid-column: 1 / -1;
+  grid-row: 4;
+
+  margin-top: 2px;
+}
+
+/*
+ * Pull a little height out of the arena itself
+ * so more of the Trackpad Guide is visible
+ * without causing extra page scrolling.
+ */
+
+body:not(.trackpad-guide-off)
+.arena-frame {
+  max-height:
+    calc(100vh - 330px);
+}
+
+body:not(.trackpad-guide-off)
+.deer-arena {
+  min-height: 385px;
+}
+
+/* Chromebook / shorter-screen tuning */
+
+@media (max-height: 800px) {
+
+  body:not(.trackpad-guide-off)
+  .game-header {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  body:not(.trackpad-guide-off)
+  .game-stat {
+    padding:
+      3px 7px;
+  }
+
+  body:not(.trackpad-guide-off)
+  .game-stat .label {
+    font-size: 0.6rem;
+  }
+
+  body:not(.trackpad-guide-off)
+  .game-stat .value {
+    font-size: 0.84rem;
+  }
+
+  body:not(.trackpad-guide-off)
+  .arena-frame {
+    max-height:
+      calc(100vh - 300px);
+  }
+
+  body:not(.trackpad-guide-off)
+  .deer-arena {
+    min-height: 350px;
+  }
+}
+
+/* ========================================
+   DEER RUN - FULL DIRECTIONS WITHOUT EXTRA HEIGHT
+======================================== */
+
+/*
+ * Keep the directions on one line,
+ * but let them use the available width
+ * instead of truncating with an ellipsis.
+ */
+
+body:not(.trackpad-guide-off)
+.game-instructions {
+  overflow: visible;
+
+  white-space: nowrap;
+  text-overflow: clip;
+
+  font-size:
+    clamp(0.74rem, 0.92vw, 0.94rem);
+}
+
+/*
+ * Make the stats just a little tighter
+ * horizontally so the instruction text
+ * gets more room without changing height.
+ */
+
+body:not(.trackpad-guide-off)
+.game-stats-row {
+  gap: 4px;
+}
+
+body:not(.trackpad-guide-off)
+.game-stat {
+  padding:
+    4px 7px;
+}
+
+/*
+ * Give the directions column priority
+ * while keeping stats visible.
+ */
+
+body:not(.trackpad-guide-off)
+.deer-run-shell {
+  grid-template-columns:
+    minmax(0, 1fr)
+    max-content;
+}
+
+
+/* ========================================
+   DEER RUN - GUIDE ON FULL ARENA FIX
+======================================== */
+
+/*
+ * Keep the entire Deer Run arena inside its
+ * frame when the Trackpad Guide is visible.
+ * This preserves the Start button and status
+ * at the bottom of the arena.
+ */
+
+body:not(.trackpad-guide-off)
+.arena-frame {
+  box-sizing: border-box;
+
+  height: 430px;
+  min-height: 430px;
+  max-height: 430px;
+
+  overflow: hidden;
+}
+
+body:not(.trackpad-guide-off)
+.deer-arena {
+  box-sizing: border-box;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 0;
+  max-height: none;
+}
+
+/*
+ * Shorter classroom / Chromebook displays.
+ */
+
+@media (max-height: 800px) {
+
+  body:not(.trackpad-guide-off)
+  .arena-frame {
+    height: 390px;
+    min-height: 390px;
+    max-height: 390px;
+  }
+
+  body:not(.trackpad-guide-off)
+  .deer-arena {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+/* ========================================
+   DEER RUN - GUIDE ON SIDE DOCK
+======================================== */
+
+/*
+ * Wide screens:
+ * game on the left, Trackpad Guide on the right.
+ */
+
+@media (min-width: 1250px) {
+
+  body:not(.trackpad-guide-off)
+  .deer-run-shell {
+    grid-template-columns:
+      minmax(0, 1fr)
+      285px;
+
+    grid-template-rows:
+      auto
+      auto
+      minmax(0, 1fr);
+
+    column-gap: 18px;
+    row-gap: 6px;
+
+    width: 100%;
+    max-width: none;
+
+    box-sizing: border-box;
+  }
+
+  /*
+   * Header still spans everything.
+   */
+
+  body:not(.trackpad-guide-off)
+  .game-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  /*
+   * Directions left, stats right across
+   * the full top row above the game.
+   */
+
+  body:not(.trackpad-guide-off)
+  .game-instructions {
+    grid-column: 1;
+    grid-row: 2;
+
+    align-self: center;
+  }
+
+  body:not(.trackpad-guide-off)
+  .game-stats {
+    grid-column: 2;
+    grid-row: 2;
+
+    justify-self: end;
+  }
+
+  /*
+   * Main Deer Run arena.
+   */
+
+  body:not(.trackpad-guide-off)
+  .arena-wrap {
+    grid-column: 1;
+    grid-row: 3;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+
+    align-self: start;
+  }
+
+  body:not(.trackpad-guide-off)
+  .arena-frame {
+    width: 100%;
+
+    height: 500px;
+    min-height: 500px;
+    max-height: 500px;
+
+    margin: 0;
+  }
+
+  body:not(.trackpad-guide-off)
+  .deer-arena {
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+  }
+
+  /*
+   * Trackpad Guide becomes a right-side dock.
+   */
+
+  body:not(.trackpad-guide-off)
+  .imported-trackpad-guide {
+    grid-column: 2;
+    grid-row: 3;
+
+    align-self: start;
+    justify-self: stretch;
+
+    width: 100%;
+    max-width: 285px;
+
+    margin: 0;
+
+    box-sizing: border-box;
+  }
+
+  body:not(.trackpad-guide-off)
+  .imported-trackpad-scene {
+    width: 100%;
+
+    box-sizing: border-box;
+  }
+}
+
+/*
+ * Very wide classroom displays:
+ * give the game more room while keeping
+ * the guide comfortably sized.
+ */
+
+@media (min-width: 1600px) {
+
+  body:not(.trackpad-guide-off)
+  .deer-run-shell {
+    grid-template-columns:
+      minmax(0, 1fr)
+      300px;
+
+    column-gap: 22px;
+  }
+
+  body:not(.trackpad-guide-off)
+  .imported-trackpad-guide {
+    max-width: 300px;
+  }
+}
+
+/*
+ * Short but wide displays:
+ * preserve the Start button and status.
+ */
+
+@media (min-width: 1250px) and (max-height: 800px) {
+
+  body:not(.trackpad-guide-off)
+  .arena-frame {
+    height: 440px;
+    min-height: 440px;
+    max-height: 440px;
+  }
+}
+
+/* ========================================
+   DEER RUN - CENTER SIDE TRACKPAD GUIDE
+======================================== */
+
+@media (min-width: 1250px) {
+
+  body:not(.trackpad-guide-off)
+  .imported-trackpad-guide {
+    align-self: center;
+  }
+}
+
+/* Default action: click the deer to jump. */
+.player-deer { cursor: pointer; }
+.player-deer.is-dragging { cursor: grabbing; }
+
+/* Hit feedback uses decoration only: the deer and its hitbox never shift. */
+.player-deer.deer-hit-feedback::after {
+  content: ''; position:absolute; inset:-14px; pointer-events:none;
+  border:5px solid #ffae25; border-radius:50%;
+  background:#ffd33c33;
+  box-shadow:0 0 0 5px #fff8cc,0 0 24px 10px #ffd63a99;
+  animation:deer-hit-ring .7s ease-out both;
+}
+.player-deer.deer-hit-feedback::before {
+  content:'!'; position:absolute; top:-35px; right:-18px;
+  width:32px; height:32px; display:grid; place-items:center;
+  border:3px solid #fff8d1; border-radius:50%; background:#ffb62f;
+  color:#63380c; font:900 27px/1 system-ui; pointer-events:none;
+  transform:scaleX(-1); animation:deer-hit-mark .7s ease-out both;
+}
+@keyframes deer-hit-ring {
+  0% {opacity:1;transform:scale(.82) translateX(0)}
+  18% {opacity:1;transform:scale(1) translateX(-5px)}
+  35% {opacity:1;transform:scale(1.04) translateX(5px)}
+  52% {opacity:1;transform:scale(1.06) translateX(-3px)}
+  70% {opacity:.9;transform:scale(1.1) translateX(0)}
+  100% {opacity:0;transform:scale(1.22)}
+}
+@keyframes deer-hit-mark {0%,70%{opacity:1}100%{opacity:0}}
+.student-screen-frozen .player-deer::before,
+.student-screen-frozen .player-deer::after {animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .player-deer.deer-hit-feedback::after{animation-name:deer-hit-ring-still}
+  @keyframes deer-hit-ring-still{0%,70%{opacity:1}100%{opacity:0}}
+}

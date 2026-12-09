@@ -1,0 +1,30 @@
+=== FROGS FIND THE PATH - BUILD 1 INSTALL ===
+PASS - All intended changes prepared before installation
+PASS - JavaScript syntax
+PASS - 225 generated paths, score validation, duplicate handling and stale-session protection
+PASS - Homepage card and reorder support
+PASS - Enable/disable checkbox, shared settings persistence and direct-URL gate
+PASS - Shared Top 3/name visibility and Start a New Class integration
+PASS - Freeze Screen, teacher skip adapter, student name controls and results hooks installed
+PASS - No score data, credentials or other game files changed
+
+Branch: main
+Current commit: a774ec5
+Backup: C:\Users\stephen.cline\Documents\hands-on-trackpad\.frog-path-backups\2026-11-17T14-48-19-480Z
+
+=== CHANGED FILES ===
+admin-settings.html
+admin-settings.js
+frog-path-score-store.js
+games/frogs-find-the-path/core.js
+games/frogs-find-the-path/game.js
+games/frogs-find-the-path/index.html
+games/frogs-find-the-path/score-client.js
+games/frogs-find-the-path/style.css
+games/frogs-find-the-path/thumb.svg
+index.html
+server.js
+
+NEXT: Restart the Node server, open the homepage and test Frogs Find the Path.
+Live classroom/Render/Supabase verification is still required.
+No commit, push or deployment was performed.

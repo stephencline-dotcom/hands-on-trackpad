@@ -1,0 +1,10 @@
+[
+  {
+    "path": "admin-settings.html",
+    "existed": true
+  },
+  {
+    "path": "admin-game-order.js",
+    "existed": false
+  }
+]

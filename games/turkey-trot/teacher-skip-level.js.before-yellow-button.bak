@@ -1,0 +1,71 @@
+(() => {
+  "use strict";
+
+  const pages = [
+    "index.html",
+    "woodland.html",
+    "creek-hop.html",
+    "finale.html"
+  ];
+
+  const currentPage = location.pathname.split("/").pop() || "index.html";
+  const current = pages.indexOf(currentPage);
+  if (current < 0 || current === pages.length - 1) return;
+
+  let teacher = false;
+  try {
+    teacher = sessionStorage.getItem("handsOnTrackpadTeacherSession") === "true";
+  } catch {}
+
+  if (!teacher) return;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "⏭ Skip Level";
+  button.setAttribute("aria-label", "Teacher: skip to next enabled level");
+
+  Object.assign(button.style, {
+    position: "fixed",
+    top: "18px",
+    left: "50%",
+    transform: "translateX(-50%)",
+    zIndex: "9999",
+    padding: "10px 22px",
+    borderRadius: "999px",
+    border: "2px solid white",
+    background: "#174d76",
+    color: "white",
+    font: "bold 16px Arial, sans-serif",
+    boxShadow: "0 3px 12px #0005",
+    cursor: "pointer"
+  });
+
+  button.addEventListener("click", async () => {
+    if (button.disabled) return;
+
+    button.disabled = true;
+    button.textContent = "Loading next level...";
+
+    try {
+      const response = await fetch("/api/settings", { cache: "no-store" });
+      if (!response.ok) throw new Error("Settings unavailable");
+
+      const settings = await response.json();
+
+      for (let i = current + 1; i < pages.length; i++) {
+        if (settings[`turkeyTrotLevel${i + 1}Enabled`] !== false) {
+          location.assign(pages[i]);
+          return;
+        }
+      }
+
+      button.textContent = "No next enabled level";
+    } catch (error) {
+      button.textContent = "Retry Skip Level";
+      button.disabled = false;
+      console.error("Teacher skip failed:", error);
+    }
+  });
+
+  document.body.appendChild(button);
+})();

@@ -1,0 +1,38 @@
+[
+  {
+    "path": "games/turkey-trot/creek-hop.html",
+    "existed": true
+  },
+  {
+    "path": "games/turkey-trot/finale.html",
+    "existed": true
+  },
+  {
+    "path": "games/turkey-trot/finale.js",
+    "existed": true
+  },
+  {
+    "path": "games/turkey-trot/game.js",
+    "existed": true
+  },
+  {
+    "path": "games/turkey-trot/index.html",
+    "existed": true
+  },
+  {
+    "path": "games/turkey-trot/style.css",
+    "existed": true
+  },
+  {
+    "path": "games/turkey-trot/turkey-click-cursor.svg",
+    "existed": false
+  },
+  {
+    "path": "games/turkey-trot/woodland.html",
+    "existed": true
+  },
+  {
+    "path": "games/turkey-trot/woodland.js",
+    "existed": true
+  }
+]

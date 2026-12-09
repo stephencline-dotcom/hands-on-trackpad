@@ -1,0 +1,46 @@
+[
+  {
+    "path": "admin-settings.html",
+    "previouslyExisted": true
+  },
+  {
+    "path": "admin-settings.js",
+    "previouslyExisted": true
+  },
+  {
+    "path": "frog-path-score-store.js",
+    "previouslyExisted": false
+  },
+  {
+    "path": "games/frogs-find-the-path/core.js",
+    "previouslyExisted": false
+  },
+  {
+    "path": "games/frogs-find-the-path/game.js",
+    "previouslyExisted": false
+  },
+  {
+    "path": "games/frogs-find-the-path/index.html",
+    "previouslyExisted": false
+  },
+  {
+    "path": "games/frogs-find-the-path/score-client.js",
+    "previouslyExisted": false
+  },
+  {
+    "path": "games/frogs-find-the-path/style.css",
+    "previouslyExisted": false
+  },
+  {
+    "path": "games/frogs-find-the-path/thumb.svg",
+    "previouslyExisted": false
+  },
+  {
+    "path": "index.html",
+    "previouslyExisted": true
+  },
+  {
+    "path": "server.js",
+    "previouslyExisted": true
+  }
+]

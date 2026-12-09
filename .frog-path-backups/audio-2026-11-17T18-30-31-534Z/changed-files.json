@@ -1,0 +1,22 @@
+[
+  {
+    "path": "games\\frogs-find-the-path\\audio\\ribbit.mp3",
+    "previouslyExisted": false
+  },
+  {
+    "path": "games\\frogs-find-the-path\\audio\\frogbackground.mp3",
+    "previouslyExisted": false
+  },
+  {
+    "path": "games\\frogs-find-the-path\\game.js",
+    "previouslyExisted": true
+  },
+  {
+    "path": "games\\frogs-find-the-path\\index.html",
+    "previouslyExisted": true
+  },
+  {
+    "path": "games\\frogs-find-the-path\\frog-audio.js",
+    "previouslyExisted": false
+  }
+]

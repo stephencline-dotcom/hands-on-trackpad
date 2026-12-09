@@ -1,0 +1,24 @@
+=== FROGS FIND THE PATH - LEVEL AND TIME LEADERBOARD UPDATE ===
+PASS - All intended changes prepared before installation
+PASS - JavaScript syntax
+PASS - 225 generated paths, score validation, duplicate handling and stale-session protection
+PASS - Highest level first, then cumulative best successful times
+PASS - Attempts no longer affect leaderboard placement
+PASS - Live pond timer and total leaderboard time display
+PASS - Six-second reveal and dialog sizing files left unchanged
+PASS - Existing names, shared visibility, New Class and Freeze/teacher controls retained
+PASS - No score data, credentials or other game files changed
+
+Branch: main
+Current commit: a774ec5
+Backup: C:\Users\stephen.cline\Documents\hands-on-trackpad\.frog-path-backups\2026-11-17T15-14-24-221Z
+
+=== CHANGED FILES ===
+frog-path-score-store.js
+games/frogs-find-the-path/game.js
+games/frogs-find-the-path/index.html
+games/frogs-find-the-path/score-client.js
+
+NEXT: Restart the Node server, open the homepage and test Frogs Find the Path.
+Live classroom/Render/Supabase verification is still required.
+No commit, push or deployment was performed.

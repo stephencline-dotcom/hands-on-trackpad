@@ -1,0 +1,225 @@
+(() => {
+  'use strict';
+  const P=window.TortoisePuzzles, $=id=>document.getElementById(id);
+  const svg=$('tortoiseArena'), world=$('mechanisms'), controls=$('puzzleControls'), turtle=$('tortoise'), banner=$('puzzleMessage');
+  let state,level=0,last=0,resultShown=false,drag=null,started=false,sound=true,resumeStop=0;
+  let audio;
+  const adventure=new window.TortoiseAdventure.Adventure(svg,{
+    speak:speakDirection,autoSpeak:()=>started&&sound&&!frozen(),dragging:()=>Boolean(drag),
+    instruction:text=>{banner.textContent=text;},reward:()=>{tone(660);tone(830,.09);tone(990,.18);}
+  });
+  const frozen=()=>document.body.classList.contains('student-screen-frozen');
+  function tone(freq=540,delay=0){
+    if(!sound||frozen())return;
+    try{audio ||= new (window.AudioContext||window.webkitAudioContext)();audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.frequency.value=freq;const at=audio.currentTime+delay;g.gain.setValueAtTime(.045,at);g.gain.exponentialRampToValueAtTime(.001,at+.16);o.start(at);o.stop(at+.17);}catch{}
+  }
+  function choose(n){
+    const key=`tortoisePuzzleBag-journey-${n}`;let remaining=[];
+    try{remaining=JSON.parse(localStorage.getItem(key)||'[]');}catch{}
+    remaining=Array.isArray(remaining)?remaining.filter(id=>P.bank[n].some(p=>p.id===id)):[];
+    if(!remaining.length){
+      remaining=P.bank[n].map(p=>p.id);
+      for(let i=remaining.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[remaining[i],remaining[j]]=[remaining[j],remaining[i]];}
+      try{const prev=localStorage.getItem(key+'-last');if(remaining.at(-1)===prev)[remaining[0],remaining[remaining.length-1]]=[remaining.at(-1),remaining[0]];}catch{}
+    }
+    const id=remaining.pop();try{localStorage.setItem(key,JSON.stringify(remaining));localStorage.setItem(key+'-last',id);}catch{}
+    return P.bank[n].find(p=>p.id===id);
+  }
+  function load(n,puzzle){
+    level=n;state=P.create(puzzle||choose(n));banner.dataset.lastMessage=state.message;resultShown=false;drag=null;results?.hide();$('startOverlay').hidden=true;started=true;
+    $('tortoiseLevel').textContent=`${n+1} / ${P.bank.length}`;$('puzzleName').textContent=state.puzzle.title;
+    banner.textContent=n<6?'Let’s learn one new way to help Tortoise!':'Look at the trail. What will help Tortoise cross?';
+    try{localStorage.setItem('tortoiseJourneyStop-v1',String(n));}catch{}
+    adventure.reset(state,level);render();
+  }
+  const nextEnabled=()=>level+1<P.bank.length?level+1:-1;
+  const results=window.LevelResultController?new window.LevelResultController({
+    host:$('resultHost'),pauseGame:()=>{},onNextLevel:()=>load(nextEnabled()),onRetry:()=>load(level,state.puzzle),onPlayAgain:()=>load(0),onHome:()=>location.href='../../index.html',canPlaySound:()=>sound&&!frozen()
+  }):null;
+  function button(s,i,part,shape,label,extra=''){
+    return `<g class="puzzle-action ${extra}" data-i="${i}" data-part="${part}" role="button" tabindex="0" aria-label="${label}"><title>${label}</title>${shape}</g>`;
+  }
+  const rock=(x,y)=>`<path d="M${x-22},${y+13} L${x-25},${y-7} L${x-9},${y-25} L${x+14},${y-21} L${x+27},${y-3} L${x+20},${y+15} Z" fill="#7f96a6" stroke="#334e60" stroke-width="4"/><path d="M${x-12},${y-15} l15,-2" stroke="#cbdde5" stroke-width="5" stroke-linecap="round"/>`;
+  const plank=(x,y,w=100)=>`<g><rect x="${x}" y="${y+5}" width="${w}" height="22" rx="7" fill="#8b522e"/><rect x="${x}" y="${y}" width="${w}" height="22" rx="7" fill="#e4b15f" stroke="#82512f" stroke-width="4"/><path d="M${x+10},${y+7}h${w-20}M${x+15},${y+15}h${w-30}" stroke="#ffe19b" stroke-width="3"/><circle cx="${x+10}" cy="${y+13}" r="2" fill="#776a56"/><circle cx="${x+w-10}" cy="${y+13}" r="2" fill="#776a56"/></g>`;
+  const switchArt=(x,y,on)=>`<g><ellipse cx="${x}" cy="${y+5}" rx="30" ry="14" fill="#935d32"/><ellipse cx="${x}" cy="${y}" rx="29" ry="13" fill="${on?'#88dc70':'#ffcd4d'}" stroke="#6c5831" stroke-width="4"/><path d="M${x-9},${y-4}l9,8 9,-8" stroke="${on?'#3b8745':'#bb812d'}" stroke-width="3" fill="none"/><path d="M${x-17},${y-7}q9,-5 18,-4" stroke="#fff2b1" stroke-width="3" fill="none"/></g>`;
+  const gateArt=(x,a)=>`<g><path d="M${x-6},395V287h79v108" fill="none" stroke="#986339" stroke-width="9"/><g transform="translate(0 ${-110*a})"><rect x="${x+2}" y="315" width="58" height="78" rx="5" fill="#df9160" stroke="#885335" stroke-width="4"/><path d="M${x+5},335h52M${x+5},357h52M${x+5},379h52" stroke="#f5bd83" stroke-width="7"/><path d="M${x+6},318l50,70" stroke="#9a5735" stroke-width="7"/><circle cx="${x+32}" cy="350" r="15" fill="${a>.95?'#d4f0a8':'#ffe7a4'}" stroke="#c87c40" stroke-width="3"/><path d="${a>.95?`M${x+23},350l6,7 14,-15`:`M${x+25},343l14,14M${x+39},343l-14,14`}" fill="none" stroke="${a>.95?'#428545':'#cc6548'}" stroke-width="4"/></g></g>`;
+  const logArt=(x,y,w)=>`<g><rect x="${x}" y="${y+3}" width="${w}" height="25" rx="10" fill="#a46a38" stroke="#674527" stroke-width="3"/><path d="M${x+12},${y+8}h${w-24}M${x+18},${y+18}h${w-32}" stroke="#d29a57" stroke-width="4"/><ellipse cx="${x+4}" cy="${y+15}" rx="8" ry="13" fill="#efc77d" stroke="#795330" stroke-width="3"/><ellipse cx="${x+4}" cy="${y+15}" rx="4" ry="8" fill="none" stroke="#c4914c" stroke-width="2"/><path d="M${x+40},${y+13}q12,-5 17,0q-5,7 -17,0" fill="none" stroke="#795330" stroke-width="2"/></g>`;
+  function trailArt(){
+    let art='';let start=0;
+    for(const s of state.stations){
+      if(['bridge','log','ramp','lift'].includes(s.kind)){
+        const left=s.kind==='lift'?s.x-35:s.x+12,right=s.x+s.width*.62+(s.kind==='lift'?72:15);
+        art+=`<path d="M${start},397H${left}" stroke="#e4bd7c" stroke-width="17"/>`;start=right;
+      }
+    }
+    art+=`<path d="M${start},397H1000" stroke="#e4bd7c" stroke-width="17"/>`;
+    return art;
+  }
+  function connections(){
+    let art=state.puzzle.links.map(([from,to],n)=>{
+      const a=state.stations[from],b=state.stations[to];
+      const ax=a.kind==='stone'?a.x+130+42*a.side:a.x+a.width*.62;
+      const ay=a.kind==='stone'?340:386,bx=b.x+b.width*.31;
+      const top=180-n*12,color=window.TortoiseAdventure.colors[n%4];
+      return `<path d="M${ax},${ay}V${top+15} Q${ax},${top} ${ax+15},${top} H${bx-15} Q${bx},${top} ${bx},${top+15}V195" fill="none" stroke="#62492f" stroke-width="8"/><path class="signal-rope ${a.ready?'rope-active':''}" data-signal-from="${from}" data-signal-to="${to}" d="M${ax},${ay}V${top+15} Q${ax},${top} ${ax+15},${top} H${bx-15} Q${bx},${top} ${bx},${top+15}V195" fill="none" stroke="${color}" stroke-width="5"/><circle cx="${ax}" cy="${top+9}" r="10" fill="#c29454" stroke="#634629" stroke-width="3"/>`;
+    }).join('');
+    for(const s of state.stations){
+      if(s.unlock===null)continue;const prev=state.stations[s.unlock],ax=prev.x+prev.width*.31;
+      art+=`<path d="M${ax},310V165H${s.x}V170" fill="none" stroke="#62492f" stroke-width="7"/><path d="M${ax},310V165H${s.x}V170" fill="none" stroke="${prev.ready?'#88e191':'#f0d6a3'}" stroke-width="3"/>`;
+    }
+    return art;
+  }
+  function station(s,i){
+    const x=s.x,w=s.width*.62,a=s.ready?1:s.progress;let art='';
+    if(['bridge','log'].includes(s.kind))art+=`<path d="M${x+12},399Q${x+6},435 ${x+14},468L${x+8},520H${x+w+22}L${x+w+14},465Q${x+w+22},428 ${x+w+12},399Z" fill="#48bce1" stroke="#357e9d" stroke-width="4"/><path class="water-shimmer" d="M${x+24},422h${w-25}M${x+19},456h${w-20}M${x+27},491h${w-28}" stroke="#c7f5ff" stroke-width="4" fill="none"/><path d="M${x+11},398h${w+2}" stroke="#a0d968" stroke-width="7"/>`;
+    if(s.kind==='bridge'){
+      if(!s.ready)art+=`<path d="M${x+3},334v21h10M${x+w+28},334v21h-10" stroke="#b79a64" stroke-width="5" fill="none"/>`;
+      if(!s.prepared)art+=`<path d="M${x+12},392V286M${x+w-3},392V286" stroke="#87603f" stroke-width="9"/><path d="M${x+2},288h${w+12}" stroke="#62432d" stroke-width="9"/>`;
+      if(s.ready||s.phase==='moving'||s.prepared)art+=plank(x+3,335+63*a,w+25);
+      else{art+=`<rect class="drop-target" data-drop="${i}:plank" x="${x+2}" y="325" width="${w+28}" height="42" rx="7"/>`;art+=button(s,i,'plank',plank(x+3,265,w+25),'Drag plank across the creek','draggable');}
+    }
+    if(s.kind==='ramp'){
+      const tip=352+46*a;
+      art+=`<path d="M${x+14},399L${x+24},450H${x+w+5}L${x+w+16},399Z" fill="#70533d" stroke="#4e4030" stroke-width="3"/><path d="M${x+23},439l13,-17 16,16 19,-22 19,22 11,-15 16,16" fill="#a29176" stroke="#796b53" stroke-width="3"/>`;
+      art+=`<path d="M${x+3},398L${x+w+25},${tip}v23L${x+3},421Z" fill="#b57b3d" stroke="#714b2b" stroke-width="4"/><path d="M${x+9},402L${x+w+18},${tip+5}" stroke="#f4ce86" stroke-width="5"/>`;
+      if(!s.ready&&s.phase==='waiting'){
+        art+=button(s,i,'good',`<path d="M${x+w},359v34" stroke="#ffce52" stroke-width="16"/><circle cx="${x+w}" cy="375" r="26" fill="transparent"/>`,'Remove the high ramp support');
+        art+=button(s,i,'bad',`<circle cx="${x+8}" cy="398" r="24" fill="transparent"/><circle cx="${x+8}" cy="398" r="11" fill="#ffce52" stroke="#8b642f" stroke-width="3"/>`,'Remove the low ramp support');
+      }
+    }
+    if(s.kind==='stone'){
+      const pivot=x+130,start=pivot-42*s.side,end=pivot+42*s.side;
+      art+=`<path d="M${start-15},370V238h30v132" fill="#a37950" stroke="#654021" stroke-width="4"/><path d="M${start-19},238h38" stroke="#68482c" stroke-width="9"/>`;
+      art+=`<path d="M${start},240 L${end},${s.aligned?327:263}" stroke="#835432" stroke-width="14"/>`+gateArt(x-20,Math.max(0,(a-1.8/2.85)/(1-1.8/2.85)));
+      const opening=Math.max(0,(a-1.8/2.85)/(1-1.8/2.85));
+      art+=`<path d="M${end},340V190H${x+12}V${315-110*opening}" fill="none" stroke="#dfc69a" stroke-width="4"/><circle cx="${x+12}" cy="190" r="9" fill="#c29454" stroke="#634629" stroke-width="3"/>`;
+      art+=`<path d="M${end},349v21" stroke="#80613e" stroke-width="12"/>`+switchArt(end,340,s.aligned&&a>=1.8/2.85);
+      if(!s.ready&&s.phase==='waiting'){
+        art+=button(s,i,'turn',`<circle cx="${pivot}" cy="286" r="27" fill="#57c4d9" stroke="#264e66" stroke-width="4"/><text x="${pivot}" y="295" text-anchor="middle" font-size="28" fill="white">↻</text>`,'Turn stone ramp');
+        art+=button(s,i,'release',rock(start,210)+`<rect x="${start-23}" y="226" width="46" height="13" rx="4" fill="#ffce52"/>`,'Release stone');
+      }else art+=`<g transform="rotate(${Math.min(1,s.progress*2.85/1.8)*160} ${s.rockX} ${s.rockY})">${rock(s.rockX,s.rockY)}</g>`;
+    }
+    if(s.kind==='gate'){
+      art+=`<path d="M${x+w},386V258H${x+34}V${315-110*a}" fill="none" stroke="#dfc69a" stroke-width="4"/><circle cx="${x+34}" cy="258" r="9" fill="#c29454" stroke="#634629" stroke-width="3"/>`+gateArt(x+2,a);
+      art+=switchArt(x+w,386,s.prepared);
+      if(!s.ready&&s.phase==='waiting'){
+        art+=`<rect class="drop-target" data-drop="${i}:weight" x="${x+w-31}" y="340" width="62" height="56" rx="12"/>`;
+        art+=button(s,i,'weight',rock(x+w+55,370),'Drag stone onto gate switch','draggable');
+      }else art+=rock(x+w,370);
+    }
+    if(s.kind==='lift'){
+      const deck=398-90*a,bucket=292+90*a,end=x+w+72;
+      art+=`<path d="M${x-45},398V205H${x+w}" fill="none" stroke="#7c593c" stroke-width="11"/><path d="M${x-39},388V212H${x+w-10}" fill="none" stroke="#d6a568" stroke-width="3"/><circle cx="${x+w}" cy="207" r="17" fill="#d4a56b" stroke="#654021" stroke-width="4"/>`;
+      art+=`<path d="M${x-27},211V${deck}M${x+43},211V${deck}M${x+w},224V${bucket}" stroke="#dfc69a" stroke-width="4"/>`;
+      art+=`<path d="M${x+55},308L${end},398v22L${x+55},330Z" fill="#b57b3d" stroke="#704a2b" stroke-width="4"/><path d="M${x+57},312L${end-3},402" stroke="#f1c47c" stroke-width="4"/><path d="M${x+62},334v64M${end-10},414v15" stroke="#87623d" stroke-width="7"/>`;
+      art+=`<path d="M${x+w-25},399v35h50v-35" fill="#655039" stroke="#8c714d" stroke-width="3"/>`;
+      art+=plank(x-35,deck,90)+`<path d="M${x+w-25},${bucket}h50l-6,34h-38z" fill="#c5884f" stroke="#654021" stroke-width="4"/><path d="M${x+w-18},${bucket+10}h36M${x+w-14},${bucket+22}h28" stroke="#e2b975" stroke-width="3"/>`;
+      if(!s.ready&&s.phase==='waiting'){
+        art+=`<rect class="drop-target" data-drop="${i}:weight" x="${x+w-30}" y="280" width="60" height="56" rx="12"/>`;
+        art+=button(s,i,'weight',rock(x+w+55,370),'Drag stone into lift basket','draggable');
+      }else art+=rock(x+w,bucket+14);
+    }
+    if(s.kind==='log'){
+      art+=`<path d="M${x-10},393V192h${w+40}v201" fill="none" stroke="#87603f" stroke-width="9"/><path d="M${x+13},192v23M${x+w+9},192v23" stroke="#dec495" stroke-width="5"/>`;
+      const y=277+121*a;art+=`<g transform="rotate(${s.first&&s.phase==='waiting'?18:0} ${x+8} ${y})">${logArt(x+3,y,w+25)}</g>`;
+      if(!s.ready&&s.phase==='waiting'){
+        art+=button(s,i,'near',`<path d="M${x+13},215v62" stroke="#ffce52" stroke-width="8"/><circle cx="${x+13}" cy="240" r="26" fill="transparent"/>`,'Release rope nearest Tortoise');
+        if(!s.first)art+=button(s,i,'far',`<path d="M${x+w+9},215v62" stroke="#ffce52" stroke-width="8"/><circle cx="${x+w+9}" cy="240" r="26" fill="transparent"/>`,'Release far rope');
+        else art+=`<path d="M${x+w+9},215v20" stroke="#dfc69a" stroke-width="4"/>`;
+      }
+    }
+    if(s.inputs.length){
+      let end=s.kind==='lift'?207:s.kind==='bridge'?335+63*a:s.kind==='log'?277+121*a:352+46*a;
+      if(['bridge','log','ramp'].includes(s.kind)&&a>.82)end=end+(235-end)*((a-.82)/.18);
+      art+=`<path d="M${x+w/2},195V${end}" stroke="${s.ready?'#89d680':'#e8cc90'}" stroke-width="5"/><circle cx="${x+w/2}" cy="195" r="15" fill="${s.ready?'#78c76b':s.prepared?'#ffc957':'#b4c4ab'}" stroke="#446345" stroke-width="3"/>`;
+    }
+    if(s.inputs.length>1)art+=`<g>${s.inputs.map((from,n)=>`<circle cx="${x+w/2-10+n*20}" cy="195" r="8" fill="${s.signals.includes(from)?'#8ddd79':'#fff7d7'}" stroke="#557448" stroke-width="2"/>`).join('')}</g>`;
+    if(s.unlock!==null&&!state.stations[s.unlock].ready)art+=`<rect x="${x-30}" y="168" width="58" height="28" rx="8" fill="#385c4c"/><text x="${x-1}" y="187" text-anchor="middle" fill="white" font-size="11">LATCHED</text>`;
+    art+=`<text x="${x+w/2}" y="477" class="station-label" text-anchor="middle">${['bridge','ramp','stone','gate','lift','log'].indexOf(s.kind)>=0?{bridge:'BRIDGE',ramp:'RAMP',stone:'STONE',gate:'GATE',lift:'LIFT',log:'LOG'}[s.kind]:''}</text>`;
+    return `<g data-machine="${i}">${art}</g>`;
+  }
+  function speakDirection(text){
+    if(!sound||frozen()||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+    window.speechSynthesis.cancel();const voice=new window.SpeechSynthesisUtterance(text);voice.lang='en-US';voice.rate=.88;window.speechSynthesis.speak(voice);
+  }
+  function showDirection(readAloud=false){
+    if(!state||state.status!=='playing')return;
+    adventure.update(state,level,0,readAloud,true);
+  }
+  function placeTortoise(){
+    if(!state)return;const pose=P.surfacePose(state);
+    turtle.setAttribute('transform',`translate(${state.x},${pose.y-adventure.bounce()}) rotate(${pose.angle},0,7)`);
+    turtle.classList.toggle('walking',state.status==='playing'&&!state.stations.some(s=>!s.ready&&state.x>=(s.kind==='lift'?s.x:s.x-150)-.1));
+    $('raceProgress').setAttribute('width',String(40+(level+(state.x/state.goal))/P.bank.length*850));
+  }
+  function render(){
+    if(!state)return;
+    const focus=document.activeElement?.dataset;const focusKey=focus?.part?`${focus.i}:${focus.part}`:null;
+    world.innerHTML=connections()+state.stations.map(station).join('');
+    controls.innerHTML='';for(const node of [...world.querySelectorAll('[data-part],[data-drop]')])controls.appendChild(node);
+    $('trailDetails').innerHTML=trailArt();
+    $('finishFlag').setAttribute('transform',`translate(${state.goal+12},307)`);
+    if(focusKey){const el=[...svg.querySelectorAll('[data-part]')].find(e=>`${e.dataset.i}:${e.dataset.part}`===focusKey);el?.focus({preventScroll:true});}
+    placeTortoise();
+    $('tortoiseMoves').textContent=`${state.stations.filter(s=>s.ready).length} / ${state.stations.length}`;
+    adventure.update(state,level,0,false,true);
+  }
+
+  function act(i,part){if(!started||frozen())return;const accepted=P.action(state,i,part);banner.textContent=state.message;banner.dataset.lastMessage=state.message;if(accepted)tone();adventure.noteAction(state,!accepted);render();}
+  function point(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+  svg.addEventListener('pointerdown',e=>{
+    if(frozen()||state?.status!=='playing')return;
+    const node=e.target.closest('[data-part]');if(!node)return;
+    if(node.classList.contains('draggable')){drag={node,i:Number(node.dataset.i),part:node.dataset.part,start:point(e),pointer:e.pointerId};svg.setPointerCapture(e.pointerId);e.preventDefault();}
+    else act(Number(node.dataset.i),node.dataset.part);
+  });
+  svg.addEventListener('pointermove',e=>{if(!drag)return;if(frozen()){drag=null;render();return;}const p=point(e);drag.node.setAttribute('transform',`translate(${p.x-drag.start.x},${p.y-drag.start.y})`);});
+  svg.addEventListener('pointerup',e=>{
+    if(!drag)return;const d=drag;drag=null;
+    if(!frozen()){
+      const p=point(e),target=svg.querySelector(`[data-drop="${d.i}:${d.part}"]`),b=target?.getBBox();
+      if(b&&p.x>=b.x-20&&p.x<=b.x+b.width+20&&p.y>=b.y-20&&p.y<=b.y+b.height+20)act(d.i,d.part);else{state.attempts++;state.message='Almost! Try placing it inside the matching outline.';adventure.noteAction(state,true);}
+    }
+    render();
+  });
+  svg.addEventListener('pointercancel',()=>{drag=null;render();});
+  svg.addEventListener('lostpointercapture',()=>{if(drag){drag=null;render();}});
+  svg.addEventListener('keydown',e=>{const n=e.target.closest('[data-part]');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(Number(n.dataset.i),n.dataset.part);}});
+  $('retryPuzzle').onclick=()=>{if(!frozen()&&state)load(level,state.puzzle);};
+  $('restartJourney').onclick=()=>{if(!frozen())load(0);};
+  $('newPuzzle').onclick=()=>{if(!frozen())load(level);};
+  $('demoPuzzle').onclick=()=>{if(!frozen()&&state)adventure.showMe();};
+  $('hintPuzzle').onclick=()=>{if(!frozen()&&state)showDirection(true);};
+  $('tortoiseSound').onclick=()=>{if(frozen())return;sound=!sound;const b=$('tortoiseSound');b.textContent=sound?'🔊':'🔇';b.setAttribute('aria-pressed',String(sound));b.setAttribute('aria-label',sound?'Sound on':'Sound off');b.title=sound?'Sound on':'Sound off';if(!sound){audio?.suspend();window.speechSynthesis?.cancel();}else tone();};
+  $('startPuzzle').onclick=()=>{if(!frozen())load(resumeStop);};
+  async function init(){
+    try{const r=await fetch('/api/settings',{cache:'no-store'});if(r.ok){const s=await r.json();if(s.tortoisePuzzleGameActive===false){location.replace('../../index.html');return;}sound=s.soundEnabled!==false;}}catch{}
+    try{const saved=Number(localStorage.getItem('tortoiseJourneyStop-v1'));if(Number.isInteger(saved)&&saved>=0&&saved<P.bank.length)resumeStop=saved;}catch{}
+    $('startPuzzle').textContent=resumeStop?`Continue at stop ${resumeStop+1}`:'Let’s play!';
+    if(resumeStop)$('startCopy').textContent='Your mountain adventure is waiting! Pick up where you stopped. Help and Show me are always here.';
+    $('tortoiseSound').textContent=sound?'🔊':'🔇';$('tortoiseSound').setAttribute('aria-pressed',String(sound));$('tortoiseSound').setAttribute('aria-label',sound?'Sound on':'Sound off');$('tortoiseSound').title=sound?'Sound on':'Sound off';
+    state=P.create(P.bank[resumeStop][0]);adventure.reset(state,resumeStop);render();$('startPuzzle').disabled=false;
+  }
+  function frame(t){
+    const dt=last?Math.min((t-last)/1000,.05):0;last=t;
+    if(started&&!frozen()&&!document.hidden&&!drag){
+      const before=JSON.stringify(state.stations);P.step(state,dt);
+      if(before!==JSON.stringify(state.stations))render();
+      adventure.update(state,level,dt);placeTortoise();
+      if(state.message!==banner.dataset.lastMessage){banner.textContent=state.message;banner.dataset.lastMessage=state.message;if(state.status==='playing')adventure.update(state,level,0);}
+      if(state.status!=='playing'&&!resultShown){
+        resultShown=true;if(state.status==='won'){try{localStorage.setItem('tortoiseJourneyStop-v1',String(nextEnabled()<0?0:nextEnabled()));}catch{}}window.speechSynthesis?.cancel();banner.textContent=state.message;tone(state.status==='won'?880:240);
+        if(results){
+          if(state.status==='failed')results.showFailure({title:'Try another plan!',message:state.message});
+          else if(nextEnabled()<0)results.showFinal({title:'You reached the mountain!',message:'Twelve stops, lots of clever ideas. Slow and steady wins the race!' });
+          else results.showSuccess({title:`Stop ${level+1} complete!`,primaryLabel:'Next stop',message:'You helped Tortoise cross! Ready for the next stop?' });
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden){audio?.suspend();window.speechSynthesis?.cancel();}});
+  window.addEventListener('pagehide',()=>{audio?.close();window.speechSynthesis?.cancel();results?.destroy();});
+  new MutationObserver(()=>{if(frozen())window.speechSynthesis?.cancel();}).observe(document.body,{attributes:true,attributeFilter:['class']});
+  init();requestAnimationFrame(frame);
+})();

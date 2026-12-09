@@ -1,0 +1,25 @@
+{
+    "projectPath":  "C:\\Users\\stephen.cline\\Documents\\hands-on-trackpad",
+    "files":  [
+                  {
+                      "path":  "games/golden-dot/game.js",
+                      "existed":  true,
+                      "installedHash":  "9D6146F2137F2C4198FC2AAB42D3A0BD0A1B8C06A2776BCFFFEA547735B367B1"
+                  },
+                  {
+                      "path":  "games/golden-dot/index.html",
+                      "existed":  true,
+                      "installedHash":  "D29B20C44EDBE4C58A66B1C066863F213E14EDE0905D76656D3088D60BB6FD1F"
+                  },
+                  {
+                      "path":  "games/zig-zag-trail/game.js",
+                      "existed":  true,
+                      "installedHash":  "E395EB7121321263DA8ACD90C005DD0FD46D11184FB0801F694E6DEC6C8ED414"
+                  },
+                  {
+                      "path":  "games/zig-zag-trail/index.html",
+                      "existed":  true,
+                      "installedHash":  "59D95076CECA41D4D759C25F23099E0D3F1C92BE36962B3EF74A9586DBF9163B"
+                  }
+              ]
+}

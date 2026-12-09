@@ -1,0 +1,30 @@
+[
+  {
+    "path": "games/basket-fall/core.js",
+    "existed": true
+  },
+  {
+    "path": "games/basket-fall/levels.js",
+    "existed": true
+  },
+  {
+    "path": "games/basket-fall/art.js",
+    "existed": true
+  },
+  {
+    "path": "games/basket-fall/game.js",
+    "existed": true
+  },
+  {
+    "path": "games/basket-fall/index.html",
+    "existed": true
+  },
+  {
+    "path": "games/basket-fall/admin.js",
+    "existed": true
+  },
+  {
+    "path": "admin-settings.html",
+    "existed": true
+  }
+]

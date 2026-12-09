@@ -1,0 +1,54 @@
+/* Original Doodle Rescue physics. No assets or level data from Mighty Guy are used. */
+(function(root){'use strict';const W=1200,H=700,R=18,COUNT=12;
+const names=['Bubble Valley','Meadow Bridges','The Pencil Steps','Windmill Way','Cloud Canyon','Rainbow Stairway','The Wobbly Docks','Starry Rooftops','Crystal Chute','The Clockwork Path','Moonlit Bridges','Homeward Parade'];
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function level(index){index=clamp(index|0,0,COUNT-1);const chapter=Math.floor(index/4),mode=index%4===0?'glide':'platform';const l={index,name:names[index],chapter,mode,width:mode==='glide'?W:3000+chapter*280,height:mode==='glide'?3400+chapter*450:H,platforms:[],hazards:[],stars:[],checkpoints:[]};
+if(mode==='glide'){for(let i=0;i<9+chapter*2;i++){const y=400+i*310,x=600+Math.sin(i*1.9)*235;l.hazards.push({kind:'cloud',x,y,r:65+chapter*4,drift:165+chapter*20,bob:14,rate:.55+chapter*.08,phase:i*1.17});l.stars.push({id:i,x:Math.max(180,Math.min(1020,x+(i%2?-205:205))),y:y+125});}l.friend={x:600,y:l.height-70};l.checkpoints=[{x:600,y:120},{x:600,y:Math.round(l.height*.49)}];return l;}
+// Nine hand-authored courses with different geometry, rhythm, surfaces and optional paths.
+const courses={
+1:{tip:'Cross the long bridges. Small, steady jumps!',steps:[[65,550,350,'bridge',true],[100,525,300,'bridge'],[80,565,380,'grass',true,.55],[130,515,250,'bridge'],[85,550,320,'grass',true],[105,535,290,'bridge']]},
+2:{tip:'Climb the pencil steps, then hop back down.',steps:[[45,500,185,'pencil'],[50,445,170,'pencil'],[55,390,180,'pencil',true],[60,340,225,'pencil'],[75,395,165,'pencil'],[65,460,195,'pencil',true],[80,520,230,'pencil'],[110,550,310,'grass']]},
+3:{tip:'Two hills and a wide valley. Try the second jump!',steps:[[80,500,260,'grass'],[95,420,250,'grass',true],[90,345,340,'roof'],[135,490,210,'grass'],[230,540,340,'bridge',true],[90,455,250,'grass'],[100,375,290,'roof',true],[120,520,320,'grass']]},
+5:{tip:'Take the lower path, or double-jump to the high shortcut.',steps:[[80,540,340,'brick',true],[100,570,330,'bridge'],[90,525,360,'brick',true],[115,555,320,'bridge'],[110,510,350,'brick',true],[140,545,300,'bridge']],branches:[[620,335,300,'pencil'],[1010,310,340,'pencil'],[1445,345,320,'pencil'],[1870,365,280,'pencil']]},
+6:{tip:'Hop between little docks. Rest on the bigger islands.',steps:[[65,560,135,'dock'],[85,525,125,'dock'],[90,560,145,'dock'],[100,500,320,'dock',true],[95,550,125,'dock'],[85,510,145,'dock'],[110,565,135,'dock'],[90,510,340,'dock',true],[130,550,190,'dock']]},
+7:{tip:'Jump across the rooftops. Use your midair boost for big gaps.',steps:[[115,475,320,'roof',true],[170,385,320,'roof'],[230,450,380,'roof',true],[120,345,300,'roof'],[200,475,350,'roof',true],[250,520,360,'roof']]},
+9:{tip:'Up, down, and around the floating pencil wheels.',steps:[[90,520,330,'brick',true],[100,400,300,'brick'],[100,535,380,'brick',true,.58],[170,435,310,'brick'],[135,540,350,'brick',true],[185,455,330,'brick'],[115,530,300,'brick']],orbs:[[1170,150,55,1.1],[2120,200,70,2.3],[3100,180,45,.8]]},
+10:{tip:'Choose stepping stones below or bridges above.',steps:[[65,570,190,'stone'],[75,555,180,'stone'],[85,575,210,'stone',true],[100,540,200,'stone'],[85,565,195,'stone'],[95,555,220,'stone',true],[110,535,230,'stone'],[135,555,320,'bridge']],branches:[[540,370,400,'bridge'],[1080,350,390,'bridge'],[1620,365,420,'bridge'],[2200,380,350,'bridge']]},
+11:{tip:'One last adventure: steps, a high hop, then the home bridge!',steps:[[70,510,230,'pencil'],[75,445,210,'pencil'],[80,380,300,'roof',true],[185,535,370,'bridge'],[80,530,145,'stone'],[95,500,145,'stone'],[100,525,310,'dock',true],[110,350,390,'roof'],[240,450,400,'bridge',true],[120,540,380,'grass']]}
+};
+const course=courses[index];l.tip=course.tip;l.route=[];let id=0,end=430;l.platforms.push({id:id++,x:0,y:558,w:430,kind:'grass'});l.route.push(0);l.checkpoints.push({x:130,y:558-R});
+for(const [gap,y,w,kind,flag,spike]of course.steps){const f={id:id++,x:end+gap,y,w,kind};l.platforms.push(f);l.route.push(f.id);if(flag)l.checkpoints.push({x:f.x+Math.min(65,w*.25),y:y-R});if(spike)l.hazards.push({kind:'spike',x:f.x+w*spike,y:y-12,r:14,platform:f.id});l.stars.push({id:l.stars.length,x:f.x+w*.45,y:y-95});end=f.x+w;}
+for(const [x,y,w,kind]of course.branches||[]){l.platforms.push({id:id++,x,y,w,kind,optional:true});l.stars.push({id:l.stars.length,x:x+w*.5,y:y-70});}
+for(const [x,y,drift,phase]of course.orbs||[])l.hazards.push({kind:'orb',x,y,r:21,drift,bob:40,rate:.9,phase});
+const finish={id:id++,x:end+100,y:558,w:W+400,kind:'bridge'};l.platforms.push(finish);l.route.push(finish.id);l.width=finish.x+430;l.friend={x:finish.x+210,y:558-R};
+// Checkpoint islands and the rescue platform always stay solid.
+const fragile={1:[2,4],2:[2,5],3:[4,6],5:[2,4],6:[1,2,3,5,6,7],7:[2,4],9:[2,4,6],10:[1,2,4,5,7],11:[1,2,5,6,8]};
+for(const id of fragile[index]||[]){const f=l.platforms.find(p=>p.id===id);if(!f||l.checkpoints.some(cp=>Math.abs(cp.y+R-f.y)<1&&cp.x>=f.x&&cp.x<=f.x+f.w))continue;Object.assign(f,{crumble:true,baseY:f.y,triggerAge:null,fallVelocity:0,falling:false,gone:false});}
+const meteorCourses={3:[[1680,170,85,50,.8]],7:[[1200,170,90,45,1.3],[2820,210,105,55,3.2]],9:[[1740,170,95,50,.4]],10:[[1650,230,110,55,1.7]],11:[[2250,200,95,50,2.1]]};
+for(const [x,y,drift,bob,phase]of meteorCourses[index]||[])l.hazards.push({kind:'meteor',x,y,r:25,drift,bob,phase,rate:.9});
+if(l.platforms.some(f=>f.crumble))l.tip+=' Cracked ledges shake, then fall—jump off!';return l;}
+function create(index=0,gentle=false){const l=level(index),p=l.checkpoints[0];return {level:l,index:l.index,gentle,player:{x:p.x,y:p.y,vx:0,vy:0,ground:l.mode==='platform',face:1,runPhase:0,runBlend:0,lean:0,jumps:0,groundOn:0},checkpoint:0,hearts:5,hits:0,time:0,mode:'play',cameraX:0,cameraY:0,stars:[],effects:[],invulnerable:0,jumpBuffer:0,coyote:.12,jumpHeld:false,accumulator:0,finish:0};}
+function jump(s){if(s.mode==='play'&&s.level.mode==='platform')s.jumpBuffer=.16;}
+function hit(s){if(s.mode!=='play'||s.invulnerable>0)return false;s.hits++;s.hearts--;s.effects.push({kind:'ouch',x:s.player.x,y:s.player.y,t:0});if(s.hearts<=0){s.mode='lost';return true;}const cp=s.level.checkpoints[s.checkpoint];Object.assign(s.player,{x:cp.x,y:cp.y,vx:0,vy:0,ground:s.level.mode==='platform',jumps:0,groundOn:null});resetPlatforms(s);s.invulnerable=s.gentle?2.5:1.7;s.jumpBuffer=0;s.coyote=.12;return true;}
+function resetPlatforms(s){for(const f of s.level.platforms)if(f.crumble)Object.assign(f,{y:f.baseY,triggerAge:null,fallVelocity:0,falling:false,gone:false});}
+function platformsStep(s,dt){for(const f of s.level.platforms){if(!f.crumble||f.gone||f.triggerAge==null)continue;f.triggerAge+=dt;const delay=((s.gentle?1.15:.72)+Math.max(0,f.w-180)/570)*.8;if(f.triggerAge>=delay){f.falling=true;f.fallVelocity+=1200*dt;f.y+=f.fallVelocity*dt;if(s.player.groundOn===f.id){s.player.ground=false;s.player.groundOn=null;}if(f.y>H+180)f.gone=true;}}}
+function tick(s,dt,input,events){s.time+=dt;platformsStep(s,dt);s.invulnerable=Math.max(0,s.invulnerable-dt);s.jumpBuffer=Math.max(0,s.jumpBuffer-dt);for(const e of s.effects)e.t+=dt;s.effects=s.effects.filter(e=>e.t<1);const p=s.player,l=s.level,speed=285;let ax=clamp(input.x||0,-1,1);if(Number.isFinite(input.targetX)){const dx=input.targetX-p.x;ax=Math.abs(dx)<4?0:clamp(dx/35,-1,1);}p.vx=ax*speed;if(ax)p.face=Math.sign(ax);
+const oldY=p.y,oldX=p.x;
+if(l.mode==='glide'){p.vy=(s.gentle?115:178+Math.floor(s.index/4)*8)*(1+clamp(input.y||0,-1,1)*.35);p.x=clamp(p.x+p.vx*dt,55,W-55);p.y+=p.vy*dt;if(s.checkpoint===0&&p.y>=l.checkpoints[1].y){s.checkpoint=1;events.push('checkpoint');}}
+else{if(p.ground){s.coyote=.12;p.jumps=0;}else s.coyote=Math.max(0,s.coyote-dt);if(s.jumpBuffer>0&&(s.coyote>0||(p.jumps||0)<2)){p.jumps=(p.jumps||0)+1;p.vy=-565;p.ground=false;s.coyote=0;s.jumpBuffer=0;events.push('jump');s.effects.push({kind:'puff',x:p.x,y:p.y+R,t:0});}p.vy=Math.min(850,p.vy+1450*dt);p.x=clamp(p.x+p.vx*dt,R,l.width-R);p.y+=p.vy*dt;p.ground=false;p.groundOn=null;for(const f of l.platforms){if(!f.falling&&!f.gone&&p.vy>=0&&oldY+R<=f.y+2&&p.y+R>=f.y&&p.x+R>f.x&&p.x-R<f.x+f.w){p.y=f.y-R;p.vy=0;p.ground=true;p.groundOn=f.id;if(f.crumble&&f.triggerAge==null){f.triggerAge=0;events.push('crumble');}}}
+for(let i=s.checkpoint+1;i<l.checkpoints.length;i++){const cp=l.checkpoints[i];if(p.ground&&Math.abs(p.x-cp.x)<90&&Math.abs(p.y-cp.y)<8){s.checkpoint=i;events.push('checkpoint');}}
+if(p.y>H+70&&hit(s))events.push('hit');}
+for(const h of l.hazards){const {x:hx,y:hy}=hazardPosition(h,s.time);const radius=h.kind==='spike'?R+9:R+h.r-5;const touches=h.kind==='spike'?Math.hypot(p.x-hx,p.y-hy)<radius:Math.hypot((p.x-hx)/(h.r+49),(p.y-41-hy)/(h.r*(h.kind==='cloud'?.86:1)+59))<1;if(touches&&hit(s)){events.push('hit');break;}}
+for(const star of l.stars)if(!s.stars.includes(star.id)&&Math.hypot(p.x-star.x,p.y-star.y)<R+19){s.stars.push(star.id);events.push('star');s.effects.push({kind:'spark',x:star.x,y:star.y,t:0});}
+// Distance-driven gait remains smooth at different frame rates and stops when motion stops.
+const travel=Math.abs(p.x-oldX);p.runPhase=((p.runPhase||0)+travel*.075)%(Math.PI*2);const blend=1-Math.exp(-dt*14),running=p.ground?Math.min(1,Math.abs(p.vx)/speed):0;p.runBlend=(p.runBlend||0)+(running-(p.runBlend||0))*blend;p.lean=(p.lean||0)+(ax*.12-(p.lean||0))*blend;
+// Continue following through the rescue instead of clamping early at the map edge.
+const goalX=l.mode==='platform'?Math.max(0,p.x-310):0,goalY=l.mode==='glide'?Math.max(0,p.y-180):0,follow=1-Math.exp(-dt*12);
+if(events.includes('hit')){s.cameraX=goalX;s.cameraY=goalY;}else{s.cameraX+=(goalX-s.cameraX)*follow;s.cameraY+=(goalY-s.cameraY)*follow;}
+const f=l.friend;if(s.mode==='play'&&(l.mode==='glide'?p.y>=l.height-100:Math.abs(p.x-f.x)<50&&Math.abs(p.y-f.y)<55)){s.mode='won';s.finish=s.time;events.push('rescue');}
+}
+function step(s,dt,input={}){const events=[];if(s.mode!=='play'||!Number.isFinite(dt)||dt<=0)return events;s.accumulator+=Math.min(dt,.06);let n=0;while(s.accumulator>=1/120&&n++<8&&s.mode==='play'){tick(s,1/120,input,events);s.accumulator-=1/120;}return events;}
+function hazardPosition(h,time){const phase=h.phase||0;return {x:h.x+(h.drift||0)*Math.sin(time*(h.rate||1.5)+phase),y:h.y+(h.bob||0)*Math.sin(time*.7+phase)};}
+function progress(records){const entries=Object.entries(records).filter(([k,v])=>Number.isInteger(+k)&&+k>=0&&+k<COUNT&&Number.isInteger(v)&&v>=0&&v<=100);return {cleared:entries.length,hits:entries.reduce((n,[k,v])=>n+v,0),score:entries.length?entries.length*1000+Math.max(0,999-entries.reduce((n,[k,v])=>n+v,0)):0};}
+const api=Object.freeze({W,H,R,COUNT,names,clamp,level,create,step,jump,hit,hazardPosition,progress});root.DoodleRescueCore=api;if(typeof module!=='undefined')module.exports=api;
+})(typeof window==='undefined'?globalThis:window);

@@ -1,0 +1,18 @@
+[
+  {
+    "path": "game-access.js",
+    "existed": true
+  },
+  {
+    "path": "games/johnny-appleseed/index.html",
+    "existed": true
+  },
+  {
+    "path": "games/johnny-appleseed/game.js",
+    "existed": true
+  },
+  {
+    "path": "games/johnny-appleseed/level2.html",
+    "existed": true
+  }
+]

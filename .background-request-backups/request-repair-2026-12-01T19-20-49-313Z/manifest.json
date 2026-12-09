@@ -1,0 +1,22 @@
+[
+  {
+    "path": "student-home-setting.js",
+    "existed": true
+  },
+  {
+    "path": "student-profile.js",
+    "existed": true
+  },
+  {
+    "path": "classroom-scores.js",
+    "existed": true
+  },
+  {
+    "path": "score-reset-control.js",
+    "existed": true
+  },
+  {
+    "path": "server.js",
+    "existed": true
+  }
+]

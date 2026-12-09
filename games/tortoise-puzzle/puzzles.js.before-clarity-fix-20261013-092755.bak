@@ -1,0 +1,62 @@
+/* Connected, authored woodland machines; shuffle layouts, never scatter parts. */
+(function(root){
+  'use strict';
+  const kinds=['bridge','ramp','stone','gate','lift','log'];
+  const rows=[
+    [[2,0],[3,4],[2,5],[3,1],[2,4],[3,0]],
+    [[5,2,0],[0,3,4],[1,2,5],[4,3,1],[5,2,4],[1,3,0]],
+    [[2,3,0],[3,2,5],[2,3,4],[3,2,1],[2,2,5],[3,3,0]],
+    [[2,0,3,4],[3,1,2,5],[2,4,3,0],[3,5,2,1],[2,1,3,5],[3,0,2,4]]
+  ];
+  const names=['Creek Crossing','The Woodland Lift','The Hanging Bridge','The Fallen Ramp','Up to the Lookout','The Forest Shortcut'];
+  const bank=rows.map((group,l)=>group.map((row,v)=>{
+    const links=l===0?[[0,1]]:l===1?[[1,2]]:l===2?[[0,2],[1,2]]:[[0,1],[2,3]];
+    const width=row.length===2?235:row.length===3?185:155;
+    const spacing=row.length===2?390:row.length===3?255:220;
+    const first=row.length===2?240:row.length===3?180:130;
+    return {id:`v2-${l+1}-${v+1}`,level:l+1,version:v+1,title:names[v],links,
+      stations:row.map((k,j)=>({kind:kinds[k],x:first+spacing*j,width,side:(v+j)%2?-1:1,inputs:links.filter(a=>a[1]===j).map(a=>a[0]),outputs:links.filter(a=>a[0]===j).map(a=>a[1]),unlock:l===3&&j===2?1:null}))};
+  }));
+  function create(p){const last=p.stations.at(-1);return {puzzle:p,x:65,goal:Math.min(935,last.x+last.width*.62+105),time:0,status:'playing',message:'Follow the ropes. Prepare the machine before releasing its weight.',moves:0,stations:p.stations.map(s=>({...s,ready:false,prepared:false,signals:[],phase:'waiting',progress:0,aligned:false,first:false,rockX:0,rockY:0}))};}
+  function arm(s){s.prepared=true;s.phase=s.inputs.length?'armed':'moving';}
+  function action(state,i,part){
+    if(state.status!=='playing')return false;
+    const s=state.stations[i];if(!s||s.ready||s.prepared||s.phase==='moving')return false;
+    if(s.unlock!==null&&!state.stations[s.unlock].ready){state.message='The first machine must release this latch. Finish it first.';return false;}
+    const fail=text=>{state.status='failed';state.message=text;};let ok=true;
+    switch(s.kind){
+      case 'bridge':if(part==='plank')arm(s);else ok=false;break;
+      case 'ramp':if(part==='good')arm(s);else if(part==='bad')fail('That support tipped the ramp away from the trail. Try the other support.');else ok=false;break;
+      case 'stone':if(part==='turn')s.aligned=!s.aligned;else if(part==='release'){s.phase='moving';s.prepared=true;s.rockX=s.x-42*s.side;s.rockY=220;}else ok=false;break;
+      case 'gate':if(part==='weight')arm(s);else ok=false;break;
+      case 'lift':if(part==='weight'){if(!s.inputs.length&&state.x<s.x-8)fail('Let Tortoise climb onto the lift before adding its weight.');else arm(s);}else ok=false;break;
+      case 'log':if(part==='far')s.first=true;else if(part==='near'){if(!s.first)fail('The log tipped into the creek. Free its far rope first.');else arm(s);}else ok=false;break;
+    }
+    if(ok){state.moves++;if(s.phase==='armed')state.message='This part is ready. Now activate the switch connected to its rope.';else if(s.phase==='moving')state.message='Watch what the weight makes happen!';}
+    return ok;
+  }
+  function step(state,dt){
+    if(state.status!=='playing')return;dt=Math.max(0,Math.min(dt,.05));state.time+=dt;
+    for(let i=0;i<state.stations.length;i++){
+      const s=state.stations[i];
+      if(s.phase==='armed'&&s.inputs.every(n=>s.signals.includes(n))&&(s.kind!=='lift'||state.x>=s.x-1))s.phase='moving';
+      if(s.phase!=='moving')continue;
+      s.progress=Math.min(1,s.progress+dt/(s.kind==='stone'?1.8:s.kind==='lift'?1.3:1.05));
+      if(s.kind==='stone'){const t=s.progress;s.rockX=s.x-42*s.side+84*s.side*t;s.rockY=220+130*t*t;if(t===1&&!s.aligned){state.status='failed';state.message='The stone missed the switch. Turn its chute before releasing it.';return;}}
+      if(s.progress===1){
+        s.ready=true;s.phase='ready';
+        for(const n of s.outputs){const target=state.stations[n];if(!target.prepared){state.status='failed';state.message='The switch fired before the connected machine was ready. Prepare that part first!';return;}target.signals.push(i);}
+        if(s.outputs.length)state.message='The switch pulled its rope. Your machine is working!';
+      }
+    }
+    const blocked=state.stations.find(s=>!s.ready&&state.x<=s.x+1);state.x=Math.min(blocked?blocked.x:state.goal,state.x+dt*145);
+    if(state.x>=state.goal){state.status='won';state.message='Your whole machine worked. Slow and steady wins the race!';}
+  }
+  function hint(state){
+    let i=state.stations.findIndex(s=>s.inputs.length&&!s.prepared);
+    if(i<0)i=state.stations.findIndex(s=>!s.ready&&s.phase==='waiting'&&(s.unlock===null||state.stations[s.unlock].ready));
+    if(i<0){state.message='Watch your machine work. Tortoise will climb onto the lift.';return null;}
+    const s=state.stations[i];const tips={bridge:['plank','Drag the plank into the bridge cradle before activating its switch.'],ramp:['good','Remove the high support. The rope will hold the ramp until its switch fires.'],stone:s.aligned?['release','The chute is aimed at the switch. Release the stone.']:['turn','Turn the chute toward the round switch.'],gate:['weight','Drag the stone onto the switch. Follow its rope to see what it opens.'],lift:['weight',s.inputs.length?'Load the basket. Its rope switch will activate the lift when Tortoise boards.':state.x<s.x-8?'Wait for Tortoise to climb aboard.':'Drag the stone into the lift basket.'],log:s.first?['near','Release the near rope. The safety latch holds the log until its switch fires.']:['far','Release the far rope first.']};return {index:i,part:tips[s.kind][0],text:tips[s.kind][1]};
+  }
+  const api={bank,create,action,step,hint};if(typeof module!=='undefined')module.exports=api;else root.TortoisePuzzles=api;
+})(typeof window!=='undefined'?window:globalThis);

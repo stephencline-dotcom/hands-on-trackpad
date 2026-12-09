@@ -1,0 +1,15 @@
+{
+  "installedAt": "2026-10-15T17:51:17.995Z",
+  "files": [
+    {
+      "path": "home-card-order.css",
+      "existed": true,
+      "newHash": "ed346cf0748e7ef8a2e0d8de6ab8d909154f51b17bf5d4637de8b9b7720badfa"
+    },
+    {
+      "path": "home-card-order.js",
+      "existed": true,
+      "newHash": "41b19aeed94d3625c5b2b53a44f5175271f4e1496a1b05de106bd338bcb35eaa"
+    }
+  ]
+}

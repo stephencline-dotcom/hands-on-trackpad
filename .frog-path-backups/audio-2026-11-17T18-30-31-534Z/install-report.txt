@@ -1,0 +1,21 @@
+=== FROG SOUND EFFECTS INSTALL ===
+FOUND - images\ribbit.mp3
+FOUND - images\frogbackground.mp3
+PASS - JavaScript syntax
+PASS - Audio files copied into the frog game audio folder
+PASS - Ribbit scheduled every 5 seconds of active play
+PASS - Background loop volume: 12%; ribbit volume: 50%
+PASS - Both sounds follow Sound on/off, pause, Freeze Screen and level-end state
+PASS - Scoring, six-second reveal, centering and dialog sizing left unchanged
+Backup: C:\Users\stephen.cline\Documents\hands-on-trackpad\.frog-path-backups\audio-2026-11-17T18-30-31-534Z
+
+CHANGED FILES:
+games\frogs-find-the-path\audio\ribbit.mp3
+games\frogs-find-the-path\audio\frogbackground.mp3
+games\frogs-find-the-path\game.js
+games\frogs-find-the-path\index.html
+games\frogs-find-the-path\frog-audio.js
+
+Refresh with Ctrl+F5, start a pond and check the sound volume.
+Audio playback still needs a listening check with your actual MP3 files.
+No commit, push or deployment was performed.

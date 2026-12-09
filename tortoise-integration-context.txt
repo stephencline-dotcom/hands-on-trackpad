@@ -1,0 +1,1916 @@
+=== GAME_TEMPLATE_README.md ===
+# Hands-On Trackpad Future Game Template
+
+This template preserves the approved game shell, controls, spacing, responsive behavior, and Trackpad Guide pattern used by current stable games.
+
+## Required Game Structure
+
+Use this exact outer order:
+
+1. Compact header
+2. One concise instruction line
+3. Compact stat row
+4. Large gameplay stage
+5. Trackpad Guide directly below gameplay
+
+Keep shared classes:
+- shell
+- game-shell
+- game-header
+- game-heading
+- game-header-controls
+- game-instructions
+- game-stats
+- game-stats-row
+- game-stat
+- game-stage
+- game-guide
+- imported-trackpad-guide
+- imported-trackpad-scene
+- game-preserve-only
+
+## Final Home Button Standard
+
+Use house icon only with no visible Home text.
+
+Standard markup pattern:
+
+```html
+<button class="back-button game-header-button" type="button" aria-label="Home" title="Home">
+  <img class="home-btn-icon" src="images/home-icon.svg" alt="" aria-hidden="true" />
+</button>
+```
+
+Required button presentation:
+- width: 42px
+- height: 36px
+- min-width: 42px
+- padding: 0
+- border-radius: 10px
+- approved dark background and approved border
+- centered icon
+
+House image presentation:
+- width: 19px
+- height: 19px
+- filter: brightness(0) invert(1)
+- pointer-events: none
+
+Path rule:
+- Use the correct relative path based on where the new game file is located.
+- If the new game file is at project root, use src="images/home-icon.svg".
+- If the new game file is under a nested folder (for example games/some-game/), adjust the path accordingly (for example ../../images/home-icon.svg).
+- Do not copy a nested path blindly.
+
+## Final Sound Button Standard
+
+Use icon-only states:
+- 🔊 = sound on
+- 🔇 = sound off
+
+Do not show text labels such as Sound: On or Sound: Off.
+
+Button presentation:
+- same 42x36 dimensions as Home
+- same dark background and border
+- font-size: 20px
+- line-height: 1
+- include aria-label, title, and aria-pressed
+
+Example (reference only):
+
+```js
+soundButton.textContent = soundOn ? "🔊" : "🔇";
+soundButton.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off");
+soundButton.title = soundOn ? "Sound on" : "Sound off";
+soundButton.setAttribute("aria-pressed", String(soundOn));
+```
+
+## Stat Rules
+
+- Show a maximum of 3 visible stat pills.
+- Only show values needed while playing.
+- Avoid duplicate Status, Score, Timer, and Target when already visible inside gameplay.
+
+If JavaScript needs hidden values:
+- Keep the IDs in the DOM.
+- Use the preserve-only pattern so they do not consume layout.
+
+Preserve-only pattern already used:
+- class: game-preserve-only
+
+## Gameplay Stage Safety
+
+Critical rule:
+- The shell controls outer presentation.
+- Gameplay controls internal geometry.
+
+Do not force gameplay internals to:
+- width: 100%
+- height: 100%
+- min-height: 0
+
+unless that game was explicitly designed for those values.
+
+Reason:
+- Forcing shell sizing onto internals can break pointer mapping, collision, animation coordinates, canvas geometry, object placement, and drag/drop math.
+
+Rule:
+- Let the shell adapt around the game.
+- Do not distort gameplay internals to make a screen fit.
+
+## Trackpad Guide Standard
+
+- Place Trackpad Guide directly below gameplay.
+- Reuse shared trackpad-guide.js behavior.
+- Do not create a separate guide implementation for every new game.
+- Do not globally modify .scene, .trackpad, or .hand for one game.
+
+When explicit scene width is needed, use:
+- width: 300px;
+- max-width: 100%;
+
+Do not use:
+- width: min(100%, 300px);
+
+if visual testing shows unexpected shrink behavior.
+
+Also:
+- Shared guide hand movement is already tuned.
+- Do not create new hand sensitivity rules unless the game truly requires it.
+
+## Fullscreen Trackpad Trainer Exception
+
+The Fullscreen Trackpad Trainer is not the model for regular game guide movement.
+
+- Fullscreen trainer uses direct cursor-to-fingertip tracking over the trackpad image.
+- Regular games use shared illustrative guide behavior from trackpad-guide.js.
+
+Future games should use the regular shared guide unless the game is explicitly a trackpad-training activity requiring direct fingertip tracking.
+
+Do not copy fullscreen mapping into ordinary games.
+
+## Responsive Height System
+
+A. Normal/tall screens
+- Use approved full layout.
+
+B. Chromebook / approximately 1366x768
+- Use compact responsive behavior.
+- Game should mostly fit without unnecessary scrolling.
+
+C. Very short viewport <=600px
+- Prioritize header, instructions, stats, gameplay, then Trackpad Guide.
+- Modest vertical scrolling to reach the full Trackpad Guide is acceptable.
+- Do not crush gameplay just to fit everything into 551px.
+
+Explicit rule:
+- At very short heights, preserve usable gameplay before forcing the full Trackpad Guide into the initial viewport.
+
+Do not use short-screen fixes that alter gameplay geometry.
+
+## CSS Scoping Rules
+
+Future game-specific exceptions must be scoped to that game.
+
+Use scoped selectors such as:
+- #futureGameScreen ...
+- body.future-game-page ...
+
+Do not modify these globally just to accommodate one new game:
+- .game-shell
+- .game-header
+- .game-stage
+- .game-guide
+- .scene
+- .trackpad
+- .hand
+- button
+- a
+
+Generic/shared CSS should change only when intended for every game.
+
+## Future Game Workflow
+
+Step 1:
+Copy game-template.html.
+
+Step 2:
+Rename placeholder screen/page classes and IDs.
+
+Step 3:
+Add game-specific gameplay inside .game-stage.
+
+Step 4:
+Connect existing shared Home/Sound/Trackpad systems.
+
+Step 5:
+Add no more than 3 visible stats.
+
+Step 6:
+Test gameplay BEFORE adjusting presentation.
+
+Step 7:
+Test at:
+- tall desktop
+- 1366x768
+- <=600px viewport height
+
+Step 8:
+If something is visually wrong, fix only that game's scoped presentation.
+
+Step 9:
+Do not modify already-approved games to make the new game fit.
+
+Step 10:
+Freeze the game once approved.
+
+## DO NOT DO THIS
+
+- Do not redesign the shared shell for one game.
+- Do not modify existing games to make a new game fit.
+- Do not change global CSS when a scoped rule will work.
+- Do not duplicate Status/Score/Timer unnecessarily.
+- Do not create a unique header layout for each game.
+- Do not resize gameplay geometry just to fill the shell.
+- Do not replace working IDs after JavaScript is attached.
+- Do not assume a CSS change worked just because the code changed.
+- Verify the visible browser result.
+- Do not claim completion without testing the actual rendered page.
+
+## New Game Checklist
+
+BEFORE GAMEPLAY:
+
+[ ] Uses approved Game Shell
+[ ] House icon Home button
+[ ] Sound icon button
+[ ] Home/Sound inside header
+[ ] One concise instruction line
+[ ] Maximum 3 visible stats
+[ ] Large gameplay stage
+[ ] Trackpad Guide directly below stage
+
+GAMEPLAY SAFETY:
+
+[ ] Existing IDs preserved
+[ ] Pointer mapping verified
+[ ] Collision verified
+[ ] Animation geometry verified
+[ ] Scoring verified
+[ ] Timer verified
+[ ] Sound toggle verified
+[ ] Trackpad Guide verified
+
+RESPONSIVE TESTING:
+
+[ ] Tall monitor tested
+[ ] 1366x768 tested
+[ ] <=600px viewport height tested
+[ ] No horizontal overflow
+[ ] Gameplay remains usable
+[ ] Modest short-screen scrolling acceptable
+[ ] No unnecessary global CSS changes
+
+FINAL:
+
+[ ] No other game changed
+[ ] No shared gameplay logic changed unnecessarily
+[ ] Browser result visually verified
+[ ] Game frozen after approval
+
+=== game-template.html ===
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hands-On Trackpad Game Template</title>
+    <!-- REPLACE stylesheet path for your new game's location if needed. -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <!-- REPLACE this screen/page ID by adding a page-specific body class such as: future-game-page -->
+  <body class="future-game-page" data-game-active-key="futureGameActive">
+    <section id="futureGameScreen">
+      <!-- KEEP shell structure -->
+      <main class="shell game-shell future-game-shell">
+        <header class="panel game-header">
+          <div class="copy game-heading">
+            <p class="eyebrow game-category">Mini Game</p>
+            <!-- REPLACE game title -->
+            <h1 class="game-title">GAME TITLE</h1>
+          </div>
+
+          <div class="game-header-controls">
+            <!-- KEEP Home/Sound accessibility -->
+            <button id="backToMenuFromFutureButton" class="back-button game-header-button" type="button" aria-label="Home" title="Home">
+              <img class="home-btn-icon" src="images/home-icon.svg" alt="" aria-hidden="true" />
+            </button>
+
+            <button
+              id="futureSoundButton"
+              class="sound-toggle-button game-header-button"
+              type="button"
+              aria-pressed="false"
+              aria-label="Sound on"
+              title="Sound on"
+            >
+              🔊
+            </button>
+          </div>
+        </header>
+
+        <!-- REPLACE instruction -->
+        <p class="description game-instructions">ONE SHORT INSTRUCTION LINE.</p>
+
+        <section class="hud game-stats" aria-live="polite">
+          <div class="hud-main-stats game-stats-row" role="group" aria-label="Game stats">
+            <!-- REPLACE stat IDs -->
+            <div class="stat game-stat">
+              <span class="label">Level</span>
+              <span class="value" id="futureLevel">1</span>
+            </div>
+            <div class="stat game-stat">
+              <span class="label">Goal</span>
+              <span class="value" id="futureGoal">0/8</span>
+            </div>
+            <div class="stat game-stat">
+              <span class="label">Lives</span>
+              <span class="value" id="futureLives">3</span>
+            </div>
+
+            <!-- Preserve-only pattern: keep required IDs without consuming layout space. -->
+            <div class="stat game-stat game-preserve-only" aria-label="Hidden score mirror">
+              <span class="label">Score</span>
+              <span class="value" id="futureScore">0</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="arena-wrap game-stage-wrap">
+          <div class="arena-frame game-stage">
+            <!-- ADD gameplay here -->
+            <!-- DO NOT force gameplay internals to fill stage -->
+            <div id="futureArena" class="future-arena" aria-label="Game area" role="application">
+              <!-- Replace with game-specific elements, preserving IDs used by JS. -->
+            </div>
+          </div>
+        </section>
+
+        <!-- KEEP Trackpad Guide below gameplay -->
+        <section class="imported-trackpad-guide game-guide" aria-label="Trackpad Guide">
+          <p class="imported-trackpad-guide-label">Trackpad Guide</p>
+          <section id="futureTrackpadScene" class="imported-trackpad-scene" aria-label="Trackpad guide animation">
+            <img class="imported-trackpad-image" src="images/trackpad.png" alt="Trackpad" draggable="false" />
+            <img
+              id="futureTrackpadLeftHand"
+              class="imported-trackpad-hand imported-trackpad-left-hand"
+              src="images/left-hand-transparent.png"
+              alt="Left hand"
+              draggable="false"
+            />
+            <img
+              id="futureTrackpadRightHand"
+              class="imported-trackpad-hand imported-trackpad-right-hand"
+              src="images/right-hand-transparent.png"
+              alt="Right hand"
+              draggable="false"
+            />
+            <div class="imported-trackpad-press-indicator" aria-hidden="true"></div>
+          </section>
+        </section>
+
+        <!-- TEST 1366x768 and <=600px height -->
+      </main>
+    </section>
+
+    <!-- Shared systems: wire these in your real game page. -->
+    <script src="game-access.js"></script>
+    <script src="trackpad-guide.js"></script>
+    <script src="input-device-guard.js"></script>
+</body>
+</html>
+
+=== game-access.js ===
+(() => {
+  const SETTINGS_API_PATH = "/api/settings";
+
+  function parseEnabled(value, fallback = true) {
+    if (typeof value === "boolean") {
+      return value;
+    }
+
+    if (value === null || typeof value === "undefined") {
+      return fallback;
+    }
+
+    return String(value) !== "false";
+  }
+
+  function getGameActiveKey() {
+    const body = document.body;
+    if (!body) {
+      return null;
+    }
+
+    return body.dataset.gameActiveKey || null;
+  }
+
+  function blockGameAccess() {
+    const destination = "index.html";
+    if (window.location.pathname.endsWith(destination)) {
+      return;
+    }
+
+    window.location.replace(destination);
+  }
+
+  async function verifyGameAccess() {
+    const gameActiveKey = getGameActiveKey();
+    if (!gameActiveKey) {
+      return;
+    }
+
+    const localEnabled = parseEnabled(localStorage.getItem(gameActiveKey), true);
+    if (!localEnabled) {
+      blockGameAccess();
+      return;
+    }
+
+    try {
+      const response = await fetch(SETTINGS_API_PATH, { cache: "no-store" });
+      if (!response.ok) {
+        return;
+      }
+
+      const settings = await response.json();
+      const remoteEnabled = parseEnabled(settings[gameActiveKey], localEnabled);
+      localStorage.setItem(gameActiveKey, String(remoteEnabled));
+
+      if (!remoteEnabled) {
+        blockGameAccess();
+      }
+    } catch {
+      // Keep local behavior when API is unavailable.
+    }
+  }
+
+  verifyGameAccess();
+})();
+
+=== home-admin.js ===
+const adminLoginBtn = document.getElementById("adminLoginBtn");
+const adminLoginModal = document.getElementById("adminLoginModal");
+const adminLoginPanel = adminLoginModal?.querySelector(".admin-login-panel");
+const adminPasswordInput = document.getElementById("adminPasswordInput");
+const adminLoginError = document.getElementById("adminLoginError");
+const adminCancelBtn = document.getElementById("adminCancelBtn");
+const adminSubmitBtn = document.getElementById("adminSubmitBtn");
+const activityLinks = Array.from(document.querySelectorAll("[data-game-active-key]"));
+
+const ADMIN_PASSWORD = "typing1";
+const SETTINGS_API_PATH = "/api/settings";
+
+function parseEnabled(value, fallback = true) {
+  if (typeof value === "boolean") {
+    return value;
+  }
+
+  if (value === null || typeof value === "undefined") {
+    return fallback;
+  }
+
+  return String(value) !== "false";
+}
+
+function setActivityLinkState(link, isActive) {
+  link.classList.toggle("activity-disabled", !isActive);
+  link.setAttribute("aria-disabled", isActive ? "false" : "true");
+  link.dataset.activityActive = isActive ? "true" : "false";
+  link.tabIndex = isActive ? 0 : -1;
+}
+
+function applyActivityAvailability(settings = {}) {
+  activityLinks.forEach((link) => {
+    const key = link.dataset.gameActiveKey;
+    if (!key) {
+      return;
+    }
+
+    const active = parseEnabled(settings[key], parseEnabled(localStorage.getItem(key), true));
+    localStorage.setItem(key, String(active));
+    setActivityLinkState(link, active);
+  });
+}
+
+async function syncActivityAvailability() {
+  if (!activityLinks.length) {
+    return;
+  }
+
+  applyActivityAvailability();
+
+  try {
+    const response = await fetch(SETTINGS_API_PATH, { cache: "no-store" });
+    if (!response.ok) {
+      return;
+    }
+
+    const settings = await response.json();
+    applyActivityAvailability(settings);
+  } catch {
+    // Keep local availability when API is unavailable.
+  }
+}
+
+function openAdminLogin() {
+  adminLoginModal.hidden = false;
+  adminLoginError.hidden = true;
+  adminPasswordInput.value = "";
+  adminPasswordInput.focus();
+}
+
+function closeAdminLogin() {
+  adminLoginModal.hidden = true;
+}
+
+function submitAdminLogin() {
+  if (adminPasswordInput.value === ADMIN_PASSWORD) {
+    /*
+     * Mark this browser session as the teacher.
+     * Shared teacher-only controls can use this
+     * without exposing them to student browsers.
+     */
+    sessionStorage.setItem(
+      "handsOnTrackpadTeacherSession",
+      "true"
+    );
+
+    window.location.href = "admin-settings.html";
+    return;
+  }
+
+  adminLoginError.hidden = false;
+  adminPasswordInput.select();
+}
+
+if (adminCancelBtn) {
+  adminCancelBtn.addEventListener("click", closeAdminLogin);
+}
+if (adminSubmitBtn) {
+  adminSubmitBtn.addEventListener("click", submitAdminLogin);
+}
+
+if (adminLoginBtn) {
+  adminLoginBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (adminLoginModal.hidden) {
+      openAdminLogin();
+      return;
+    }
+
+    closeAdminLogin();
+  });
+}
+
+if (adminPasswordInput) {
+  adminPasswordInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      submitAdminLogin();
+    }
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeAdminLogin();
+    }
+  });
+}
+
+if (adminLoginModal) {
+  adminLoginModal.addEventListener("click", (event) => {
+    if (event.target === adminLoginModal) {
+      closeAdminLogin();
+    }
+  });
+}
+
+document.addEventListener("click", (event) => {
+  const disabledLink = event.target instanceof Element ? event.target.closest(".activity-disabled") : null;
+  if (!disabledLink) {
+    return;
+  }
+
+  event.preventDefault();
+  event.stopPropagation();
+});
+
+document.addEventListener("pointerdown", (event) => {
+  if (adminLoginModal.hidden) {
+    return;
+  }
+
+  if (event.target === adminLoginBtn || adminLoginBtn.contains(event.target)) {
+    return;
+  }
+
+  if (adminLoginPanel && adminLoginPanel.contains(event.target)) {
+    return;
+  }
+
+  closeAdminLogin();
+});
+
+syncActivityAvailability();
+
+=== level-result.js ===
+/*
+  Reusable Level Result adapter contract.
+
+  Supported callbacks in constructor options:
+  - pauseGame
+  - onNextLevel
+  - onRetry
+  - onPlayAgain
+  - onHome
+  - canPlaySound
+
+  Public methods:
+  - showSuccess
+  - showFailure
+  - showFinal
+  - hide
+  - destroy
+*/
+
+(function attachLevelResultController(global) {
+  'use strict';
+
+  const DEFAULT_TITLES = {
+    success: 'Level Complete!',
+    failure: 'Try Again!',
+    final: 'You Did It!',
+  };
+
+  const DEFAULT_BUTTONS = {
+    success: 'Level Up',
+    failure: 'Try Again',
+    playAgain: 'Play Again',
+  };
+
+  function safeCall(fn) {
+    if (typeof fn !== 'function') {
+      return;
+    }
+
+    try {
+      fn();
+    } catch {
+      // Never break game flow due to callback errors.
+    }
+  }
+
+  class LevelResultController {
+    constructor(options) {
+      const config = options || {};
+
+      if (!config.host || !(config.host instanceof Element)) {
+        throw new Error('LevelResultController requires a valid host Element.');
+      }
+
+      this.host = config.host;
+      this.callbacks = {
+        pauseGame: config.pauseGame,
+        onNextLevel: config.onNextLevel,
+        onRetry: config.onRetry,
+        onPlayAgain: config.onPlayAgain,
+        onHome: config.onHome,
+        canPlaySound: config.canPlaySound,
+      };
+
+      this.mode = null;
+      this.isVisible = false;
+      this.primaryActionLocked = false;
+      this.secondaryActionLocked = false;
+
+      this.cheerAudio = new Audio('/sounds/cheer.mp3');
+      this.failAudio = new Audio('/sounds/fail.mp3');
+      this.cheerAudio.preload = 'auto';
+      this.failAudio.preload = 'auto';
+      this.cheerAudio.loop = false;
+      this.failAudio.loop = false;
+      this.cheerAudio.volume = 0.9;
+      this.failAudio.volume = 0.9;
+
+      this._onOverlayPointerDown = this._onOverlayPointerDown.bind(this);
+      this._onPrimaryAction = this._onPrimaryAction.bind(this);
+      this._onSecondaryAction = this._onSecondaryAction.bind(this);
+
+      this.overlay = null;
+      this.panel = null;
+      this.titleElement = null;
+      this.messageElement = null;
+      this.actionsElement = null;
+      this.primaryButton = null;
+      this.secondaryButton = null;
+      this.balloonsElement = null;
+
+      this._ensureHostPositioning();
+      this._buildOverlay();
+    }
+
+    showSuccess(options) {
+      const config = options || {};
+      this._show({
+        mode: 'success',
+        title: config.title || DEFAULT_TITLES.success,
+        message: config.message || '',
+        primaryLabel: config.primaryLabel || DEFAULT_BUTTONS.success,
+        primaryAction: this.callbacks.onNextLevel,
+        playSound: 'cheer',
+      });
+    }
+
+    showFailure(options) {
+      const config = options || {};
+      this._show({
+        mode: 'failure',
+        title: config.title || DEFAULT_TITLES.failure,
+        message: config.message || '',
+        primaryLabel: config.primaryLabel || DEFAULT_BUTTONS.failure,
+        primaryAction: this.callbacks.onRetry,
+        playSound: 'fail',
+      });
+    }
+
+    showFinal(options) {
+      const config = options || {};
+      this._show({
+        mode: 'final',
+        title: config.title || DEFAULT_TITLES.final,
+        message: config.message || '',
+        primaryLabel: config.primaryLabel || DEFAULT_BUTTONS.playAgain,
+        primaryAction: this.callbacks.onPlayAgain,
+        secondaryAction: this.callbacks.onHome,
+        playSound: 'cheer',
+      });
+    }
+
+    hide() {
+      if (!this.overlay) {
+        return;
+      }
+
+      this.mode = null;
+      this.isVisible = false;
+      this.primaryActionLocked = false;
+      this.secondaryActionLocked = false;
+
+      this.overlay.classList.remove('is-visible');
+      this.overlay.setAttribute('aria-hidden', 'true');
+      this.overlay.removeAttribute('data-mode');
+
+      if (this.primaryButton) {
+        this.primaryButton.disabled = false;
+      }
+
+      if (this.secondaryButton) {
+        this.secondaryButton.disabled = false;
+      }
+
+      this._stopAudio();
+    }
+
+    destroy() {
+      this.hide();
+
+      if (this.overlay) {
+        this.overlay.removeEventListener('pointerdown', this._onOverlayPointerDown);
+      }
+
+      if (this.primaryButton) {
+        this.primaryButton.removeEventListener('click', this._onPrimaryAction);
+      }
+
+      if (this.secondaryButton) {
+        this.secondaryButton.removeEventListener('click', this._onSecondaryAction);
+      }
+
+      if (this.overlay && this.overlay.parentNode) {
+        this.overlay.parentNode.removeChild(this.overlay);
+      }
+
+      this.overlay = null;
+      this.panel = null;
+      this.titleElement = null;
+      this.messageElement = null;
+      this.actionsElement = null;
+      this.primaryButton = null;
+      this.secondaryButton = null;
+      this.balloonsElement = null;
+      this.callbacks = null;
+    }
+
+    _show(config) {
+      this._ensureOverlayAttached();
+
+      safeCall(this.callbacks.pauseGame);
+
+      this.mode = config.mode;
+      this.isVisible = true;
+      this.primaryActionLocked = false;
+      this.secondaryActionLocked = false;
+
+      this.overlay.dataset.mode = config.mode;
+      this.overlay.setAttribute('aria-hidden', 'false');
+      this.overlay.classList.add('is-visible');
+
+      this.titleElement.textContent = config.title;
+      this.messageElement.textContent = config.message;
+      this.messageElement.hidden = !config.message;
+
+      this.primaryButton.textContent = config.primaryLabel;
+      this.primaryButton.disabled = false;
+      this.primaryButton.hidden = false;
+      this.primaryButton.dataset.action = 'primary';
+      this.primaryButtonAction = config.primaryAction;
+
+      const showSecondary = config.mode === 'final';
+      this.secondaryButton.hidden = !showSecondary;
+      this.secondaryButton.disabled = false;
+      this.secondaryButtonAction = showSecondary ? config.secondaryAction : null;
+
+      this._renderBalloons(config.mode === 'final');
+      this._playModeSound(config.playSound);
+
+      this.primaryButton.focus({ preventScroll: true });
+    }
+
+    _ensureHostPositioning() {
+      const computed = global.getComputedStyle(this.host);
+      if (computed.position === 'static') {
+        this.host.style.position = 'relative';
+      }
+    }
+
+    _buildOverlay() {
+      const overlay = document.createElement('div');
+      overlay.className = 'level-result-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-hidden', 'true');
+
+      const panel = document.createElement('section');
+      panel.className = 'level-result-panel';
+
+      const headingId = `level-result-title-${Math.random().toString(36).slice(2, 10)}`;
+      const title = document.createElement('h2');
+      title.className = 'level-result-title';
+      title.id = headingId;
+      overlay.setAttribute('aria-labelledby', headingId);
+
+      const message = document.createElement('p');
+      message.className = 'level-result-message';
+      message.hidden = true;
+
+      const balloons = document.createElement('div');
+      balloons.className = 'level-result-balloons';
+      balloons.setAttribute('aria-hidden', 'true');
+      balloons.hidden = true;
+
+      const actions = document.createElement('div');
+      actions.className = 'level-result-actions';
+
+      const primaryButton = document.createElement('button');
+      primaryButton.type = 'button';
+      primaryButton.className = 'level-result-button';
+
+      const secondaryButton = document.createElement('button');
+      secondaryButton.type = 'button';
+      secondaryButton.className = 'level-result-home';
+      secondaryButton.setAttribute('aria-label', 'Home');
+      secondaryButton.setAttribute('title', 'Home');
+      secondaryButton.hidden = true;
+
+      const homeIcon = document.createElement('img');
+      homeIcon.className = 'level-result-home-icon';
+      homeIcon.src = '/images/home-icon.svg';
+      homeIcon.alt = '';
+      homeIcon.setAttribute('aria-hidden', 'true');
+      secondaryButton.appendChild(homeIcon);
+
+      actions.appendChild(primaryButton);
+      actions.appendChild(secondaryButton);
+
+      panel.appendChild(title);
+      panel.appendChild(message);
+      panel.appendChild(actions);
+      panel.appendChild(balloons);
+      overlay.appendChild(panel);
+
+      overlay.addEventListener('pointerdown', this._onOverlayPointerDown);
+      primaryButton.addEventListener('click', this._onPrimaryAction);
+      secondaryButton.addEventListener('click', this._onSecondaryAction);
+
+      this.overlay = overlay;
+      this.panel = panel;
+      this.titleElement = title;
+      this.messageElement = message;
+      this.actionsElement = actions;
+      this.primaryButton = primaryButton;
+      this.secondaryButton = secondaryButton;
+      this.balloonsElement = balloons;
+
+      this.host.appendChild(overlay);
+    }
+
+    _ensureOverlayAttached() {
+      if (this.overlay && this.overlay.parentNode === this.host) {
+        return;
+      }
+
+      if (!this.overlay) {
+        this._buildOverlay();
+        return;
+      }
+
+      this.host.appendChild(this.overlay);
+    }
+
+    _onOverlayPointerDown(event) {
+      if (event.target !== this.overlay) {
+        return;
+      }
+
+      // Click outside panel should not close or advance.
+      event.preventDefault();
+    }
+
+    _onPrimaryAction() {
+      if (this.primaryActionLocked || !this.isVisible) {
+        return;
+      }
+
+      this.primaryActionLocked = true;
+      this.primaryButton.disabled = true;
+      const action = this.primaryButtonAction;
+      this.hide();
+      safeCall(action);
+    }
+
+    _onSecondaryAction() {
+      if (this.secondaryActionLocked || !this.isVisible) {
+        return;
+      }
+
+      this.secondaryActionLocked = true;
+      this.secondaryButton.disabled = true;
+      const action = this.secondaryButtonAction;
+      this.hide();
+      safeCall(action);
+    }
+
+    _renderBalloons(enabled) {
+      if (!this.balloonsElement) {
+        return;
+      }
+
+      if (!enabled) {
+        this.balloonsElement.hidden = true;
+        this.balloonsElement.textContent = '';
+        return;
+      }
+
+      this.balloonsElement.hidden = false;
+      this.balloonsElement.textContent = '';
+
+      const count = 14;
+      const spread = [5, 15, 27, 40, 52, 64, 76, 88, 96, 10, 22, 34, 58, 82];
+      for (let index = 0; index < count; index += 1) {
+        const balloon = document.createElement('span');
+        balloon.className = 'level-result-balloon';
+        balloon.style.setProperty('--balloon-hue', String(Math.floor(170 + Math.random() * 190) % 360));
+        balloon.style.setProperty('--balloon-size', `${28 + Math.random() * 22}px`);
+        balloon.style.setProperty('--balloon-left', `${spread[index % spread.length]}%`);
+        balloon.style.setProperty('--balloon-drift', `${-34 + Math.random() * 68}px`);
+        balloon.style.setProperty('--balloon-dur', `${4.6 + Math.random() * 2.8}s`);
+        balloon.style.setProperty('--balloon-delay', `${Math.random() * 2.4}s`);
+        this.balloonsElement.appendChild(balloon);
+      }
+    }
+
+    _canPlaySound() {
+      const fn = this.callbacks.canPlaySound;
+      if (typeof fn !== 'function') {
+        return true;
+      }
+
+      try {
+        return Boolean(fn());
+      } catch {
+        return false;
+      }
+    }
+
+    _playModeSound(kind) {
+      if (!this._canPlaySound()) {
+        return;
+      }
+
+      const audio = kind === 'fail' ? this.failAudio : this.cheerAudio;
+      if (!audio) {
+        return;
+      }
+
+      try {
+        audio.pause();
+        audio.currentTime = 0;
+        audio.muted = false;
+        audio.volume = Math.max(0, Math.min(1, audio.volume || 0.9));
+        const playback = audio.play();
+        if (playback && typeof playback.catch === 'function') {
+          playback.catch(() => {
+            // Ignore autoplay and media failures.
+          });
+        }
+      } catch {
+        // Ignore media failures.
+      }
+    }
+
+    _stopAudio() {
+      const sounds = [this.cheerAudio, this.failAudio];
+      for (const sound of sounds) {
+        if (!sound) {
+          continue;
+        }
+
+        try {
+          sound.pause();
+          sound.currentTime = 0;
+        } catch {
+          // Ignore media failures.
+        }
+      }
+    }
+  }
+
+  global.LevelResultController = LevelResultController;
+})(window);
+
+=== freeze-screen.js ===
+(() => {
+  "use strict";
+
+  const SETTINGS_API_PATH = "/api/settings";
+  const CLASSROOM_STATE_API_PATH =
+    "/api/classroom-state";
+
+  const TEACHER_SESSION_KEY =
+    "handsOnTrackpadTeacherSession";
+
+  const FREEZE_FEATURE_KEY =
+    "freezeScreenFeatureEnabled";
+
+  const FREEZE_ARMED_KEY =
+    "freezeScreenArmed";
+
+  const STUDENT_FREEZE_GRACE_MS = 650;
+
+  let studentFreezeArmed = false;
+  let studentLocked = false;
+  let studentFreezeArmedAt = 0;
+  let studentPollingStarted = false;
+  let studentPollInFlight = false;
+
+  function parseEnabled(
+    value,
+    fallback = false
+  ) {
+    if (typeof value === "boolean") {
+      return value;
+    }
+
+    if (
+      value === null ||
+      typeof value === "undefined"
+    ) {
+      return fallback;
+    }
+
+    return String(value) === "true";
+  }
+
+  function isTeacherSession() {
+    return (
+      sessionStorage.getItem(
+        TEACHER_SESSION_KEY
+      ) === "true"
+    );
+  }
+
+  function createTeacherFreezeButton() {
+    if (
+      document.getElementById(
+        "teacherFreezeButton"
+      )
+    ) {
+      return;
+    }
+
+    const button =
+      document.createElement("button");
+
+    button.id =
+      "teacherFreezeButton";
+
+    button.type =
+      "button";
+
+    button.className =
+      "teacher-freeze-button";
+
+    button.setAttribute(
+      "aria-pressed",
+      "false"
+    );
+
+    document.body.appendChild(
+      button
+    );
+
+    function renderButton() {
+      const armed =
+        parseEnabled(
+          sessionStorage.getItem(
+            FREEZE_ARMED_KEY
+          ),
+          false
+        );
+
+      button.classList.toggle(
+        "is-armed",
+        armed
+      );
+
+      button.classList.toggle(
+        "is-off",
+        !armed
+      );
+
+      button.setAttribute(
+        "aria-pressed",
+        String(armed)
+      );
+
+      button.textContent = "";
+
+      button.setAttribute(
+        "aria-label",
+        armed
+          ? "Freeze screens armed"
+          : "Freeze screens off"
+      );
+
+      button.title =
+        armed
+          ? "Freeze screens armed"
+          : "Freeze screens off";
+    }
+
+    button.addEventListener(
+      "click",
+      async () => {
+        const currentlyArmed =
+          parseEnabled(
+            sessionStorage.getItem(
+              FREEZE_ARMED_KEY
+            ),
+            false
+          );
+
+        const nextArmed =
+          !currentlyArmed;
+
+        sessionStorage.setItem(
+          FREEZE_ARMED_KEY,
+          String(nextArmed)
+        );
+
+        renderButton();
+
+        try {
+          const response =
+            await fetch(
+              SETTINGS_API_PATH,
+              {
+                method: "PUT",
+                headers: {
+                  "Content-Type":
+                    "application/json",
+                },
+                body: JSON.stringify({
+                  freezeScreenArmed:
+                    nextArmed,
+                }),
+              }
+            );
+
+          if (!response.ok) {
+            throw new Error(
+              "Freeze state save failed"
+            );
+          }
+        } catch {
+          sessionStorage.setItem(
+            FREEZE_ARMED_KEY,
+            String(currentlyArmed)
+          );
+
+          renderButton();
+        }
+      }
+    );
+
+    renderButton();
+  }
+
+  function createStudentFreezeOverlay() {
+    let overlay =
+      document.getElementById(
+        "studentFreezeOverlay"
+      );
+
+    if (overlay) {
+      return overlay;
+    }
+
+    overlay =
+      document.createElement("div");
+
+    overlay.id =
+      "studentFreezeOverlay";
+
+    overlay.className =
+      "student-freeze-overlay";
+
+    overlay.hidden = true;
+
+    overlay.innerHTML = `
+      <div class="student-freeze-message">
+        <div class="student-freeze-eyes">
+          👀
+        </div>
+
+        <h2>EYES UP FRONT</h2>
+
+        <p>
+          Hands off your trackpad.
+        </p>
+      </div>
+    `;
+
+    document.body.appendChild(
+      overlay
+    );
+
+    return overlay;
+  }
+
+  function lockStudentScreen() {
+    if (studentLocked) {
+      return;
+    }
+
+    studentLocked = true;
+
+    const overlay =
+      createStudentFreezeOverlay();
+
+    overlay.hidden = false;
+
+    document.body.classList.add(
+      "student-screen-frozen"
+    );
+  }
+
+  function unlockStudentScreen() {
+    studentLocked = false;
+
+    const overlay =
+      document.getElementById(
+        "studentFreezeOverlay"
+      );
+
+    if (overlay) {
+      overlay.hidden = true;
+    }
+
+    document.body.classList.remove(
+      "student-screen-frozen"
+    );
+  }
+
+  function applyStudentFreezeState(
+    armed
+  ) {
+    const nextArmed =
+      Boolean(armed);
+
+    if (
+      nextArmed &&
+      !studentFreezeArmed
+    ) {
+      studentFreezeArmedAt =
+        performance.now();
+    }
+
+    studentFreezeArmed =
+      nextArmed;
+
+    if (!studentFreezeArmed) {
+      unlockStudentScreen();
+    }
+  }
+
+  function handleStudentTrackpadActivity(
+    event
+  ) {
+    if (
+      !studentFreezeArmed ||
+      studentLocked
+    ) {
+      return;
+    }
+
+    /*
+     * Ignore direct touchscreen pointer
+     * events. Trackpad/mouse input reports
+     * as pointerType "mouse".
+     */
+    if (
+      event.pointerType &&
+      event.pointerType === "touch"
+    ) {
+      return;
+    }
+
+    if (
+      performance.now() -
+        studentFreezeArmedAt <
+      STUDENT_FREEZE_GRACE_MS
+    ) {
+      return;
+    }
+
+    lockStudentScreen();
+  }
+
+  async function pollStudentFreezeState() {
+    if (
+      studentPollInFlight ||
+      document.hidden
+    ) {
+      return;
+    }
+
+    studentPollInFlight = true;
+
+    try {
+      const response =
+        await fetch(
+          CLASSROOM_STATE_API_PATH,
+          {
+            cache: "no-store",
+          }
+        );
+
+      if (!response.ok) {
+        return;
+      }
+
+      const classroomState =
+        await response.json();
+
+      const featureEnabled =
+        parseEnabled(
+          classroomState[
+            FREEZE_FEATURE_KEY
+          ],
+          false
+        );
+
+      localStorage.setItem(
+        FREEZE_FEATURE_KEY,
+        String(featureEnabled)
+      );
+
+      if (!featureEnabled) {
+        applyStudentFreezeState(
+          false
+        );
+
+        return;
+      }
+
+      applyStudentFreezeState(
+        parseEnabled(
+          classroomState
+            .freezeScreenArmed,
+          false
+        )
+      );
+    } catch {
+      /*
+       * Keep the student's current state
+       * if the server is temporarily
+       * unavailable.
+       */
+    } finally {
+      studentPollInFlight = false;
+    }
+  }
+
+  function startStudentFreezeSystem(
+    initialArmed
+  ) {
+    if (studentPollingStarted) {
+      return;
+    }
+
+    studentPollingStarted = true;
+
+    createStudentFreezeOverlay();
+
+    applyStudentFreezeState(
+      initialArmed
+    );
+
+    document.addEventListener(
+      "pointermove",
+      handleStudentTrackpadActivity,
+      true
+    );
+
+    document.addEventListener(
+      "pointerdown",
+      handleStudentTrackpadActivity,
+      true
+    );
+
+    window.setInterval(
+      pollStudentFreezeState,
+      500
+    );
+  }
+
+  async function initializeFreezeScreen() {
+    const teacherSession =
+      isTeacherSession();
+
+    let featureEnabled =
+      parseEnabled(
+        localStorage.getItem(
+          FREEZE_FEATURE_KEY
+        ),
+        false
+      );
+
+    let sharedArmed = false;
+
+    try {
+      const response =
+        await fetch(
+          SETTINGS_API_PATH,
+          {
+            cache: "no-store",
+          }
+        );
+
+      if (response.ok) {
+        const settings =
+          await response.json();
+
+        featureEnabled =
+          parseEnabled(
+            settings[
+              FREEZE_FEATURE_KEY
+            ],
+            featureEnabled
+          );
+
+        sharedArmed =
+          parseEnabled(
+            settings.freezeScreenArmed,
+            false
+          );
+
+        sessionStorage.setItem(
+          FREEZE_ARMED_KEY,
+          String(sharedArmed)
+        );
+
+        localStorage.setItem(
+          FREEZE_FEATURE_KEY,
+          String(featureEnabled)
+        );
+      }
+    } catch {
+      /*
+       * Fall back to the most recently
+       * cached setting if the API is
+       * temporarily unavailable.
+       */
+    }
+
+    if (!featureEnabled) {
+      if (!teacherSession) {
+        unlockStudentScreen();
+      }
+
+      return;
+    }
+
+    if (teacherSession) {
+      createTeacherFreezeButton();
+      return;
+    }
+
+    startStudentFreezeSystem(
+      sharedArmed
+    );
+  }
+
+  if (
+    document.readyState ===
+    "loading"
+  ) {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initializeFreezeScreen,
+      { once: true }
+    );
+  } else {
+    initializeFreezeScreen();
+  }
+})();
+
+=== games/chicken-little/index.html ===
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Chicken Little | Hands-On Trackpad</title>
+
+    <link
+      rel="stylesheet"
+      href="../moving-sound-mini-game/styles.css"
+    />
+    <link rel="stylesheet" href="../../level-result.css" />
+    <link rel="stylesheet" href="style.css?v=8" />
+    <link rel="stylesheet" href="../../freeze-screen.css" />
+  </head>
+
+  <body
+    class="chicken-little-page"
+    data-game-active-key="chickenLittleGameActive"
+  >
+    <main class="shell game-shell chicken-little-shell">
+      <header class="panel game-header">
+        <div class="game-heading">
+          <p class="eyebrow game-category">Story Adventure</p>
+          <h1 class="game-title">Chicken Little: Sky Dash</h1>
+        </div>
+
+        <div class="game-header-controls">
+          <a
+            class="game-header-button"
+            href="../../index.html"
+            aria-label="Home"
+            title="Home"
+          >
+            <img
+              class="home-btn-icon"
+              src="../../images/home-icon.svg"
+              alt=""
+              aria-hidden="true"
+            />
+          </a>
+
+          <button
+            id="chickenSoundButton"
+            class="game-header-button chicken-sound-button"
+            type="button"
+            aria-pressed="false"
+            aria-label="Sound on"
+            title="Sound on"
+          >
+            🔊
+          </button>
+        </div>
+      </header>
+
+      <div class="chicken-info-row">
+        <p class="description game-instructions">
+          Move Chicken Little to dodge the falling acorns. Click Chicken Little to jump!
+        </p>
+
+        <section
+          class="chicken-hud game-stats"
+          aria-live="polite"
+        >
+          <div class="game-stat">
+            <span class="label">Level</span>
+            <span id="chickenLevel" class="value">1</span>
+          </div>
+
+          <div class="game-stat">
+            <span class="label">Hearts</span>
+            <span id="chickenHearts" class="value">3</span>
+          </div>
+
+          <div class="game-stat">
+            <span class="label">Time</span>
+            <span id="chickenTime" class="value">2:00</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="chicken-play-layout">
+
+      <section class="chicken-stage-wrap game-stage-wrap">
+        <div
+          id="chickenArena"
+          class="chicken-arena game-stage"
+          role="application"
+          aria-label="Chicken Little farm adventure"
+        >
+          <canvas
+            id="chickenCanvas"
+            width="1200"
+            height="600"
+            aria-label="Chicken Little running through a farm while dodging falling acorns"
+          ></canvas>
+
+          <div
+            id="chickenStartPanel"
+            class="chicken-start-panel"
+          >
+            <p id="chickenStatus" class="chicken-status">
+              Level 1: Farmyard Dash
+            </p>
+
+            <button
+              id="chickenStartButton"
+              class="chicken-start-button"
+              type="button"
+            >
+              Start Level 1
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="chicken-progress"
+          aria-label="Level progress"
+        >
+          <div
+            id="chickenProgressFill"
+            class="chicken-progress-fill"
+          ></div>
+        </div>
+      </section>
+
+      <section
+        class="imported-trackpad-guide game-guide chicken-guide"
+        aria-label="Trackpad Guide"
+      >
+        <section
+          id="chickenTrackpadScene"
+          class="imported-trackpad-scene"
+          aria-label="Trackpad guide animation"
+        >
+          <img
+            class="imported-trackpad-image"
+            src="../../images/trackpad.png"
+            alt="Trackpad"
+            draggable="false"
+          />
+
+          <img
+            id="chickenTrackpadLeftHand"
+            class="imported-trackpad-hand imported-trackpad-left-hand"
+            src="../../images/left-hand-transparent.png"
+            alt="Left hand"
+            draggable="false"
+          />
+
+          <img
+            id="chickenTrackpadRightHand"
+            class="imported-trackpad-hand imported-trackpad-right-hand"
+            src="../../images/right-hand-transparent.png"
+            alt="Right hand"
+            draggable="false"
+          />
+
+          <div
+            id="chickenTrackpadPressIndicator"
+            class="imported-trackpad-press-indicator"
+            aria-hidden="true"
+          ></div>
+        </section>
+      </section>
+          </div>
+    </main>
+
+    <audio
+      id="chickenSkyFallingAudio"
+      src="../../sounds/skyfalling.mp3"
+      preload="auto"
+    ></audio>
+
+    <audio
+      id="chickenBackgroundAudio"
+      src="../../sounds/chickbackground.mp3"
+      preload="auto"
+      loop
+    ></audio>
+
+    <audio
+      id="chickenFoxyAudio"
+      src="../../sounds/foxy.mp3"
+      preload="auto"
+    ></audio>
+    <audio
+      id="chickenHurtAudio"
+      src="../../sounds/littlehurt.mp3"
+      preload="auto"
+    ></audio>
+    <audio
+      id="chickenFoxSplatAudio"
+      src="../../sounds/foxsplat.mp3"
+      preload="auto"
+    ></audio>
+    <audio
+      id="chickenSnatchAudio"
+      src="../../sounds/snatch.mp3"
+      preload="auto"
+    ></audio>
+    <script src="../../game-access.js"></script>
+    <script src="../../trackpad-guide.js"></script>
+    <script src="../../trackpad-guide-setting.js"></script>
+    <script src="../../level-result.js"></script>
+    <script src="../../game-results-store.js"></script>
+    <script src="../../freeze-screen.js"></script>
+    <script src="../../input-device-guard.js"></script>
+    <script src="script.js?v=19"></script>
+  </body>
+</html>
+
+=== INDEX.HTML: FIRST 130 LINES ===
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trackpad Hand Trainer - Home</title>
+    <link rel="stylesheet" href="style.css" />
+      <link rel="stylesheet" href="freeze-screen.css" />
+</head>
+  <body class="home-page">
+    <button id="adminLoginBtn" class="admin-login-btn" type="button" aria-haspopup="dialog" aria-controls="adminLoginModal">
+      Admin Login
+    </button>
+
+    <div id="adminLoginModal" class="admin-login-modal" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle" hidden>
+      <div class="admin-login-panel">
+        <h2 id="adminLoginTitle">Admin Login</h2>
+        <label class="admin-login-label" for="adminPasswordInput">Password</label>
+        <input id="adminPasswordInput" class="admin-login-input" type="password" autocomplete="current-password" />
+        <p id="adminLoginError" class="admin-login-error" hidden>Incorrect password.</p>
+        <div class="admin-login-actions">
+          <button id="adminCancelBtn" class="admin-login-cancel" type="button">Cancel</button>
+          <button id="adminSubmitBtn" class="admin-login-submit" type="button">Login</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="home-shell">
+      <section class="home-hero" aria-label="Game selection">
+        <div class="training-tools-row">
+          <a class="training-tool-link" href="trackpad-fullscreen.html" aria-label="Open fullscreen trackpad training tool" data-game-active-key="fullscreenGameActive">
+            <img class="training-tool-thumb" src="images/trackpad-hands-composite.png" alt="Fullscreen trackpad training thumbnail" loading="lazy" />
+            <span class="training-tool-title">Fullscreen Trackpad</span>
+            <span class="training-tool-subtitle">Training Tool</span>
+          </a>
+
+          <a class="training-tool-link" href="follow-the-bird.html" aria-label="Open Follow the Bird trackpad trainer" data-game-active-key="followBirdGameActive">
+            <img class="training-tool-thumb follow-bird-tool-thumb" src="images/follow-bird.png" alt="Follow the Bird training thumbnail" loading="lazy" />
+            <span class="training-tool-title">Follow the Bird</span>
+            <span class="training-tool-subtitle">Trackpad Trainer</span>
+          </a>
+        </div>
+
+        <div class="home-hero-top">
+          <div class="home-hero-text">
+            <h1>Trackpad Challenge Zone</h1>
+            <p class="home-copy">Click on any open activity.</p>
+          </div>
+        </div>
+
+        <div class="game-grid">
+<a class="game-card" href="jack-jump.html" aria-label="Open Jack Jump Game page" data-game-active-key="jackGameActive">
+            <img
+              class="game-card-thumb"
+              src="images/jack.png"
+              alt="Jack jump game thumbnail"
+              loading="lazy"
+            />
+            <div class="game-card-body">
+              <span class="game-card-title">Jack Jump</span>
+              <span class="game-card-subtitle">Drag Jack along dots, jump the candle, and land on target.</span>
+            </div>
+          </a>
+
+<a
+            class="game-card"
+            href="games/sense-builder/index.html"
+            aria-label="Open Sense Builder"
+            data-game-active-key="senseBuilderGameActive"
+          >
+            <span
+              class="game-card-thumb game-thumb-sense-builder"
+              aria-hidden="true"
+            >
+              <span class="sense-builder-thumb-face">😊</span>
+              <span class="sense-builder-thumb-pictures">
+                🌸 🎵 🍦
+              </span>
+            </span>
+
+            <div class="game-card-body">
+              <span class="game-card-title">
+                Sense Builder
+              </span>
+
+              <span class="game-card-subtitle">
+                Drag and match the five senses
+              </span>
+            </div>
+          </a>
+
+<a
+            class="game-card"
+            href="games/clambake-adventure/index.html"
+            aria-label="Open Clambake Adventure"
+            data-game-active-key="clambakeAdventureGameActive"
+          >
+            <span
+              class="game-card-thumb game-thumb-clambake"
+              aria-hidden="true"
+            >
+              <span class="clambake-thumb-sun"></span>
+              <span class="clambake-thumb-ocean"></span>
+              <span class="clambake-thumb-sand"></span>
+
+              <span class="clambake-thumb-pit">
+                <span class="clambake-thumb-rock r1"></span>
+                <span class="clambake-thumb-rock r2"></span>
+                <span class="clambake-thumb-rock r3"></span>
+                <span class="clambake-thumb-rock r4"></span>
+                <span class="clambake-thumb-rock r5"></span>
+                <span class="clambake-thumb-rock r6"></span>
+                <span class="clambake-thumb-weed"></span>
+              </span>
+
+              <span class="clambake-thumb-steam steam-one"></span>
+              <span class="clambake-thumb-steam steam-two"></span>
+              <span class="clambake-thumb-steam steam-three"></span>
+              <span class="clambake-thumb-basket"></span>
+              <span class="clambake-thumb-clam clam-one"></span>
+              <span class="clambake-thumb-clam clam-two"></span>
+            </span>
+
+            <div class="game-card-body">
+              <span class="game-card-title">Clambake Adventure</span>
+              <span class="game-card-subtitle">
+                Dig, gather, prepare, and reveal the Wampanoag feast
+              </span>
+            </div>
+          </a>
+=== PACKAGE.JSON ===
+{
+  "name": "hands-on-trackpad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trackpad training app with shared admin settings",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.112.3"
+  }
+}

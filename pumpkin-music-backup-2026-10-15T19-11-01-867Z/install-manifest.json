@@ -1,0 +1,15 @@
+{
+  "installedAt": "2026-10-15T19:11:01.876Z",
+  "files": [
+    {
+      "path": "games/pumpkin-studio/index.html",
+      "existed": true,
+      "newHash": "1c3bf2ac9613ab8c5934f1c4d19dc5c071c09493e81bcf54db7e5847e96a25ca"
+    },
+    {
+      "path": "games/pumpkin-studio/script.js",
+      "existed": true,
+      "newHash": "c406c084a776f1d976bf569811ee5d3859894b0d0887dc98ddc4654a250e6298"
+    }
+  ]
+}

@@ -46,6 +46,9 @@ const tractorJobCrewGameActiveToggle = document.getElementById("tractorJobCrewGa
 const turkeyTrotGameActiveToggle = document.getElementById("turkeyTrotGameActive");
 const hoopHopperGameActiveToggle = document.getElementById("hoopHopperGameActive");
 const balloonMazeGameActiveToggle = document.getElementById("balloonMazeGameActive");
+const splatterPaintGameActiveToggle = document.getElementById("splatterPaintGameActive");
+const splatterPaintRequireClickAndDragToggle = document.getElementById("splatterPaintRequireClickAndDrag");
+const splatterPaintSoundEnabledToggle = document.getElementById("splatterPaintSoundEnabled");
 const frogsFindThePathGameActiveToggle = document.getElementById("frogsFindThePathGameActive");
 const blackHoleGameActiveToggle = document.getElementById("blackHoleGameActive");
 const inOrbitGameActiveToggle = document.getElementById("inOrbitGameActive");
@@ -1874,6 +1877,9 @@ function applyProgressivePresets() {
   if (turkeyTrotGameActiveToggle) turkeyTrotGameActiveToggle.checked = true;
   if (hoopHopperGameActiveToggle) hoopHopperGameActiveToggle.checked = true;
   if (balloonMazeGameActiveToggle) balloonMazeGameActiveToggle.checked = true;
+  if (splatterPaintGameActiveToggle) splatterPaintGameActiveToggle.checked = true;
+  if (splatterPaintRequireClickAndDragToggle) splatterPaintRequireClickAndDragToggle.checked = false;
+  if (splatterPaintSoundEnabledToggle) splatterPaintSoundEnabledToggle.checked = true;
   if (frogsFindThePathGameActiveToggle) frogsFindThePathGameActiveToggle.checked = true;
   if (blackHoleGameActiveToggle) blackHoleGameActiveToggle.checked = true;
   if (inOrbitGameActiveToggle) inOrbitGameActiveToggle.checked = true;
@@ -2375,6 +2381,8 @@ async function resetJackToDefaults() {
   });
 
   localStorage.setItem(JACK_REQUIRE_CLICK_AND_DRAG_KEY, String(jackRequireClickAndDrag));
+  localStorage.setItem("splatterPaintRequireClickAndDrag", String(splatterPaintRequireClickAndDrag));
+  localStorage.setItem("splatterPaintSoundEnabled", String(splatterPaintSoundEnabled));
   [4, 5, 6, 7].forEach((level, idx) => {
     const keys = JACK_FLAME_RAIN_KEYS[idx];
     const defaults = jackFlameRainDefaults[idx];
@@ -2688,6 +2696,9 @@ async function loadTask1Settings() {
   let turkeyTrotGameActive = parseTaskEnabled(localStorage.getItem("turkeyTrotGameActive"), true);
   let hoopHopperGameActive = parseTaskEnabled(localStorage.getItem("hoopHopperGameActive"), true);
   let balloonMazeGameActive = parseTaskEnabled(localStorage.getItem("balloonMazeGameActive"), true);
+  let splatterPaintGameActive = parseTaskEnabled(localStorage.getItem("splatterPaintGameActive"), true);
+  let splatterPaintRequireClickAndDrag = parseTaskEnabled(localStorage.getItem("splatterPaintRequireClickAndDrag"), false);
+  let splatterPaintSoundEnabled = parseTaskEnabled(localStorage.getItem("splatterPaintSoundEnabled"), true);
   let frogsFindThePathGameActive = parseTaskEnabled(localStorage.getItem("frogsFindThePathGameActive"), true);
   let blackHoleGameActive = parseTaskEnabled(localStorage.getItem("blackHoleGameActive"), true);
   let inOrbitGameActive = parseTaskEnabled(localStorage.getItem("inOrbitGameActive"), true);
@@ -3199,6 +3210,9 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
       turkeyTrotGameActive = parseTaskEnabled(data.turkeyTrotGameActive, turkeyTrotGameActive);
       hoopHopperGameActive = parseTaskEnabled(data.hoopHopperGameActive, hoopHopperGameActive);
       balloonMazeGameActive = parseTaskEnabled(data.balloonMazeGameActive, balloonMazeGameActive);
+      splatterPaintGameActive = parseTaskEnabled(data.splatterPaintGameActive, splatterPaintGameActive);
+      splatterPaintRequireClickAndDrag = parseTaskEnabled(data.splatterPaintRequireClickAndDrag, splatterPaintRequireClickAndDrag);
+      splatterPaintSoundEnabled = parseTaskEnabled(data.splatterPaintSoundEnabled, splatterPaintSoundEnabled);
       frogsFindThePathGameActive = parseTaskEnabled(data.frogsFindThePathGameActive, frogsFindThePathGameActive);
       blackHoleGameActive = parseTaskEnabled(data.blackHoleGameActive, blackHoleGameActive);
       inOrbitGameActive = parseTaskEnabled(data.inOrbitGameActive, inOrbitGameActive);
@@ -3208,6 +3222,9 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
       localStorage.setItem("turkeyTrotGameActive", String(turkeyTrotGameActive));
       localStorage.setItem("hoopHopperGameActive", String(hoopHopperGameActive));
       localStorage.setItem("balloonMazeGameActive", String(balloonMazeGameActive));
+      localStorage.setItem("splatterPaintGameActive", String(splatterPaintGameActive));
+      localStorage.setItem("splatterPaintRequireClickAndDrag", String(splatterPaintRequireClickAndDrag));
+      localStorage.setItem("splatterPaintSoundEnabled", String(splatterPaintSoundEnabled));
       localStorage.setItem("frogsFindThePathGameActive", String(frogsFindThePathGameActive));
       localStorage.setItem("blackHoleGameActive", String(blackHoleGameActive));
       localStorage.setItem("inOrbitGameActive", String(inOrbitGameActive));
@@ -3583,6 +3600,9 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
   if (turkeyTrotGameActiveToggle) turkeyTrotGameActiveToggle.checked = turkeyTrotGameActive;
   if (hoopHopperGameActiveToggle) hoopHopperGameActiveToggle.checked = hoopHopperGameActive;
   if (balloonMazeGameActiveToggle) balloonMazeGameActiveToggle.checked = balloonMazeGameActive;
+  if (splatterPaintGameActiveToggle) splatterPaintGameActiveToggle.checked = splatterPaintGameActive;
+  if (splatterPaintRequireClickAndDragToggle) splatterPaintRequireClickAndDragToggle.checked = splatterPaintRequireClickAndDrag;
+  if (splatterPaintSoundEnabledToggle) splatterPaintSoundEnabledToggle.checked = splatterPaintSoundEnabled;
   if (frogsFindThePathGameActiveToggle) frogsFindThePathGameActiveToggle.checked = frogsFindThePathGameActive;
   if (blackHoleGameActiveToggle) blackHoleGameActiveToggle.checked = blackHoleGameActive;
   if (inOrbitGameActiveToggle) inOrbitGameActiveToggle.checked = inOrbitGameActive;
@@ -3929,6 +3949,9 @@ async function saveTask1Settings() {
   const turkeyTrotGameActive = Boolean(turkeyTrotGameActiveToggle?.checked);
   const hoopHopperGameActive = Boolean(hoopHopperGameActiveToggle?.checked);
   const balloonMazeGameActive = Boolean(balloonMazeGameActiveToggle?.checked);
+  const splatterPaintGameActive = Boolean(splatterPaintGameActiveToggle?.checked);
+  const splatterPaintRequireClickAndDrag = Boolean(splatterPaintRequireClickAndDragToggle?.checked);
+  const splatterPaintSoundEnabled = Boolean(splatterPaintSoundEnabledToggle?.checked);
   const frogsFindThePathGameActive = Boolean(frogsFindThePathGameActiveToggle?.checked);
   const blackHoleGameActive = Boolean(blackHoleGameActiveToggle?.checked);
   const inOrbitGameActive = Boolean(inOrbitGameActiveToggle?.checked);
@@ -4714,6 +4737,9 @@ async function saveTask1Settings() {
         turkeyTrotGameActive,
         hoopHopperGameActive,
         balloonMazeGameActive,
+        splatterPaintGameActive,
+        splatterPaintRequireClickAndDrag,
+        splatterPaintSoundEnabled,
         frogsFindThePathGameActive,
         blackHoleGameActive,
         inOrbitGameActive,
@@ -5077,6 +5103,9 @@ const allToggles = [
   teacherSkipLevelEnabledToggle,
   hoopHopperGameActiveToggle,
   balloonMazeGameActiveToggle,
+  splatterPaintGameActiveToggle,
+  splatterPaintRequireClickAndDragToggle,
+  splatterPaintSoundEnabledToggle,
   frogsFindThePathGameActiveToggle,
   blackHoleGameActiveToggle,
   inOrbitGameActiveToggle,
@@ -5105,6 +5134,8 @@ const allToggles = [
   bugMeadowGameActiveToggle,
   senseBuilderGameActiveToggle,
   senseBuilderRequireClickAndDragToggle,
+  splatterPaintRequireClickAndDragToggle,
+  splatterPaintSoundEnabledToggle,
   fireflyForestGameActiveToggle,
   chickenLittleGameActiveToggle,
   tortoisePuzzleGameActiveToggle,
@@ -5186,6 +5217,7 @@ allToggles.forEach((toggleEl) => {
   [mazeRequireClickAndDragToggle, MAZE_REQUIRE_CLICK_AND_DRAG_KEY],
   [carRequireClickAndDragToggle, CAR_REQUIRE_CLICK_AND_DRAG_KEY],
   [jackRequireClickAndDragToggle, JACK_REQUIRE_CLICK_AND_DRAG_KEY],
+  [splatterPaintRequireClickAndDragToggle, "splatterPaintRequireClickAndDrag"],
 ].forEach(([toggleEl, storageKey]) => {
   if (!toggleEl) {
     return;

@@ -1,0 +1,35 @@
+{
+  "installedAt": "2026-10-15T17:09:41.365Z",
+  "files": [
+    {
+      "path": "admin-settings.html",
+      "existed": true,
+      "newHash": "19b8e0d7dd7b1251843f6529118fe998a84dad8f0ea41b6ebcc78e046839710a"
+    },
+    {
+      "path": "games/pumpkin-studio/admin.js",
+      "existed": true,
+      "newHash": "ef18e053e5869e3ee6384a604f971f7dda54d5827c19095a15e55fe08d97ad2b"
+    },
+    {
+      "path": "games/pumpkin-studio/index.html",
+      "existed": true,
+      "newHash": "6e7c3e9c43ade745b66f3f3256bb37d39924f366e747ff5224602167352477a2"
+    },
+    {
+      "path": "games/pumpkin-studio/script.js",
+      "existed": true,
+      "newHash": "4af0e66cf4c61483ae5ded4c70f0996ea873300f1f408dcd0fdebcb48d1942d1"
+    },
+    {
+      "path": "games/pumpkin-studio/style.css",
+      "existed": true,
+      "newHash": "1925f4556a6547f9a242aad27d378e51271647091cd56109e8a1d39e6a3e9344"
+    },
+    {
+      "path": "server.js",
+      "existed": true,
+      "newHash": "39ea813a69d81bbf6e6d370d477f76f0c49756ce1a1fef2282ed775120643103"
+    }
+  ]
+}

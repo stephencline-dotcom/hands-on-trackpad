@@ -1,0 +1,40 @@
+{
+  "installedAt": "2026-10-15T17:44:16.781Z",
+  "files": [
+    {
+      "path": "admin-settings.html",
+      "existed": true,
+      "newHash": "43587a3f69ebd9c7d8cffed6b67e97846b59c249587256bbbed797344f2b916a"
+    },
+    {
+      "path": "home-card-order-README.md",
+      "existed": false,
+      "newHash": "d1215a6f164718c49e4515c84167d35b60fbdd94b1918012a139c64f5a12ce0c"
+    },
+    {
+      "path": "home-card-order-model.js",
+      "existed": false,
+      "newHash": "c76a838fc385d24409401904703e22811f8d0bc1c637d2bd7ecc14df319266cf"
+    },
+    {
+      "path": "home-card-order.css",
+      "existed": false,
+      "newHash": "be5d14228c71b232f8ceda636191dbd75c526a39f3e5cc7540ddd04827fc175c"
+    },
+    {
+      "path": "home-card-order.js",
+      "existed": false,
+      "newHash": "e4817c9b3e2c2c4b2c79e4311e700462aff784b5a6bf34fe365ec599fd7fd655"
+    },
+    {
+      "path": "index.html",
+      "existed": true,
+      "newHash": "4a74e6b6711b4a377d6e487fcb7fd37c324e43b0b36505c649c9386656da5f63"
+    },
+    {
+      "path": "server.js",
+      "existed": true,
+      "newHash": "e4b6eafb3bb51287b4e936130388fce0fee7350304415860f1e799aa63966fbe"
+    }
+  ]
+}

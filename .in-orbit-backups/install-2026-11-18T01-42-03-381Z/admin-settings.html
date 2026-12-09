@@ -1,0 +1,2612 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trackpad Admin Settings</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="admin-layout.css?v=1" />
+    <link rel="stylesheet" href="freeze-screen.css?v=timer-1" />
+    <link rel="stylesheet" href="home-card-order.css?v=1" />
+  <style id="cc-polish-v1">
+.classroom-shared-settings .cc-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.classroom-shared-settings .cc-group{min-width:0;border:1px solid #c9d9ef;background:#fff;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.classroom-shared-settings .cc-group h3{margin:0 0 3px;font-size:19px;color:#15375d}
+.classroom-shared-settings .cc-group .admin-toggle-row{margin:0;display:flex;align-items:flex-start;gap:10px;line-height:1.45}
+.classroom-shared-settings .cc-group .admin-toggle-row input{flex:0 0 auto;margin-top:4px}
+.classroom-shared-settings .cc-group--leaderboard{grid-column:1/-1;background:#f7faff}
+.classroom-shared-settings .cc-new-class{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:4px;padding:15px 17px;background:#eaf2ff;border:1px solid #b5cbea;border-radius:13px}
+.classroom-shared-settings .cc-new-class>div{flex:1 1 270px}
+.classroom-shared-settings .cc-new-class strong{color:#123b70;font-size:17px}
+.classroom-shared-settings .cc-new-class p{margin:5px 0 0;font-size:14px;line-height:1.5;color:#3e5b7b}
+.classroom-shared-settings #globalStartNewClass{background:linear-gradient(180deg,#ffe788,#ffd35b);color:#18365b;border:2px solid #c89c2b;border-radius:12px;padding:11px 18px;font-weight:800;box-shadow:0 3px 0 #a67d21;cursor:pointer;white-space:normal}
+.classroom-shared-settings #globalStartNewClass:hover{filter:brightness(1.04)}
+.classroom-shared-settings #globalStartNewClass:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.classroom-shared-settings #globalClassStatus{flex-basis:100%;margin:0;min-height:0}
+.classroom-shared-settings #globalClassStatus:empty{display:none}
+@media(max-width:760px){.classroom-shared-settings .cc-groups{grid-template-columns:1fr}.classroom-shared-settings .cc-group--leaderboard{grid-column:auto}.classroom-shared-settings .cc-group{padding:15px}}
+</style>
+  </head>
+  <body class="home-page admin-settings-page">
+    <main class="home-shell">
+      <section class="home-hero" aria-label="Admin settings">
+        <p class="home-eyebrow">Jumping Jack</p>
+        <h1>Settings</h1>
+        <p class="home-copy">Configure Full Trackpad Tasks.</p>
+
+        <section class="admin-task-card" aria-label="Trackpad task settings" data-dirty="false">
+          <header class="admin-panel-head">
+            <div>
+              <h2>Training Configuration</h2>
+              <p>Faster to scan, easier to edit, same saved settings.</p>
+            </div>
+          </header>
+
+          <section class="admin-availability-section" id="adminAvailabilitySection" aria-label="Activity availability">
+<article class="admin-mini-card admin-mini-card--wide admin-mini-card--availability">
+<h3>Activity Availability</h3><p class="admin-panel-note">Choose which games appear on student home screens.</p>
+<div class="admin-inline-toggles admin-inline-toggles--availability classroom-game-grid">
+<label class="admin-toggle-row" for="frogsFindThePathGameActive"><input id="frogsFindThePathGameActive" type="checkbox" checked><span>Frogs Find the Path</span></label>
+<label class="admin-toggle-row" for="blackHoleGameActive"><input id="blackHoleGameActive" type="checkbox" checked><span>Black Hole</span></label>
+<label class="admin-toggle-row" for="balloonMazeGameActive"><input id="balloonMazeGameActive" type="checkbox" checked><span>Balloon Maze</span></label>
+<label class="admin-toggle-row" for="colorPumpGameActive"><input id="colorPumpGameActive" type="checkbox" checked><span>Color Pump</span></label>
+<label class="admin-toggle-row" for="bugMeadowGameActive">
+                  <input id="bugMeadowGameActive" type="checkbox" checked />
+                  <span>Bug Meadow</span>
+                </label>
+<label class="admin-toggle-row" for="carGameActiveToggle">
+                  <input id="carGameActiveToggle" type="checkbox" checked />
+                  <span>Car Game</span>
+                </label>
+<label class="admin-toggle-row" for="chickenLittleGameActive">
+                  <input id="chickenLittleGameActive" type="checkbox" checked />
+                  <span>Chicken Little</span>
+                </label>
+<label class="admin-toggle-row" for="clambakeAdventureGameActive">
+                  <input id="clambakeAdventureGameActive" type="checkbox" checked />
+                  <span>Clambake Adventure</span>
+                </label>
+<label class="admin-toggle-row" for="deerRunGameActive">
+                  <input id="deerRunGameActive" type="checkbox" checked />
+                  <span>Deer Run</span>
+                </label>
+<label class="admin-toggle-row" for="dragonDodgeGameActive">
+                  <input id="dragonDodgeGameActive" type="checkbox" checked />
+                  <span>Dragon Dodge</span>
+                </label>
+<label class="admin-toggle-row" for="farmyardHelpersGameActive"><input id="farmyardHelpersGameActive" type="checkbox" checked><span>Farmyard Helpers</span></label>
+<label class="admin-toggle-row" for="firefighterRescueGameActive">
+                  <input id="firefighterRescueGameActive" type="checkbox" checked />
+                  <span>Firefighter Rescue</span>
+                </label>
+<label class="admin-toggle-row" for="fireflyForestGameActive">
+                  <input id="fireflyForestGameActive" type="checkbox" checked />
+                  <span>Firefly Forest</span>
+                </label>
+<label class="admin-toggle-row" for="followBirdGameActive"><input id="followBirdGameActive" type="checkbox" checked><span>Follow the Bird</span></label>
+<label class="admin-toggle-row" for="fullscreenGameActiveToggle">
+                  <input id="fullscreenGameActiveToggle" type="checkbox" checked />
+                  <span>Fullscreen Trackpad</span>
+                </label>
+<label class="admin-toggle-row" for="goldenDotGameActive"><input id="goldenDotGameActive" type="checkbox" checked><span>Golden Dot</span></label>
+<label class="admin-toggle-row" for="harvestHeroesGameActive"><input id="harvestHeroesGameActive" type="checkbox" checked><span>Harvest Heroes</span></label>
+<label class="admin-toggle-row" for="hauntedStreetGameActive">
+                  <input id="hauntedStreetGameActive" type="checkbox" checked />
+                  <span>Haunted Street</span>
+                </label>
+<label class="admin-toggle-row" for="hoopHopperGameActive"><input id="hoopHopperGameActive" type="checkbox" checked><span>Hoop Hopper</span></label>
+<label class="admin-toggle-row" for="johnnyAppleseedGameActive"><input id="johnnyAppleseedGameActive" type="checkbox" checked><span>Johnny’s Apple Orchard</span></label>
+<label class="admin-toggle-row" for="jackGameActiveToggle">
+                  <input id="jackGameActiveToggle" type="checkbox" checked />
+                  <span>Jumping Jack</span>
+                </label>
+<label class="admin-toggle-row" for="lightGameActive">
+                  <input id="lightGameActive" type="checkbox" checked />
+                  <span>Light Tap Game</span>
+                </label>
+<label class="admin-toggle-row" for="martianMadnessGameActive">
+                  <input id="martianMadnessGameActive" type="checkbox" checked />
+                  <span>Martian Madness</span>
+                </label>
+<label class="admin-toggle-row" for="mazeGameActiveToggle">
+                  <input id="mazeGameActiveToggle" type="checkbox" checked />
+                  <span>Maze Game</span>
+                </label>
+<label class="admin-toggle-row" for="monsterLunchGameActive">
+                  <input id="monsterLunchGameActive" type="checkbox" checked />
+                  <span>Monster Lunch</span>
+                </label>
+<label class="admin-toggle-row" for="pumpkinStudioGameActive"><input id="pumpkinStudioGameActive" type="checkbox" checked><span>Pumpkin Patch Studio</span></label>
+<label class="admin-toggle-row" for="riverTrailGameActive"><input id="riverTrailGameActive" type="checkbox" checked><span>River Trail Adventure</span></label>
+<label class="admin-toggle-row" for="senseBuilderGameActive">
+                  <input id="senseBuilderGameActive" type="checkbox" checked />
+                  <span>Sense Builder</span>
+                </label>
+<label class="admin-toggle-row" for="sheepRoundupGameActive"><input id="sheepRoundupGameActive" type="checkbox" checked><span>Sheep Roundup</span></label>
+<label class="admin-toggle-row" for="tortoisePuzzleGameActive">
+                  <input id="tortoisePuzzleGameActive" type="checkbox" checked />
+                  <span>Slow and Steady</span>
+                </label>
+<label class="admin-toggle-row" for="streetCarGameActive">
+                  <input id="streetCarGameActive" type="checkbox" checked />
+                  <span>Street Car Game</span>
+                </label>
+<label class="admin-toggle-row" for="threeLittlePigsGameActive"><input id="threeLittlePigsGameActive" type="checkbox" checked><span>Three Little Pigs</span></label>
+<label class="admin-toggle-row" for="tractorJobCrewGameActive"><input id="tractorJobCrewGameActive" type="checkbox" checked><span>Tractor Job Crew</span></label>
+<label class="admin-toggle-row" for="turkeyStudioGameActive"><input id="turkeyStudioGameActive" type="checkbox" checked><span>Turkey Design Studio</span></label>
+<label class="admin-toggle-row" for="turkeyTrotGameActive"><input id="turkeyTrotGameActive" type="checkbox" checked><span>Turkey Trot</span></label>
+<label class="admin-toggle-row" for="zigZagGameActive"><input id="zigZagGameActive" type="checkbox" checked><span>Zig Zag Trail</span></label></div></article>
+<details class="classroom-shared-settings" open><summary>Classroom Controls</summary>
+<p class="admin-panel-note">Shared settings for every game. For student rankings, use a unique name such as a first name and last initial.</p>
+<div class="cc-groups">
+<section class="cc-group" aria-label="Game and display controls"><h3>Game &amp; Display</h3>
+<label class="admin-toggle-row" for="soundEnabledToggle"><input id="soundEnabledToggle" type="checkbox" checked><span>Enable fullscreen sounds</span></label>
+<label class="admin-toggle-row" for="studentHomeButtonEnabled"><input id="studentHomeButtonEnabled" type="checkbox" checked><span>Show Home buttons on student computers</span></label>
+<label class="admin-toggle-row" for="trackpadGuideEnabledToggle"><input id="trackpadGuideEnabledToggle" type="checkbox" checked><span>Show Trackpad Guide in games</span></label></section>
+<section class="cc-group" aria-label="Teacher and student controls"><h3>Teacher &amp; Students</h3>
+<label class="admin-toggle-row" for="teacherSkipLevelEnabled"><input id="teacherSkipLevelEnabled" type="checkbox" checked><span>Enable Teacher Skip Level Button</span></label>
+<label class="admin-toggle-row" for="studentNameEntryEnabled"><input id="studentNameEntryEnabled" type="checkbox"><span>Offer student name entry (remembered in this browser)</span></label>
+<label class="admin-toggle-row" for="freezeScreenFeatureToggle"><input id="freezeScreenFeatureToggle" type="checkbox"><span>Enable Freeze Screen feature</span></label></section>
+<section class="cc-group cc-group--leaderboard" aria-label="Classroom leaderboards"><h3>Classroom Leaderboards</h3>
+<label class="admin-toggle-row" for="hoopHopperShowTopScores"><input id="hoopHopperShowTopScores" type="checkbox"><span>Show Top 3 scores in all scoring games</span></label>
+<label class="admin-toggle-row" for="hoopHopperShowScoreNames"><input id="hoopHopperShowScoreNames" type="checkbox"><span>Show student names on leaderboards</span></label>
+<div class="cc-new-class" id="globalClassLeaderboardControls"><div><strong>Start a New Class</strong><p>Fresh leaderboards for all scoring games. Student progress and unlocked levels stay saved.</p></div>
+<button type="button" id="globalStartNewClass">Start New Class</button>
+<p id="globalClassStatus" role="status" aria-live="polite"></p></div></section></div>
+<div class="classroom-arrange"><a id="homeOrderAdminLink" class="home-order-admin-link" href="index.html?arrange=1">Arrange homepage cards</a></div></details></section>
+
+          <nav class="admin-tabs" aria-label="Settings sections">
+            <h3 class="admin-games-title">Games</h3>
+            <div class="admin-tab-group-buttons" role="tablist" aria-label="Game settings">
+<button class="admin-tab-button" type="button" role="tab" id="tabBugMeadow" aria-controls="panelBugMeadow" aria-selected="false" data-tab="bugmeadow">
+                Bug Meadow
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabCar" aria-controls="panelCar" aria-selected="false" data-tab="car">
+                Car Game
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabChickenLittle" aria-controls="panelChickenLittle" aria-selected="false" data-tab="chickenlittle">
+                Chicken Little
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabClambakeAdventure" aria-controls="panelClambakeAdventure" aria-selected="false" data-tab="clambakeadventure">
+                Clambake Adventure
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabDeerRun" aria-controls="panelDeerRun" aria-selected="false" data-tab="deerrun">
+                Deer Run
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabDragon" aria-controls="panelDragon" aria-selected="false" data-tab="dragon">
+                Dragon Dodge
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabFarmyardHelpers" aria-controls="panelFarmyardHelpers" aria-selected="false" data-tab="farmyardhelpers">Farmyard Helpers</button>
+<button class="admin-tab-button" type="button" role="tab" id="tabFire" aria-controls="panelFire" aria-selected="false" data-tab="fire">
+                Firefighter Rescue
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabFireflyForest" aria-controls="panelFireflyForest" aria-selected="false" data-tab="fireflyforest">
+                Firefly Forest
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabFollowBird" aria-controls="panelFollowBird" aria-selected="false" data-tab="followbird">Follow the Bird</button>
+<button class="admin-tab-button" type="button" role="tab" id="tabQuick" aria-controls="panelQuick" aria-selected="false" data-tab="quick">
+                Fullscreen Trackpad
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabGoldenDot" aria-controls="panelGoldenDot" aria-selected="false" data-tab="goldendot">Golden Dot</button>
+<button class="admin-tab-button" type="button" role="tab" id="tabHarvestHeroes" aria-controls="panelHarvestHeroes" aria-selected="false" data-tab="harvestheroes">Harvest Heroes</button>
+<button class="admin-tab-button" type="button" role="tab" id="tabHauntedStreet" aria-controls="panelHauntedStreet" aria-selected="false" data-tab="hauntedstreet">
+                Haunted Street
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabJohnnyAppleseed" aria-controls="panelJohnnyAppleseed" aria-selected="false" data-tab="johnnyappleseed">Johnny Appleseed</button>
+<button class="admin-tab-button" type="button" role="tab" id="tabAdvanced" aria-controls="panelAdvanced" aria-selected="false" data-tab="advanced">
+                Jumping Jack
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabLightTap" aria-controls="panelLightTap" aria-selected="false" data-tab="lighttap">
+                Light Tap Game
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabMartian" aria-controls="panelMartian" aria-selected="false" data-tab="martian">
+                Martian Madness
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabMaze" aria-controls="panelMaze" aria-selected="false" data-tab="maze">
+                Maze
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabMonsterLunch" aria-controls="panelMonsterLunch" aria-selected="false" data-tab="monsterlunch">
+                Monster Lunch
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabPumpkinStudio" aria-controls="panelPumpkinStudio" aria-selected="false" data-tab="pumpkinstudio">Pumpkin Patch Studio</button>
+<button class="admin-tab-button" type="button" role="tab" id="tabRiverTrail" aria-controls="panelRiverTrail" aria-selected="false" data-tab="rivertrail">River Trail Adventure</button>
+<button class="admin-tab-button" type="button" role="tab" id="tabSenseBuilder" aria-controls="panelSenseBuilder" aria-selected="false" data-tab="sensebuilder">
+                Sense Builder
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabSheepRoundup" aria-controls="panelSheepRoundup" aria-selected="false" data-tab="sheeproundup">Sheep Roundup</button>
+<button class="admin-tab-button" type="button" role="tab" id="tabTortoisePuzzle" aria-controls="panelTortoisePuzzle" aria-selected="false" data-tab="tortoisepuzzle">
+                Slow and Steady
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabStreetCar" aria-controls="panelStreetCar" aria-selected="false" data-tab="streetcar">
+                Street Car Game
+              </button>
+<button class="admin-tab-button" type="button" role="tab" id="tabThreeLittlePigs" aria-controls="panelThreeLittlePigs" aria-selected="false" data-tab="threelittlepigs">Three Little Pigs</button>
+<button class="admin-tab-button" type="button" role="tab" id="tabTractorJobCrew" aria-controls="panelTractorJobCrew" aria-selected="false" data-tab="tractorjobcrew">Tractor Job Crew</button>
+<button class="admin-tab-button" type="button" role="tab" id="tabTurkeyStudio" aria-controls="panelTurkeyStudio" aria-selected="false" data-tab="turkeystudio">Turkey Design Studio</button>
+<button class="admin-tab-button" type="button" role="tab" id="tabTurkeyTrot" aria-controls="panelTurkeyTrot" aria-selected="false" data-tab="turkeytrot">Turkey Trot</button>
+</div>
+          </nav>
+
+          <button id="backToAvailabilityBtn" class="admin-back-availability" type="button" hidden>Back to Activity Availability</button>
+
+<section class="admin-tab-content" id="panelGoldenDot" role="tabpanel" aria-labelledby="tabGoldenDot" aria-hidden="true"><section class="admin-task-card"><h2>Golden Dot</h2><label class="admin-toggle-row" for="goldenDotHitsGoal"><span>Golden Dot — hits per level (5–50)</span><input id="goldenDotHitsGoal" class="admin-task-input" type="number" min="5" max="50" step="1" value="50" style="width:85px"></label></section></section>
+<section class="admin-tab-content" id="panelFollowBird" role="tabpanel" aria-labelledby="tabFollowBird" aria-hidden="true"><section class="admin-task-card"><h2>Follow the Bird</h2><label class="admin-toggle-row" for="followBirdClickingEnabled">
+                  <input id="followBirdClickingEnabled" type="checkbox" />
+                  <span>Enable Follow the Bird Clicking Mode</span>
+                </label></section></section>
+<section class="admin-tab-content" id="panelThreeLittlePigs" role="tabpanel" aria-labelledby="tabThreeLittlePigs" aria-hidden="true"><section class="admin-task-card" id="threeLittlePigsSettings"><h2>Three Little Pigs — Straw and Sticks</h2><p>Six levels: learn to build with straw, meet Big Brother, assemble a stick house, then build independently and help both pigs escape. No countdown timer.</p>
+<p class="admin-task-help">Enable or disable this game in Activity Availability. Use Back to Activity Availability above to return.</p>
+<label class="admin-toggle-row"><input id="threeLittlePigsVoiceInstructions" type="checkbox" checked>Voice instructions</label>
+<label class="admin-toggle-row"><input id="threeLittlePigsRequireClickAndDrag" type="checkbox">Require click and drag</label>
+<p class="admin-task-help">Off: slide onto a piece to carry it. On: hold the button while carrying, then release to place. Clicks operate the escape gate in both modes. Use Save Settings below.</p></section></section>
+<section class="admin-tab-content" id="panelRiverTrail" role="tabpanel" aria-labelledby="tabRiverTrail" aria-hidden="true"><section class="admin-task-card" id="riverTrailSettings"><h2>River Trail Adventure</h2><p>Five canoe journeys inspired by the Lenape seasonal lesson in CKLA Kindergarten Domain 6: Native Americans. Steer a dugout canoe, land to gather berries, fallen firewood, and nuts, recover floating supplies, and follow a pictured landmark home. This is an imagined setting, not a map of a real Lenape community.</p><p class="admin-task-help">Enable or disable this game in Activity Availability. Save Settings shares changes with the class through the existing settings service.</p><label class="admin-toggle-row"><input id="riverTrailVoiceInstructions" type="checkbox">Spoken instructions</label><label class="admin-toggle-row"><input id="riverTrailRequireClickAndDrag" type="checkbox">Require click and drag</label><p class="admin-task-help">Off by default: move the pointer to paddle and carry supplies. Click a supply to pick it up, follow the arrow to the basket, then click the basket to put it in. On: hold the canoe or helper to move; release at the basket to put a supply in. In both modes, pick up the basket and carry it to the canoe before climbing aboard.</p><label class="admin-task-label" for="riverTrailLevelCount">Game length</label><select id="riverTrailLevelCount" class="admin-task-input"><option value="1">1 journey — First Paddle</option><option value="2">2 journeys — Add Berry Bend</option><option value="3">3 journeys — Add Winding River</option><option value="4">4 journeys — Add Autumn Journey</option><option value="5" selected>5 journeys — Full river adventure</option></select><h3>Woodland visitor challenge</h3><p class="admin-task-help">Set each level separately. Counts are the maximum attempts during the whole journey, including extra gathering stops. Use 0 to turn a visitor group off. Intervals count active time while gathering; Freeze and pauses stop them.</p><div style="max-width:100%;overflow-x:auto"><table class="river-visitor-settings-table"><thead><tr><th>Journey</th><th>Animal visitors<br>(0–12)</th><th>Seconds between<br>animals (3–60)</th><th>Gatherer visitors<br>(0–12)</th><th>Seconds between<br>gatherers (3–60)</th></tr></thead><tbody><tr><th scope="row">Level 3</th><td><input class="admin-task-input" id="riverTrailAnimals3" type="number" min="0" max="12" step="1" required value="1" aria-label="Level 3: Animal visitors"></td><td><input class="admin-task-input" id="riverTrailAnimalInterval3" type="number" min="3" max="60" step="1" required value="8" aria-label="Level 3: Seconds between animals"></td><td><input class="admin-task-input" id="riverTrailGatherers3" type="number" min="0" max="12" step="1" required value="1" aria-label="Level 3: Gatherer visitors"></td><td><input class="admin-task-input" id="riverTrailGathererInterval3" type="number" min="3" max="60" step="1" required value="12" aria-label="Level 3: Seconds between gatherers"></td></tr><tr><th scope="row">Level 4</th><td><input class="admin-task-input" id="riverTrailAnimals4" type="number" min="0" max="12" step="1" required value="2" aria-label="Level 4: Animal visitors"></td><td><input class="admin-task-input" id="riverTrailAnimalInterval4" type="number" min="3" max="60" step="1" required value="7" aria-label="Level 4: Seconds between animals"></td><td><input class="admin-task-input" id="riverTrailGatherers4" type="number" min="0" max="12" step="1" required value="1" aria-label="Level 4: Gatherer visitors"></td><td><input class="admin-task-input" id="riverTrailGathererInterval4" type="number" min="3" max="60" step="1" required value="10" aria-label="Level 4: Seconds between gatherers"></td></tr><tr><th scope="row">Level 5</th><td><input class="admin-task-input" id="riverTrailAnimals5" type="number" min="0" max="12" step="1" required value="3" aria-label="Level 5: Animal visitors"></td><td><input class="admin-task-input" id="riverTrailAnimalInterval5" type="number" min="3" max="60" step="1" required value="6" aria-label="Level 5: Seconds between animals"></td><td><input class="admin-task-input" id="riverTrailGatherers5" type="number" min="0" max="12" step="1" required value="1" aria-label="Level 5: Gatherer visitors"></td><td><input class="admin-task-input" id="riverTrailGathererInterval5" type="number" min="3" max="60" step="1" required value="9" aria-label="Level 5: Seconds between gatherers"></td></tr></tbody></table></div><p class="admin-task-help">At most two animals and two gatherers are active at once. Raccoons target berries; squirrels target acorns in Levels 4–5. Visitors can take supplies on the ground or from a basket left on the ground. Carrying the basket protects its contents. Click approaching visitors to shoo them away. Taken supplies get replacement stops downstream.</p><label class="admin-task-label" for="riverTrailCampChance">Campfire landings (%)</label><input class="admin-task-input" id="riverTrailCampChance" type="number" min="0" max="100" step="1" required value="40" style="max-width:110px"><p class="admin-task-help">40 means roughly four out of ten new landings in Levels 3–5 show people resting around a fire. 0 means never; 100 means every eligible landing. When wood is available and gatherer attempts remain, a seated camper may stand, collect wood, then return to the fire. Revisiting a landing keeps the same camp.</p><style>.river-visitor-settings-table{border-collapse:collapse;width:100%;margin:12px 0}.river-visitor-settings-table th,.river-visitor-settings-table td{padding:8px;border:1px solid #91a8b255;text-align:center}.river-visitor-settings-table th{font-size:13px}.river-visitor-settings-table input{width:88px;max-width:100%;min-width:65px}</style><p class="admin-task-help">Voice is off by default. Sound starts on unless classroom sound is disabled. Large targets, no countdown, no lost supplies. The animated eyes button demonstrates the next action and pulses after mistakes or 15 active seconds without progress. Freeze, hidden tabs, and loss of focus pause the game and all audio. Existing settings for other activities are preserved.</p></section></section>
+<section class="admin-tab-content" id="panelJohnnyAppleseed" role="tabpanel" aria-labelledby="tabJohnnyAppleseed" aria-hidden="true">
+<style>
+#panelJohnnyAppleseed .johnny-settings-group { margin: 18px 0 24px; }
+#panelJohnnyAppleseed .johnny-settings-group h3 { margin: 0 0 14px; }
+#panelJohnnyAppleseed .johnny-settings-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 24px; }
+#panelJohnnyAppleseed .johnny-settings-field { display:flex; flex-direction:column; align-items:flex-start; gap:7px; min-width:0; }
+#panelJohnnyAppleseed .johnny-settings-field label { display:block; line-height:1.35; }
+#panelJohnnyAppleseed .johnny-settings-field select { max-width:100%; min-height:38px; }
+#panelJohnnyAppleseed .johnny-settings-checks { display:flex; flex-direction:column; align-items:flex-start; gap:13px; margin-bottom:17px; }
+#panelJohnnyAppleseed .johnny-settings-checks .admin-toggle-row { display:flex; align-items:center; gap:10px; margin:0; }
+#panelJohnnyAppleseed .johnny-settings-checks .admin-toggle-row input { flex-shrink:0; }
+@media(max-width:700px) { #panelJohnnyAppleseed .johnny-settings-grid { grid-template-columns:1fr; } }
+</style>
+<section class="admin-task-card">
+<h2>Johnny’s Apple Orchard</h2>
+<p>Movement and spoken instructions for the orchard. Music and effects are controlled by the student Sound button.</p>
+<div class="johnny-settings-group"><h3>General Orchard Controls</h3>
+<div class="johnny-settings-checks">
+<label class="admin-toggle-row"><input id="johnnyAppleseedRequireClickAndDrag" type="checkbox"><span>Require click and drag (default off)</span></label>
+<label class="admin-toggle-row"><input id="johnnyAppleseedVoiceInstructions" type="checkbox"><span>Spoken directions (default off)</span></label>
+<label class="admin-toggle-row"><input id="johnnyAppleseedBlackbirdsEnabled" type="checkbox"><span>Enable blackbird seed thieves (default on)</span></label>
+</div><div class="johnny-settings-grid"><div class="johnny-settings-field">
+<label for="johnnyAppleseedBirdDelay">Seconds before a blackbird steals a seed</label><select id="johnnyAppleseedBirdDelay"><option value="5">5 seconds — challenging</option><option value="7">7 seconds — normal</option><option value="12">12 seconds — easier</option></select>
+</div></div></div>
+<div class="johnny-settings-group"><h3>Level 2 — Growing the Orchard</h3><div class="johnny-settings-grid"><div class="johnny-settings-field">
+<label for="johnnyAppleseedWeedDelay">Seconds between new weeds</label><select id="johnnyAppleseedWeedDelay"><option value="18">18 seconds - easier</option><option value="12" selected>12 seconds - normal</option><option value="7">7 seconds - challenging</option></select>
+</div></div></div>
+<div class="johnny-settings-group"><h3>Level 3 — Bee Defender</h3><div class="johnny-settings-grid">
+<div class="johnny-settings-field"><label for="johnnyBeeSwallows">Swallows per round</label><select id="johnnyBeeSwallows"><option value="2">2</option><option value="3" selected>3</option><option value="5">5</option></select></div>
+<div class="johnny-settings-field"><label for="johnnyBeeSwallowInterval">Seconds between swallows</label><select id="johnnyBeeSwallowInterval"><option value="5">5</option><option value="8" selected>8</option><option value="12">12</option></select></div>
+<div class="johnny-settings-field"><label for="johnnyBeeBears">Number of bears</label><select id="johnnyBeeBears"><option value="2">2</option><option value="4">4</option><option value="6" selected>6</option></select></div>
+<div class="johnny-settings-field"><label for="johnnyBeeDoubleBears">Two bears at once</label><select id="johnnyBeeDoubleBears"><option value="true" selected>On — surprise double attack</option><option value="false">Off — one at a time</option></select></div>
+<div class="johnny-settings-field"><label for="johnnyBeeBearDefenses">Bee defenses needed per bear</label><select id="johnnyBeeBearDefenses"><option value="2">2</option><option value="3" selected>3</option><option value="5">5</option></select></div>
+</div></div>
+<div class="johnny-settings-group"><h3>Level 4 — Apple Harvest</h3><div class="johnny-settings-grid">
+<div class="johnny-settings-field"><label for="johnnyHarvestSquirrelCount">Squirrel attacks per game</label><select id="johnnyHarvestSquirrelCount"><option value="0">0 — Off</option><option value="1">1 — Very easy</option><option value="2">2 — Easy</option><option value="3" selected>3 — Normal</option><option value="5">5 — Challenging</option></select></div>
+<div class="johnny-settings-field"><label for="johnnyRaccoonTargetDifficulty">Raccoon chase yellow target size</label><select id="johnnyRaccoonTargetDifficulty"><option value="off">Off — Same size</option><option value="gentle">Gentle — Slightly smaller</option><option value="normal" selected>Normal — Gradually smaller</option><option value="hard">Challenging — Much smaller</option></select></div>
+<div class="johnny-settings-field"><label for="johnnyHarvestSquirrelInterval">Seconds between squirrel opportunities</label><select id="johnnyHarvestSquirrelInterval"><option value="5">5 — Challenging</option><option value="8" selected>8 — Normal</option><option value="12">12 — Easier</option></select></div>
+</div><p class="admin-task-help">Squirrels only visit during the ladder activity. Each visit shakes down an unpicked apple, and another tree offers a replacement.</p></div>
+<div class="johnny-settings-group"><h3>Click Once &amp; Wait</h3>
+<div class="johnny-settings-checks"><label class="admin-toggle-row"><input id="clickOnceWaitEnabled" type="checkbox" checked><span>Enable click reminders</span></label></div>
+<div class="johnny-settings-grid"><div class="johnny-settings-field"><label for="clickOnceWaitMode">Reminder behavior</label><select id="clickOnceWaitMode"><option value="repeated">After repeated clicks (recommended)</option><option value="always">During every long action</option></select></div>
+<div class="johnny-settings-field"><label class="admin-toggle-row"><input id="clickOnceWaitSpeech" type="checkbox"><span>Speak the reminder</span></label></div></div>
+<p class="admin-task-help">Shared helper for games that opt in. Initially connected to Johnny Level 2.</p>
+<p class="admin-task-help">When click and drag is off, Johnny follows the pointer automatically. Click objects to collect and use them.</p>
+</div></section></section>
+<section class="admin-tab-content" id="panelFarmyardHelpers" role="tabpanel" aria-labelledby="tabFarmyardHelpers" aria-hidden="true"><section class="admin-task-card" id="farmyardHelpersSettings"><h2>Farmyard Helpers</h2><p>Care for animated cows, sheep, hens, and pigs. Level 1 introduces food and water, Level 2 matches babies to mothers, and Level 3 combines family care, cooling mud, and shelter. Level 4, Read the Farmyard, hides picture bubbles and asks children to use behavior clues. Two animals need care first, two more follow, then all families need evening shelter.</p><p class="admin-task-help">Enable or disable the game in Activity Availability. Save Settings shares changes through the existing classroom settings.</p><label class="admin-toggle-row"><input id="farmyardHelpersVoiceInstructions" type="checkbox">Spoken instructions</label><label class="admin-toggle-row"><input id="farmyardHelpersRequireClickAndDrag" type="checkbox">Require click and drag</label><p class="admin-task-help">Off by default: click a tool, then an animal; click a baby, then its mother. On: hold a tool or baby, move to the correct animal, and release. The farmer walks over and does the job in both modes.</p><label class="admin-task-label" for="farmyardHelpersLevelCount">Game length</label><select id="farmyardHelpersLevelCount" class="admin-task-input"><option value="1">1 level — Food and water</option><option value="2">2 levels — Add animal families</option><option value="3">3 levels — Combined animal care</option><option value="4" selected>4 levels — Add Read the Farmyard challenge</option></select><p class="admin-task-help">Large picture tools, no countdown or lost animals. The animated eyes button demonstrates the next job and pulses after a mistaken action or 15 active seconds without progress. Freeze, hidden tabs, and loss of focus pause jobs, animals, reminders, and sound.</p></section></section>
+<section class="admin-tab-content" id="panelHarvestHeroes" role="tabpanel" aria-labelledby="tabHarvestHeroes" aria-hidden="true"><section class="admin-task-card" id="harvestHeroesSettings"><h2>Harvest Heroes — First Harvest</h2><p>Three farm jobs: plant and pull carrots; plow, plant and snap corn; then care for a mixed harvest. Original illustrated scenes, picture tools, spoken guidance, and no countdown.</p><p class="admin-task-help">Enable or disable this game in Activity Availability. Use Save Settings below to share changes with students.</p><label class="admin-toggle-row"><input id="harvestHeroesVoiceInstructions" type="checkbox" checked>Spoken instructions</label><label class="admin-toggle-row"><input id="harvestHeroesRequireClickAndDrag" type="checkbox">Require click and drag</label><p class="admin-task-help">Off: click a tool, then click a patch; move the selected tractor along rows. Click a ripe crop, pull up for carrots or move sideways for corn, then click the wagon. On: hold the button while dragging tools, driving the tractor, and carrying crops into the wagon. Incorrect drops return crops safely.</p><label class="admin-task-label" for="harvestHeroesLevelCount">Opening chapter length</label><select id="harvestHeroesLevelCount" class="admin-task-input"><option value="1">1 level — First carrot patch</option><option value="2">2 levels — Add tractor and corn</option><option value="3" selected>3 levels — Complete opening chapter</option></select><p class="admin-task-help">Each new field varies slightly. Carrots need carrot seeds and corn needs corn seeds. Growth pauses during Freeze, hidden tabs, and loss of focus.</p></section></section>
+<section class="admin-tab-content" id="panelPumpkinStudio" role="tabpanel" aria-labelledby="tabPumpkinStudio" aria-hidden="true"><section class="admin-task-card" id="pumpkinStudioSettings"><h2>Pumpkin Patch Studio</h2><p>A creative pumpkin maker: choose colors, shapes, faces, hats, extras and scenes. Students can save a picture. No timer or score.</p><p class="admin-task-help">Enable or disable this game in Activity Availability. Use Back to Activity Availability above to return.</p><label class="admin-toggle-row"><input id="pumpkinStudioVoiceInstructions" type="checkbox" checked>Voice instructions</label><label class="admin-toggle-row"><input id="pumpkinStudioRequireClickAndDrag" type="checkbox">Require click and drag</label><label class="admin-toggle-row"><input id="pumpkinStudioMenuScrolling" type="checkbox">Enable scrolling in picture menus</label><p class="admin-task-help">Off by default: all choices appear in a grid without scrolling. On: use the scrolling picture drawer for scrolling practice. Use Save Settings below.</p><p class="admin-task-help">Off: touch a piece with the pointer to pick it up, move it, then click or leave the picture to set it down. On: hold and drag, then release. Picture choices add pieces in both modes.</p></section></section><section class="admin-tab-content" id="panelTurkeyTrot" role="tabpanel" aria-labelledby="tabTurkeyTrot" aria-hidden="true">
+  <section class="admin-task-card" id="turkeyTrotSettings">
+    <h2>Turkey Trot</h2>
+    <p>Manage the four-level turkey adventure. Save Settings to apply changes for students.</p>
+    <p class="admin-task-help">Enable or disable Turkey Trot in Activity Availability above.</p>
+    <h3>Corn Maze controls</h3>
+    <label class="admin-toggle-row" for="turkeyTrotMazeRequireClickAndDrag"><input id="turkeyTrotMazeRequireClickAndDrag" type="checkbox"><span>Require click and drag (off = pointer follow)</span></label>
+    <label class="admin-toggle-row" for="turkeyTrotMazeDifficulty"><span>Corn Maze difficulty</span><select id="turkeyTrotMazeDifficulty"><option value="easy">Easy (default)</option><option value="normal">Normal</option><option value="hard">Hard</option><option value="expert">Expert</option></select></label>
+    <h3>Level availability</h3>
+    <p class="admin-task-help">Disabled levels are skipped when students continue. Keep at least one level enabled.</p>
+    <label class="admin-toggle-row" for="turkeyTrotLevel1Enabled"><input id="turkeyTrotLevel1Enabled" type="checkbox" checked><span>Level 1 available to students</span></label>
+    <label class="admin-toggle-row" for="turkeyTrotLevel2Enabled"><input id="turkeyTrotLevel2Enabled" type="checkbox" checked><span>Level 2 available to students</span></label>
+    <label class="admin-toggle-row" for="turkeyTrotLevel3Enabled"><input id="turkeyTrotLevel3Enabled" type="checkbox" checked><span>Level 3 available to students</span></label>
+    <label class="admin-toggle-row" for="turkeyTrotLevel4Enabled"><input id="turkeyTrotLevel4Enabled" type="checkbox" checked><span>Level 4 available to students</span></label>
+    <h3>Level challenge counts</h3>
+    <p class="admin-task-help">Choose 3 to 20 challenges per level. Level 4's count applies to running obstacles after the Corn Maze.</p>
+    <label class="admin-toggle-row" for="turkeyTrotLevel1Count"><span>Level 1 - Farmyard obstacles (3-20)</span><input id="turkeyTrotLevel1Count" type="number" min="3" max="20" step="1" value="16" style="width:80px"></label>
+    <label class="admin-toggle-row" for="turkeyTrotLevel2Count"><span>Level 2 - Woodland obstacles (3-20)</span><input id="turkeyTrotLevel2Count" type="number" min="3" max="20" step="1" value="20" style="width:80px"></label>
+    <label class="admin-toggle-row" for="turkeyTrotLevel3Count"><span>Level 3 - Creek Hop jumps (3-20)</span><input id="turkeyTrotLevel3Count" type="number" min="3" max="20" step="1" value="20" style="width:80px"></label>
+    <label class="admin-toggle-row" for="turkeyTrotLevel4Count"><span>Level 4 - Running obstacles after Corn Maze (3-20)</span><input id="turkeyTrotLevel4Count" type="number" min="3" max="20" step="1" value="20" style="width:80px"></label>
+  </section>
+</section>
+<section class="admin-tab-content" id="panelTurkeyStudio" role="tabpanel" aria-labelledby="tabTurkeyStudio" aria-hidden="true"><section class="admin-task-card" id="turkeyStudioSettings"><h2>Turkey Design Studio</h2><p>Decorate feathers, faces, hats and autumn scenes. Click and move is the default; click-and-drag is optional.</p><label class="admin-toggle-row"><input id="turkeyStudioVoiceInstructions" type="checkbox">Voice instructions</label><label class="admin-toggle-row"><input id="turkeyStudioRequireClickAndDrag" type="checkbox">Require click and drag</label><label class="admin-toggle-row"><input id="turkeyStudioMenuScrolling" type="checkbox">Enable scrolling in picture menus</label></section></section>
+          <section class="admin-tab-content" id="panelSheepRoundup" role="tabpanel" aria-labelledby="tabSheepRoundup" aria-hidden="true">
+<div class="admin-level-grid"><article class="admin-level-card"><h3>Level 1</h3><label class="admin-task-label" for="sheepRoundupLevel1SheepCount">Total sheep (1–6)</label><input class="admin-task-input" id="sheepRoundupLevel1SheepCount" type="number" min="1" max="6" step="1" value="1"><p class="admin-task-help">Default: 1 sheep.</p></article><article class="admin-level-card"><h3>Level 2</h3><label class="admin-task-label" for="sheepRoundupLevel2SheepCount">Total sheep (1–6)</label><input class="admin-task-input" id="sheepRoundupLevel2SheepCount" type="number" min="1" max="6" step="1" value="3"><p class="admin-task-help">Default: 3 sheep.</p></article><article class="admin-level-card"><h3>Level 3</h3><label class="admin-task-label" for="sheepRoundupLevel3SheepCount">Total sheep (1–6)</label><input class="admin-task-input" id="sheepRoundupLevel3SheepCount" type="number" min="1" max="6" step="1" value="5"><p class="admin-task-help">Default: 5 sheep.</p></article></div>
+<div class="admin-level-grid"><article class="admin-level-card"><h3>Level 4</h3><label class="admin-toggle-row" for="sheepRoundupLevel4SecondFox"><input id="sheepRoundupLevel4SecondFox" type="checkbox"><span>Two foxes arrive together</span></label><label class="admin-task-label" for="sheepRoundupLevel4ExtraSheep">Extra sheep (0–5)</label><input class="admin-task-input" id="sheepRoundupLevel4ExtraSheep" type="number" min="0" max="5" step="1" value="0"><p class="admin-task-help">4 sheep normally; up to 9 with extras.</p></article><article class="admin-level-card"><h3>Level 5</h3><label class="admin-toggle-row" for="sheepRoundupLevel5SecondFox"><input id="sheepRoundupLevel5SecondFox" type="checkbox"><span>Two foxes arrive together</span></label><label class="admin-task-label" for="sheepRoundupLevel5ExtraSheep">Extra sheep (0–5)</label><input class="admin-task-input" id="sheepRoundupLevel5ExtraSheep" type="number" min="0" max="5" step="1" value="0"><p class="admin-task-help">6 sheep normally; up to 11 with extras.</p></article><article class="admin-level-card"><h3>Level 6</h3><label class="admin-toggle-row" for="sheepRoundupLevel6SecondFox"><input id="sheepRoundupLevel6SecondFox" type="checkbox"><span>Two foxes arrive together</span></label><label class="admin-task-label" for="sheepRoundupLevel6ExtraSheep">Extra sheep (0–5)</label><input class="admin-task-input" id="sheepRoundupLevel6ExtraSheep" type="number" min="0" max="5" step="1" value="0"><p class="admin-task-help">8 sheep normally; up to 13 with extras.</p></article></div><p class="admin-task-help">Defaults: one fox and no extra sheep. Save Settings, then students reopen the game.</p><h2>Sheep Roundup</h2><p>Six levels of herding. Click to bark from level 4. No countdown timer.</p><label class="admin-toggle-row" for="sheepRoundupRequireClickAndDrag"><input id="sheepRoundupRequireClickAndDrag" type="checkbox"><span>Require click and drag</span></label><p class="admin-task-help">Off by default: slide to guide the dog. Clicks still bark. On: hold the button while moving; release to stop.</p>
+<label class="admin-toggle-row"><input id="sheepRoundupVoiceInstructions" type="checkbox" checked>Voice instructions</label><label class="admin-task-label" for="sheepRoundupDifficulty">Fox pace</label><select class="admin-task-input" id="sheepRoundupDifficulty"><option value="gentle">Gentle (recommended)</option><option value="normal">Normal</option></select><p>Use the existing Save Settings button below.</p></section>
+<section class="admin-tab-content" id="panelQuick" role="tabpanel" aria-labelledby="tabQuick" aria-hidden="true">
+            <div class="admin-form-grid admin-form-grid--three">
+              <article class="admin-mini-card">
+                <h3>Task 1: Slide Finger</h3>
+                <label class="admin-task-label" for="task1Duration">Required slide time (seconds)</label>
+                <input id="task1Duration" class="admin-task-input" type="number" min="1" max="120" step="1" />
+                <p class="admin-panel-note">Preset: 8 seconds</p>
+                <label class="admin-toggle-row" for="task1EnabledToggle">
+                  <input id="task1EnabledToggle" type="checkbox" checked />
+                  <span>Enable task</span>
+                </label>
+              </article>
+
+              <article class="admin-mini-card">
+                <h3>Task 2: Clicking</h3>
+                <label class="admin-task-label" for="task2Clicks">Required clicks (count)</label>
+                <input id="task2Clicks" class="admin-task-input" type="number" min="1" max="200" step="1" />
+                <p class="admin-panel-note">Preset: 10 clicks</p>
+                <label class="admin-toggle-row" for="task2EnabledToggle">
+                  <input id="task2EnabledToggle" type="checkbox" checked />
+                  <span>Enable task</span>
+                </label>
+              </article>
+
+              <article class="admin-mini-card">
+                <h3>Task 3: Click And Drag</h3>
+                <label class="admin-task-label" for="task3DragSeconds">Required drag time (seconds)</label>
+                <input id="task3DragSeconds" class="admin-task-input" type="number" min="1" max="120" step="1" />
+                <p class="admin-panel-note">Preset: 6 seconds</p>
+                <label class="admin-toggle-row" for="task3EnabledToggle">
+                  <input id="task3EnabledToggle" type="checkbox" checked />
+                  <span>Enable task</span>
+                </label>
+              </article>
+
+              <article class="admin-mini-card">
+                <h3>Task 4: Bunny Ears Scrolling</h3>
+                <label class="admin-task-label" for="task4ScrollSeconds">Required scroll time (seconds)</label>
+                <input id="task4ScrollSeconds" class="admin-task-input" type="number" min="1" max="120" step="1" />
+                <p class="admin-panel-note">Preset: 6 seconds</p>
+                <label class="admin-toggle-row" for="task4EnabledToggle">
+                  <input id="task4EnabledToggle" type="checkbox" checked />
+                  <span>Enable task</span>
+                </label>
+              </article>
+            </div>
+
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Game Display</h3>
+              <p class="admin-panel-note">Choose what students see while playing games.</p>
+              <div class="admin-inline-toggles">
+              </div>
+            </article>
+
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Fullscreen Trackpad</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="fullscreenRequireClickAndDragToggle">
+                  <input id="fullscreenRequireClickAndDragToggle" type="checkbox" />
+                  <span>Require click and drag</span>
+                </label>
+                
+                <label class="admin-toggle-row" for="trainingPausedToggle">
+                  <input id="trainingPausedToggle" type="checkbox" />
+                  <span>Disable fullscreen movement and sounds (pause training)</span>
+                </label>
+              </div>
+            </article>
+
+            <button id="resetFullscreenDefaultsBtn" class="admin-apply admin-reset-action" type="button">Reset Fullscreen Trackpad to Defaults</button>
+          </section>
+
+          <section class="admin-tab-content" id="panelMaze" role="tabpanel" aria-labelledby="tabMaze" aria-hidden="true">
+            <p class="admin-panel-note">Set ghost behavior by maze level.</p>
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Maze</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="mazeRequireClickAndDragToggle">
+                  <input id="mazeRequireClickAndDragToggle" type="checkbox" />
+                  <span>Require click and drag</span>
+                </label>
+              </div>
+            </article>
+            <div class="admin-level-grid">
+              <article class="admin-level-card">
+                <h3>Maze Level 1</h3>
+                <label class="admin-toggle-row" for="mazeGhostLevel1Toggle"><input id="mazeGhostLevel1Toggle" type="checkbox" checked /><span>Enable ghosts</span></label>
+                <label class="admin-task-label" for="mazeGhostLevel1Count">Ghost count</label>
+                <input id="mazeGhostLevel1Count" class="admin-task-input" type="number" min="0" max="6" step="1" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Maze Level 2</h3>
+                <label class="admin-toggle-row" for="mazeGhostLevel2Toggle"><input id="mazeGhostLevel2Toggle" type="checkbox" checked /><span>Enable ghosts</span></label>
+                <label class="admin-task-label" for="mazeGhostLevel2Count">Ghost count</label>
+                <input id="mazeGhostLevel2Count" class="admin-task-input" type="number" min="0" max="6" step="1" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Maze Level 3</h3>
+                <label class="admin-toggle-row" for="mazeGhostLevel3Toggle"><input id="mazeGhostLevel3Toggle" type="checkbox" checked /><span>Enable ghosts</span></label>
+                <label class="admin-task-label" for="mazeGhostLevel3Count">Ghost count</label>
+                <input id="mazeGhostLevel3Count" class="admin-task-input" type="number" min="0" max="6" step="1" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Maze Level 4</h3>
+                <label class="admin-toggle-row" for="mazeGhostLevel4Toggle"><input id="mazeGhostLevel4Toggle" type="checkbox" checked /><span>Enable ghosts</span></label>
+                <label class="admin-task-label" for="mazeGhostLevel4Count">Ghost count</label>
+                <input id="mazeGhostLevel4Count" class="admin-task-input" type="number" min="0" max="6" step="1" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Maze Level 5</h3>
+                <label class="admin-toggle-row" for="mazeGhostLevel5Toggle"><input id="mazeGhostLevel5Toggle" type="checkbox" checked /><span>Enable ghosts</span></label>
+                <label class="admin-task-label" for="mazeGhostLevel5Count">Ghost count</label>
+                <input id="mazeGhostLevel5Count" class="admin-task-input" type="number" min="0" max="6" step="1" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Maze Level 6</h3>
+                <label class="admin-toggle-row" for="mazeGhostLevel6Toggle"><input id="mazeGhostLevel6Toggle" type="checkbox" checked /><span>Enable ghosts</span></label>
+                <label class="admin-task-label" for="mazeGhostLevel6Count">Ghost count</label>
+                <input id="mazeGhostLevel6Count" class="admin-task-input" type="number" min="0" max="6" step="1" />
+              </article>
+            </div>
+            <button id="resetMazeDefaultsBtn" class="admin-apply admin-reset-action" type="button">Reset Maze to Defaults</button>
+          </section>
+
+          <section class="admin-tab-content" id="panelCar" role="tabpanel" aria-labelledby="tabCar" aria-hidden="true">
+            <p class="admin-panel-note">Each card controls one car level.</p>
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Car Game</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="carRequireClickAndDragToggle">
+                  <input id="carRequireClickAndDragToggle" type="checkbox" />
+                  <span>Require click and drag</span>
+                </label>
+              </div>
+            </article>
+            <div class="admin-level-grid">
+              <article class="admin-level-card">
+                <h3>Car Level 1</h3>
+                <label class="admin-toggle-row" for="carGameLevel1Toggle"><input id="carGameLevel1Toggle" type="checkbox" checked /><span>Enable level</span></label>
+                <div class="admin-control-grid">
+                  <div><label class="admin-task-label" for="carLevel1Speed">Speed (0.08 - 1.2)</label><input id="carLevel1Speed" class="admin-task-input" type="number" min="0.08" max="1.2" step="0.01" /></div>
+                  <div><label class="admin-task-label" for="carLevel1MaxCars">Max cars on road</label><input id="carLevel1MaxCars" class="admin-task-input" type="number" min="1" max="12" step="1" /></div>
+                  <div><label class="admin-task-label" for="carLevel1Survival">Survive time (seconds)</label><input id="carLevel1Survival" class="admin-task-input" type="number" min="5" max="180" step="1" /></div>
+                  <div><label class="admin-task-label" for="carLevel1GasPumpSpawn">Gas pump spawn (seconds)</label><input id="carLevel1GasPumpSpawn" class="admin-task-input" type="number" min="2" max="30" step="0.1" /></div>
+                  <div><label class="admin-task-label" for="carLevel1FuelDrain">Fuel drain per second</label><input id="carLevel1FuelDrain" class="admin-task-input" type="number" min="0.5" max="12" step="0.1" /></div>
+                </div>
+              </article>
+              <article class="admin-level-card">
+                <h3>Car Level 2</h3>
+                <label class="admin-toggle-row" for="carGameLevel2Toggle"><input id="carGameLevel2Toggle" type="checkbox" checked /><span>Enable level</span></label>
+                <div class="admin-control-grid">
+                  <div><label class="admin-task-label" for="carLevel2Speed">Speed (0.08 - 1.2)</label><input id="carLevel2Speed" class="admin-task-input" type="number" min="0.08" max="1.2" step="0.01" /></div>
+                  <div><label class="admin-task-label" for="carLevel2MaxCars">Max cars on road</label><input id="carLevel2MaxCars" class="admin-task-input" type="number" min="1" max="12" step="1" /></div>
+                  <div><label class="admin-task-label" for="carLevel2Survival">Survive time (seconds)</label><input id="carLevel2Survival" class="admin-task-input" type="number" min="5" max="180" step="1" /></div>
+                  <div><label class="admin-task-label" for="carLevel2GasPumpSpawn">Gas pump spawn (seconds)</label><input id="carLevel2GasPumpSpawn" class="admin-task-input" type="number" min="2" max="30" step="0.1" /></div>
+                  <div><label class="admin-task-label" for="carLevel2FuelDrain">Fuel drain per second</label><input id="carLevel2FuelDrain" class="admin-task-input" type="number" min="0.5" max="12" step="0.1" /></div>
+                </div>
+              </article>
+              <article class="admin-level-card">
+                <h3>Car Level 3</h3>
+                <label class="admin-toggle-row" for="carGameLevel3Toggle"><input id="carGameLevel3Toggle" type="checkbox" checked /><span>Enable level</span></label>
+                <div class="admin-control-grid">
+                  <div><label class="admin-task-label" for="carLevel3Speed">Speed (0.08 - 1.2)</label><input id="carLevel3Speed" class="admin-task-input" type="number" min="0.08" max="1.2" step="0.01" /></div>
+                  <div><label class="admin-task-label" for="carLevel3MaxCars">Max cars on road</label><input id="carLevel3MaxCars" class="admin-task-input" type="number" min="1" max="12" step="1" /></div>
+                  <div><label class="admin-task-label" for="carLevel3Survival">Survive time (seconds)</label><input id="carLevel3Survival" class="admin-task-input" type="number" min="5" max="180" step="1" /></div>
+                  <div><label class="admin-task-label" for="carLevel3GasPumpSpawn">Gas pump spawn (seconds)</label><input id="carLevel3GasPumpSpawn" class="admin-task-input" type="number" min="2" max="30" step="0.1" /></div>
+                  <div><label class="admin-task-label" for="carLevel3FuelDrain">Fuel drain per second</label><input id="carLevel3FuelDrain" class="admin-task-input" type="number" min="0.5" max="12" step="0.1" /></div>
+                </div>
+              </article>
+              <article class="admin-level-card">
+                <h3>Car Level 4</h3>
+                <label class="admin-toggle-row" for="carGameLevel4Toggle"><input id="carGameLevel4Toggle" type="checkbox" checked /><span>Enable level</span></label>
+                <div class="admin-control-grid">
+                  <div><label class="admin-task-label" for="carLevel4Speed">Speed (0.08 - 1.2)</label><input id="carLevel4Speed" class="admin-task-input" type="number" min="0.08" max="1.2" step="0.01" /></div>
+                  <div><label class="admin-task-label" for="carLevel4MaxCars">Max cars on road</label><input id="carLevel4MaxCars" class="admin-task-input" type="number" min="1" max="12" step="1" /></div>
+                  <div><label class="admin-task-label" for="carLevel4Survival">Survive time (seconds)</label><input id="carLevel4Survival" class="admin-task-input" type="number" min="5" max="180" step="1" /></div>
+                  <div><label class="admin-task-label" for="carLevel4GasPumpSpawn">Gas pump spawn (seconds)</label><input id="carLevel4GasPumpSpawn" class="admin-task-input" type="number" min="2" max="30" step="0.1" /></div>
+                  <div><label class="admin-task-label" for="carLevel4FuelDrain">Fuel drain per second</label><input id="carLevel4FuelDrain" class="admin-task-input" type="number" min="0.5" max="12" step="0.1" /></div>
+                </div>
+              </article>
+              <article class="admin-level-card">
+                <h3>Car Level 5</h3>
+                <label class="admin-toggle-row" for="carGameLevel5Toggle"><input id="carGameLevel5Toggle" type="checkbox" checked /><span>Enable level</span></label>
+                <div class="admin-control-grid">
+                  <div><label class="admin-task-label" for="carLevel5Speed">Speed (0.08 - 1.2)</label><input id="carLevel5Speed" class="admin-task-input" type="number" min="0.08" max="1.2" step="0.01" /></div>
+                  <div><label class="admin-task-label" for="carLevel5MaxCars">Max cars on road</label><input id="carLevel5MaxCars" class="admin-task-input" type="number" min="1" max="12" step="1" /></div>
+                  <div><label class="admin-task-label" for="carLevel5Survival">Survive time (seconds)</label><input id="carLevel5Survival" class="admin-task-input" type="number" min="5" max="180" step="1" /></div>
+                  <div><label class="admin-task-label" for="carLevel5GasPumpSpawn">Gas pump spawn (seconds)</label><input id="carLevel5GasPumpSpawn" class="admin-task-input" type="number" min="2" max="30" step="0.1" /></div>
+                  <div><label class="admin-task-label" for="carLevel5FuelDrain">Fuel drain per second</label><input id="carLevel5FuelDrain" class="admin-task-input" type="number" min="0.5" max="12" step="0.1" /></div>
+                </div>
+              </article>
+              <article class="admin-level-card">
+                <h3>Car Level 6</h3>
+                <label class="admin-toggle-row" for="carGameLevel6Toggle"><input id="carGameLevel6Toggle" type="checkbox" checked /><span>Enable level</span></label>
+                <div class="admin-control-grid">
+                  <div><label class="admin-task-label" for="carLevel6Speed">Speed (0.08 - 1.2)</label><input id="carLevel6Speed" class="admin-task-input" type="number" min="0.08" max="1.2" step="0.01" /></div>
+                  <div><label class="admin-task-label" for="carLevel6MaxCars">Max cars on road</label><input id="carLevel6MaxCars" class="admin-task-input" type="number" min="1" max="12" step="1" /></div>
+                  <div><label class="admin-task-label" for="carLevel6Survival">Survive time (seconds)</label><input id="carLevel6Survival" class="admin-task-input" type="number" min="5" max="180" step="1" /></div>
+                  <div><label class="admin-task-label" for="carLevel6GasPumpSpawn">Gas pump spawn (seconds)</label><input id="carLevel6GasPumpSpawn" class="admin-task-input" type="number" min="2" max="30" step="0.1" /></div>
+                  <div><label class="admin-task-label" for="carLevel6FuelDrain">Fuel drain per second</label><input id="carLevel6FuelDrain" class="admin-task-input" type="number" min="0.5" max="12" step="0.1" /></div>
+                </div>
+              </article>
+            </div>
+            <button id="resetCarGameDefaultsBtn" class="admin-apply admin-reset-action" type="button">Reset Car Game to Defaults</button>
+          </section>
+
+          <section class="admin-tab-content" id="panelStreetCar" role="tabpanel" aria-labelledby="tabStreetCar" aria-hidden="true">
+            <p class="admin-panel-note">Adjust Street Car level goals and timing.</p>
+
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Street Car Input</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="streetCarRequireClickToggle">
+                  <input id="streetCarRequireClickToggle" type="checkbox" checked />
+                  <span>Require click/tap on cars</span>
+                </label>
+              </div>
+              <p class="admin-panel-note">Turn this off to let cursor touch activate a car.</p>
+            </article>            <div class="admin-level-grid">
+              <article class="admin-level-card">
+                <h3>Level 1</h3>
+                <label class="admin-task-label" for="adminCarSpawnIntervalL1">Spawn interval (seconds)</label>
+                <input id="adminCarSpawnIntervalL1" class="admin-task-input" type="number" min="0.5" max="6" step="0.1" />
+                <label class="admin-task-label" for="adminCarTargetColorL1">Target color</label>
+                <select id="adminCarTargetColorL1" class="admin-task-input">
+                  <option value="#38bdf8">Blue</option>
+                  <option value="#f97316">Orange</option>
+                  <option value="#facc15">Yellow</option>
+                  <option value="#a78bfa">Purple</option>
+                  <option value="#34d399">Green</option>
+                  <option value="#fb7185">Pink</option>
+                </select>
+                <label class="admin-task-label" for="adminCarTimeL1">Time (seconds)</label>
+                <input id="adminCarTimeL1" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminCarCountL1">Cars on screen</label>
+                <input id="adminCarCountL1" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminCarMissesL1">Misses allowed</label>
+                <input id="adminCarMissesL1" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminCarGoalL1">Goal (cars)</label>
+                <input id="adminCarGoalL1" class="admin-task-input" type="number" min="1" max="200" step="1" />
+                <label class="admin-task-label" for="adminCarSpeedMinL1">Speed min</label>
+                <input id="adminCarSpeedMinL1" class="admin-task-input" type="number" min="40" max="600" step="5" />
+                <label class="admin-task-label" for="adminCarSpeedMaxL1">Speed max</label>
+                <input id="adminCarSpeedMaxL1" class="admin-task-input" type="number" min="40" max="600" step="5" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 2</h3>
+                <label class="admin-task-label" for="adminCarSpawnIntervalL2">Spawn interval (seconds)</label>
+                <input id="adminCarSpawnIntervalL2" class="admin-task-input" type="number" min="0.5" max="6" step="0.1" />
+                <label class="admin-task-label" for="adminCarTargetColorL2">Target color</label>
+                <select id="adminCarTargetColorL2" class="admin-task-input">
+                  <option value="#38bdf8">Blue</option>
+                  <option value="#f97316">Orange</option>
+                  <option value="#facc15">Yellow</option>
+                  <option value="#a78bfa">Purple</option>
+                  <option value="#34d399">Green</option>
+                  <option value="#fb7185">Pink</option>
+                </select>
+                <label class="admin-task-label" for="adminCarTimeL2">Time (seconds)</label>
+                <input id="adminCarTimeL2" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminCarCountL2">Cars on screen</label>
+                <input id="adminCarCountL2" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminCarMissesL2">Misses allowed</label>
+                <input id="adminCarMissesL2" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminCarGoalL2">Goal (cars)</label>
+                <input id="adminCarGoalL2" class="admin-task-input" type="number" min="1" max="200" step="1" />
+                <label class="admin-task-label" for="adminCarSpeedMinL2">Speed min</label>
+                <input id="adminCarSpeedMinL2" class="admin-task-input" type="number" min="40" max="600" step="5" />
+                <label class="admin-task-label" for="adminCarSpeedMaxL2">Speed max</label>
+                <input id="adminCarSpeedMaxL2" class="admin-task-input" type="number" min="40" max="600" step="5" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 3</h3>
+                <label class="admin-task-label" for="adminCarSpawnIntervalL3">Spawn interval (seconds)</label>
+                <input id="adminCarSpawnIntervalL3" class="admin-task-input" type="number" min="0.5" max="6" step="0.1" />
+                <label class="admin-task-label" for="adminCarTargetColorL3">Target color</label>
+                <select id="adminCarTargetColorL3" class="admin-task-input">
+                  <option value="#38bdf8">Blue</option>
+                  <option value="#f97316">Orange</option>
+                  <option value="#facc15">Yellow</option>
+                  <option value="#a78bfa">Purple</option>
+                  <option value="#34d399">Green</option>
+                  <option value="#fb7185">Pink</option>
+                </select>
+                <label class="admin-task-label" for="adminCarTimeL3">Time (seconds)</label>
+                <input id="adminCarTimeL3" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminCarCountL3">Cars on screen</label>
+                <input id="adminCarCountL3" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminCarMissesL3">Misses allowed</label>
+                <input id="adminCarMissesL3" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminCarGoalL3">Goal (cars)</label>
+                <input id="adminCarGoalL3" class="admin-task-input" type="number" min="1" max="200" step="1" />
+                <label class="admin-task-label" for="adminCarSpeedMinL3">Speed min</label>
+                <input id="adminCarSpeedMinL3" class="admin-task-input" type="number" min="40" max="600" step="5" />
+                <label class="admin-task-label" for="adminCarSpeedMaxL3">Speed max</label>
+                <input id="adminCarSpeedMaxL3" class="admin-task-input" type="number" min="40" max="600" step="5" />
+              </article>
+            </div>
+            <button id="resetStreetCarDefaultsBtn" class="admin-apply admin-reset-action" type="button">Reset Street Car to Defaults</button>
+          </section>
+
+          <section class="admin-tab-content" id="panelLightTap" role="tabpanel" aria-labelledby="tabLightTap" aria-hidden="true">
+            <p class="admin-panel-note">Adjust Light Tap level goals and timing.</p>
+
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Light Tap Input</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="lightTapRequireClickToggle">
+                  <input id="lightTapRequireClickToggle" type="checkbox" checked />
+                  <span>Require click/tap on lights</span>
+                </label>
+              </div>
+              <p class="admin-panel-note">Turn this off to let cursor touch activate a light.</p>
+            </article>
+
+            <div class="admin-level-grid">
+              <article class="admin-level-card">
+                <h3>Level 1</h3>
+                <label class="admin-task-label" for="adminLivesL1">Lives</label>
+                <input id="adminLivesL1" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminTimeL1">Time (seconds)</label>
+                <input id="adminTimeL1" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminGoalL1">Goal (lights)</label>
+                <input id="adminGoalL1" class="admin-task-input" type="number" min="1" max="200" step="1" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 2</h3>
+                <label class="admin-task-label" for="adminLivesL2">Lives</label>
+                <input id="adminLivesL2" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminTimeL2">Time (seconds)</label>
+                <input id="adminTimeL2" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminGoalL2">Goal (lights)</label>
+                <input id="adminGoalL2" class="admin-task-input" type="number" min="1" max="200" step="1" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 3</h3>
+                <label class="admin-task-label" for="adminLivesL3">Lives</label>
+                <input id="adminLivesL3" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminTimeL3">Time (seconds)</label>
+                <input id="adminTimeL3" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminGoalL3">Goal (lights)</label>
+                <input id="adminGoalL3" class="admin-task-input" type="number" min="1" max="200" step="1" />
+              </article>
+            </div>
+            <button id="resetLightTapDefaultsBtn" class="admin-apply admin-reset-action" type="button">Reset Light Tap to Defaults</button>
+          </section>
+
+          <section class="admin-tab-content" id="panelDragon" role="tabpanel" aria-labelledby="tabDragon" aria-hidden="true">
+            <p class="admin-panel-note">Adjust Dragon Dodge level goals and timing.</p>
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Dragon Dodge Input</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="dragonRequireClickToggle">
+                  <input id="dragonRequireClickToggle" type="checkbox" checked />
+                  <span>Require click/tap on dragons and Princess</span>
+                </label>
+              </div>
+              <p class="admin-panel-note">Turn this off to let cursor touch activate a dragon or rescue the Princess.</p>
+            </article>
+            <div class="admin-level-grid">
+              <article class="admin-level-card">
+                <h3>Level 1</h3>
+                <label class="admin-task-label" for="adminDragonCountL1">Dragons on screen</label>
+                <input id="adminDragonCountL1" class="admin-task-input" type="number" min="1" max="12" step="1" />
+                <label class="admin-task-label" for="adminDragonTimeL1">Time (seconds)</label>
+                <input id="adminDragonTimeL1" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminDragonMissesL1">Misses allowed</label>
+                <input id="adminDragonMissesL1" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminDragonGoalL1">Goal (saves)</label>
+                <input id="adminDragonGoalL1" class="admin-task-input" type="number" min="1" max="200" step="1" />
+                <label class="admin-task-label" for="adminDragonFireDurationL1">Fire duration (seconds)</label>
+                <input id="adminDragonFireDurationL1" class="admin-task-input" type="number" min="0.2" max="5" step="0.05" />
+                <label class="admin-task-label" for="adminDragonSpeedMinL1">Speed min</label>
+                <input id="adminDragonSpeedMinL1" class="admin-task-input" type="number" min="40" max="600" step="5" />
+                <label class="admin-task-label" for="adminDragonSpeedMaxL1">Speed max</label>
+                <input id="adminDragonSpeedMaxL1" class="admin-task-input" type="number" min="40" max="600" step="5" />
+                <label class="admin-toggle-row" for="adminDragonPrincessL1">
+                  <input id="adminDragonPrincessL1" type="checkbox" />
+                  <span>Show Princess</span>
+                </label>
+                <label class="admin-toggle-row" for="adminDragonKnightL1">
+                  <input id="adminDragonKnightL1" type="checkbox" />
+                  <span>Show Knight / Horse Rider</span>
+                </label>
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 2</h3>
+                <label class="admin-task-label" for="adminDragonCountL2">Dragons on screen</label>
+                <input id="adminDragonCountL2" class="admin-task-input" type="number" min="1" max="12" step="1" />
+                <label class="admin-task-label" for="adminDragonTimeL2">Time (seconds)</label>
+                <input id="adminDragonTimeL2" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminDragonMissesL2">Misses allowed</label>
+                <input id="adminDragonMissesL2" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminDragonGoalL2">Goal (saves)</label>
+                <input id="adminDragonGoalL2" class="admin-task-input" type="number" min="1" max="200" step="1" />
+                <label class="admin-task-label" for="adminDragonFireDurationL2">Fire duration (seconds)</label>
+                <input id="adminDragonFireDurationL2" class="admin-task-input" type="number" min="0.2" max="5" step="0.05" />
+                <label class="admin-task-label" for="adminDragonSpeedMinL2">Speed min</label>
+                <input id="adminDragonSpeedMinL2" class="admin-task-input" type="number" min="40" max="600" step="5" />
+                <label class="admin-task-label" for="adminDragonSpeedMaxL2">Speed max</label>
+                <input id="adminDragonSpeedMaxL2" class="admin-task-input" type="number" min="40" max="600" step="5" />
+                <label class="admin-toggle-row" for="adminDragonPrincessL2">
+                  <input id="adminDragonPrincessL2" type="checkbox" />
+                  <span>Show Princess</span>
+                </label>
+                <label class="admin-toggle-row" for="adminDragonKnightL2">
+                  <input id="adminDragonKnightL2" type="checkbox" />
+                  <span>Show Knight / Horse Rider</span>
+                </label>
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 3</h3>
+                <label class="admin-task-label" for="adminDragonCountL3">Dragons on screen</label>
+                <input id="adminDragonCountL3" class="admin-task-input" type="number" min="1" max="12" step="1" />
+                <label class="admin-task-label" for="adminDragonTimeL3">Time (seconds)</label>
+                <input id="adminDragonTimeL3" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminDragonMissesL3">Misses allowed</label>
+                <input id="adminDragonMissesL3" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminDragonGoalL3">Goal (saves)</label>
+                <input id="adminDragonGoalL3" class="admin-task-input" type="number" min="1" max="200" step="1" />
+                <label class="admin-task-label" for="adminDragonFireDurationL3">Fire duration (seconds)</label>
+                <input id="adminDragonFireDurationL3" class="admin-task-input" type="number" min="0.2" max="5" step="0.05" />
+                <label class="admin-task-label" for="adminDragonSpeedMinL3">Speed min</label>
+                <input id="adminDragonSpeedMinL3" class="admin-task-input" type="number" min="40" max="600" step="5" />
+                <label class="admin-task-label" for="adminDragonSpeedMaxL3">Speed max</label>
+                <input id="adminDragonSpeedMaxL3" class="admin-task-input" type="number" min="40" max="600" step="5" />
+                <label class="admin-toggle-row" for="adminDragonPrincessL3">
+                  <input id="adminDragonPrincessL3" type="checkbox" checked />
+                  <span>Show Princess</span>
+                </label>
+                <label class="admin-toggle-row" for="adminDragonKnightL3">
+                  <input id="adminDragonKnightL3" type="checkbox" />
+                  <span>Show Knight / Horse Rider</span>
+                </label>
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 4</h3>
+                <label class="admin-task-label" for="adminDragonCountL4">Dragons on screen</label>
+                <input id="adminDragonCountL4" class="admin-task-input" type="number" min="1" max="12" step="1" />
+                <label class="admin-task-label" for="adminDragonTimeL4">Time (seconds)</label>
+                <input id="adminDragonTimeL4" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminDragonMissesL4">Misses allowed</label>
+                <input id="adminDragonMissesL4" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminDragonGoalL4">Goal (saves)</label>
+                <input id="adminDragonGoalL4" class="admin-task-input" type="number" min="1" max="200" step="1" />
+                <label class="admin-task-label" for="adminDragonFireDurationL4">Fire duration (seconds)</label>
+                <input id="adminDragonFireDurationL4" class="admin-task-input" type="number" min="0.2" max="5" step="0.05" />
+                <label class="admin-task-label" for="adminDragonSpeedMinL4">Speed min</label>
+                <input id="adminDragonSpeedMinL4" class="admin-task-input" type="number" min="40" max="600" step="5" />
+                <label class="admin-task-label" for="adminDragonSpeedMaxL4">Speed max</label>
+                <input id="adminDragonSpeedMaxL4" class="admin-task-input" type="number" min="40" max="600" step="5" />
+                <label class="admin-toggle-row" for="adminDragonPrincessL4">
+                  <input id="adminDragonPrincessL4" type="checkbox" checked />
+                  <span>Show Princess</span>
+                </label>
+                <label class="admin-toggle-row" for="adminDragonKnightL4">
+                  <input id="adminDragonKnightL4" type="checkbox" checked />
+                  <span>Show Knight / Horse Rider</span>
+                </label>
+              </article>
+            </div>
+            <button id="resetDragonDefaultsBtn" class="admin-apply admin-reset-action" type="button">Reset Dragon Dodge to Defaults</button>
+          </section>
+
+          <section class="admin-tab-content" id="panelFire" role="tabpanel" aria-labelledby="tabFire" aria-hidden="true">
+            <p class="admin-panel-note">Adjust Firefighter Rescue level goals and timing.</p>
+
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Firefighter Rescue Input</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="fireRequireClickToggle">
+                  <input id="fireRequireClickToggle" type="checkbox" checked />
+                  <span>Require click/tap on burning windows</span>
+                </label>
+              </div>
+              <p class="admin-panel-note">Turn this off to let cursor touch extinguish burning windows.</p>
+            </article>            <div class="admin-level-grid">
+              <article class="admin-level-card">
+                <h3>Level 1</h3>
+                <label class="admin-task-label" for="adminFireTimeL1">Time (seconds)</label>
+                <input id="adminFireTimeL1" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminFireMissesL1">Misses allowed</label>
+                <input id="adminFireMissesL1" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminFireGoalL1">Goal (flames)</label>
+                <input id="adminFireGoalL1" class="admin-task-input" type="number" min="1" max="200" step="1" />
+                <label class="admin-task-label" for="adminFireSpawnIntervalL1">Flame spawn interval (seconds)</label>
+                <input id="adminFireSpawnIntervalL1" class="admin-task-input" type="number" min="0.2" max="4" step="0.05" />
+                <label class="admin-task-label" for="adminFireFlameDurationL1">Flame duration (seconds)</label>
+                <input id="adminFireFlameDurationL1" class="admin-task-input" type="number" min="0.3" max="6" step="0.05" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 2</h3>
+                <label class="admin-task-label" for="adminFireTimeL2">Time (seconds)</label>
+                <input id="adminFireTimeL2" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminFireMissesL2">Misses allowed</label>
+                <input id="adminFireMissesL2" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminFireGoalL2">Goal (flames)</label>
+                <input id="adminFireGoalL2" class="admin-task-input" type="number" min="1" max="200" step="1" />
+                <label class="admin-task-label" for="adminFireSpawnIntervalL2">Flame spawn interval (seconds)</label>
+                <input id="adminFireSpawnIntervalL2" class="admin-task-input" type="number" min="0.2" max="4" step="0.05" />
+                <label class="admin-task-label" for="adminFireFlameDurationL2">Flame duration (seconds)</label>
+                <input id="adminFireFlameDurationL2" class="admin-task-input" type="number" min="0.3" max="6" step="0.05" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 3</h3>
+                <label class="admin-task-label" for="adminFireTimeL3">Time (seconds)</label>
+                <input id="adminFireTimeL3" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminFireMissesL3">Misses allowed</label>
+                <input id="adminFireMissesL3" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminFireGoalL3">Goal (flames)</label>
+                <input id="adminFireGoalL3" class="admin-task-input" type="number" min="1" max="200" step="1" />
+                <label class="admin-task-label" for="adminFireSpawnIntervalL3">Flame spawn interval (seconds)</label>
+                <input id="adminFireSpawnIntervalL3" class="admin-task-input" type="number" min="0.2" max="4" step="0.05" />
+                <label class="admin-task-label" for="adminFireFlameDurationL3">Flame duration (seconds)</label>
+                <input id="adminFireFlameDurationL3" class="admin-task-input" type="number" min="0.3" max="6" step="0.05" />
+              </article>
+            </div>
+            <button id="resetFireDefaultsBtn" class="admin-apply admin-reset-action" type="button">Reset Firefighter Rescue to Defaults</button>
+          </section>
+
+          <section class="admin-tab-content" id="panelMartian" role="tabpanel" aria-labelledby="tabMartian" aria-hidden="true">
+            <p class="admin-panel-note">Adjust Martian Madness level crowd and ship settings.</p>
+
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Martian Madness Input</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="martianRequireClickToggle">
+                  <input id="martianRequireClickToggle" type="checkbox" checked />
+                  <span>Require click/tap on abducted people</span>
+                </label>
+              </div>
+              <p class="admin-panel-note">Turn this off to let cursor touch rescue a person in the beam.</p>
+            </article>            <div class="admin-level-grid">
+              <article class="admin-level-card">
+                <h3>Level 1</h3>
+                <label class="admin-task-label" for="adminMartianTimeL1">Time limit (seconds)</label>
+                <input id="adminMartianTimeL1" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminMartianMissesL1">Misses allowed</label>
+                <input id="adminMartianMissesL1" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminMartianGoalL1">Goal (people saved)</label>
+                <input id="adminMartianGoalL1" class="admin-task-input" type="number" min="1" max="200" step="1" />
+                <label class="admin-task-label" for="adminMartianPeopleCountL1">People on screen</label>
+                <input id="adminMartianPeopleCountL1" class="admin-task-input" type="number" min="1" max="9" step="1" />
+                <label class="admin-task-label" for="adminMartianUfoCountL1">Spaceships on screen</label>
+                <input id="adminMartianUfoCountL1" class="admin-task-input" type="number" min="1" max="12" step="1" />
+                <label class="admin-task-label" for="adminMartianUfoSpeedL1">Spaceship speed</label>
+                <input id="adminMartianUfoSpeedL1" class="admin-task-input" type="number" min="20" max="300" step="5" />
+                <label class="admin-task-label" for="adminMartianLiftSpeedL1">Beam lift speed</label>
+                <input id="adminMartianLiftSpeedL1" class="admin-task-input" type="number" min="40" max="600" step="5" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 2</h3>
+                <label class="admin-task-label" for="adminMartianTimeL2">Time limit (seconds)</label>
+                <input id="adminMartianTimeL2" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminMartianMissesL2">Misses allowed</label>
+                <input id="adminMartianMissesL2" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminMartianGoalL2">Goal (people saved)</label>
+                <input id="adminMartianGoalL2" class="admin-task-input" type="number" min="1" max="200" step="1" />
+                <label class="admin-task-label" for="adminMartianPeopleCountL2">People on screen</label>
+                <input id="adminMartianPeopleCountL2" class="admin-task-input" type="number" min="1" max="9" step="1" />
+                <label class="admin-task-label" for="adminMartianUfoCountL2">Spaceships on screen</label>
+                <input id="adminMartianUfoCountL2" class="admin-task-input" type="number" min="1" max="12" step="1" />
+                <label class="admin-task-label" for="adminMartianUfoSpeedL2">Spaceship speed</label>
+                <input id="adminMartianUfoSpeedL2" class="admin-task-input" type="number" min="20" max="300" step="5" />
+                <label class="admin-task-label" for="adminMartianLiftSpeedL2">Beam lift speed</label>
+                <input id="adminMartianLiftSpeedL2" class="admin-task-input" type="number" min="40" max="600" step="5" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 3</h3>
+                <label class="admin-task-label" for="adminMartianTimeL3">Time limit (seconds)</label>
+                <input id="adminMartianTimeL3" class="admin-task-input" type="number" min="10" max="300" step="1" />
+                <label class="admin-task-label" for="adminMartianMissesL3">Misses allowed</label>
+                <input id="adminMartianMissesL3" class="admin-task-input" type="number" min="1" max="20" step="1" />
+                <label class="admin-task-label" for="adminMartianGoalL3">Goal (people saved)</label>
+                <input id="adminMartianGoalL3" class="admin-task-input" type="number" min="1" max="200" step="1" />
+                <label class="admin-task-label" for="adminMartianPeopleCountL3">People on screen</label>
+                <input id="adminMartianPeopleCountL3" class="admin-task-input" type="number" min="1" max="9" step="1" />
+                <label class="admin-task-label" for="adminMartianUfoCountL3">Spaceships on screen</label>
+                <input id="adminMartianUfoCountL3" class="admin-task-input" type="number" min="1" max="12" step="1" />
+                <label class="admin-task-label" for="adminMartianUfoSpeedL3">Spaceship speed</label>
+                <input id="adminMartianUfoSpeedL3" class="admin-task-input" type="number" min="20" max="300" step="5" />
+                <label class="admin-task-label" for="adminMartianLiftSpeedL3">Beam lift speed</label>
+                <input id="adminMartianLiftSpeedL3" class="admin-task-input" type="number" min="40" max="600" step="5" />
+              </article>
+            </div>
+            <button id="resetMartianDefaultsBtn" class="admin-apply admin-reset-action" type="button">Reset Martian Madness to Defaults</button>
+          </section>
+
+          <section class="admin-tab-content" id="panelBugMeadow" role="tabpanel" aria-labelledby="tabBugMeadow" aria-hidden="true">
+            <p class="admin-panel-note">
+              Adjust Bug Meadow movement, goals, time limits, misses, and bird obstacles.
+            </p>
+
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Bug Meadow Input</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="bugMeadowRequireClickAndDragToggle">
+                  <input id="bugMeadowRequireClickAndDragToggle" type="checkbox" />
+                  <span>Require click and drag</span>
+                </label>
+              </div>
+              <p class="admin-panel-note">
+                Turn this off to let the bug follow the cursor without clicking.
+              </p>
+            </article>
+
+            <div class="admin-level-grid">
+              <article class="admin-level-card">
+                <h3>Level 1</h3>
+
+                <label class="admin-task-label" for="adminBugMeadowGoalL1">
+                  Flowers to find
+                </label>
+                <input
+                  id="adminBugMeadowGoalL1"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="5"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowTimeL1">
+                  Time limit (seconds)
+                </label>
+                <input
+                  id="adminBugMeadowTimeL1"
+                  class="admin-task-input"
+                  type="number"
+                  min="10"
+                  max="300"
+                  step="1"
+                  value="35"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowMissesL1">
+                  Misses allowed
+                </label>
+                <input
+                  id="adminBugMeadowMissesL1"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="3"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowBirdsL1">
+                  Birds on screen
+                </label>
+                <input
+                  id="adminBugMeadowBirdsL1"
+                  class="admin-task-input"
+                  type="number"
+                  min="0"
+                  max="8"
+                  step="1"
+                  value="0"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowBirdSpeedL1">
+                  Bird speed (1 slow - 5 challenge)
+                </label>
+                <input
+                  id="adminBugMeadowBirdSpeedL1"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="5"
+                  step="1"
+                  value="1"
+                />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 2</h3>
+
+                <label class="admin-task-label" for="adminBugMeadowGoalL2">
+                  Flowers to find
+                </label>
+                <input
+                  id="adminBugMeadowGoalL2"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="7"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowTimeL2">
+                  Time limit (seconds)
+                </label>
+                <input
+                  id="adminBugMeadowTimeL2"
+                  class="admin-task-input"
+                  type="number"
+                  min="10"
+                  max="300"
+                  step="1"
+                  value="35"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowMissesL2">
+                  Misses allowed
+                </label>
+                <input
+                  id="adminBugMeadowMissesL2"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="3"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowBirdsL2">
+                  Birds on screen
+                </label>
+                <input
+                  id="adminBugMeadowBirdsL2"
+                  class="admin-task-input"
+                  type="number"
+                  min="0"
+                  max="8"
+                  step="1"
+                  value="1"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowBirdSpeedL2">
+                  Bird speed (1 slow - 5 challenge)
+                </label>
+                <input
+                  id="adminBugMeadowBirdSpeedL2"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="5"
+                  step="1"
+                  value="2"
+                />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 3</h3>
+
+                <label class="admin-task-label" for="adminBugMeadowGoalL3">
+                  Flowers to find
+                </label>
+                <input
+                  id="adminBugMeadowGoalL3"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="9"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowTimeL3">
+                  Time limit (seconds)
+                </label>
+                <input
+                  id="adminBugMeadowTimeL3"
+                  class="admin-task-input"
+                  type="number"
+                  min="10"
+                  max="300"
+                  step="1"
+                  value="30"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowMissesL3">
+                  Misses allowed
+                </label>
+                <input
+                  id="adminBugMeadowMissesL3"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="3"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowBirdsL3">
+                  Birds on screen
+                </label>
+                <input
+                  id="adminBugMeadowBirdsL3"
+                  class="admin-task-input"
+                  type="number"
+                  min="0"
+                  max="8"
+                  step="1"
+                  value="2"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowBirdSpeedL3">
+                  Bird speed (1 slow - 5 challenge)
+                </label>
+                <input
+                  id="adminBugMeadowBirdSpeedL3"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="5"
+                  step="1"
+                  value="3"
+                />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 4</h3>
+
+                <label class="admin-task-label" for="adminBugMeadowGoalL4">
+                  Flowers to find
+                </label>
+                <input
+                  id="adminBugMeadowGoalL4"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="12"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowTimeL4">
+                  Time limit (seconds)
+                </label>
+                <input
+                  id="adminBugMeadowTimeL4"
+                  class="admin-task-input"
+                  type="number"
+                  min="10"
+                  max="300"
+                  step="1"
+                  value="30"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowMissesL4">
+                  Misses allowed
+                </label>
+                <input
+                  id="adminBugMeadowMissesL4"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="4"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowBirdsL4">
+                  Birds on screen
+                </label>
+                <input
+                  id="adminBugMeadowBirdsL4"
+                  class="admin-task-input"
+                  type="number"
+                  min="0"
+                  max="8"
+                  step="1"
+                  value="3"
+                />
+
+                <label class="admin-task-label" for="adminBugMeadowBirdSpeedL4">
+                  Bird speed (1 slow - 5 challenge)
+                </label>
+                <input
+                  id="adminBugMeadowBirdSpeedL4"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="5"
+                  step="1"
+                  value="4"
+                />
+              </article>
+            </div>
+
+            <button
+              id="resetBugMeadowDefaultsBtn"
+              class="admin-apply admin-reset-action"
+              type="button"
+            >
+              Reset Bug Meadow to Defaults
+            </button>
+          </section>
+
+                    <section class="admin-tab-content" id="panelFireflyForest" role="tabpanel" aria-labelledby="tabFireflyForest" aria-hidden="true">
+            <p class="admin-panel-note">
+              Configure Firefly Forest clicking difficulty for each level.
+            </p>
+
+            <div class="admin-level-grid">
+              <article class="admin-level-card">
+                <h3>Level 1 — Big &amp; Still</h3>
+
+                <label class="admin-task-label" for="adminFireflyGoalL1">Fireflies to catch</label>
+                <input id="adminFireflyGoalL1" class="admin-task-input" type="number" min="1" max="100" step="1" value="5" />
+
+                <label class="admin-task-label" for="adminFireflyTimeL1">Time limit (seconds)</label>
+                <input id="adminFireflyTimeL1" class="admin-task-input" type="number" min="10" max="300" step="1" value="35" />
+
+                <label class="admin-task-label" for="adminFireflyMissesL1">Misses allowed</label>
+                <input id="adminFireflyMissesL1" class="admin-task-input" type="number" min="1" max="20" step="1" value="3" />
+
+                <label class="admin-task-label" for="adminFireflySizeL1">Firefly size (pixels)</label>
+                <input id="adminFireflySizeL1" class="admin-task-input" type="number" min="36" max="120" step="1" value="92" />
+
+                <label class="admin-task-label" for="adminFireflyDecoysL1">Decoy fireflies</label>
+                <input id="adminFireflyDecoysL1" class="admin-task-input" type="number" min="0" max="12" step="1" value="0" />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 2 — Smaller &amp; Fading</h3>
+
+                <label class="admin-task-label" for="adminFireflyGoalL2">Fireflies to catch</label>
+                <input id="adminFireflyGoalL2" class="admin-task-input" type="number" min="1" max="100" step="1" value="8" />
+
+                <label class="admin-task-label" for="adminFireflyTimeL2">Time limit (seconds)</label>
+                <input id="adminFireflyTimeL2" class="admin-task-input" type="number" min="10" max="300" step="1" value="35" />
+
+                <label class="admin-task-label" for="adminFireflyMissesL2">Misses allowed</label>
+                <input id="adminFireflyMissesL2" class="admin-task-input" type="number" min="1" max="20" step="1" value="3" />
+
+                <label class="admin-task-label" for="adminFireflySizeL2">Firefly size (pixels)</label>
+                <input id="adminFireflySizeL2" class="admin-task-input" type="number" min="36" max="120" step="1" value="56" />
+
+                <label class="admin-task-label" for="adminFireflyFadeL2">Time before firefly fades (seconds)</label>
+                <input id="adminFireflyFadeL2" class="admin-task-input" type="number" min="1" max="15" step="0.5" value="4" />
+
+                <label class="admin-task-label" for="adminFireflyDecoysL2">Decoy fireflies</label>
+                <input id="adminFireflyDecoysL2" class="admin-task-input" type="number" min="0" max="12" step="1" value="0" />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 3 — Moving</h3>
+
+                <label class="admin-task-label" for="adminFireflyGoalL3">Fireflies to catch</label>
+                <input id="adminFireflyGoalL3" class="admin-task-input" type="number" min="1" max="100" step="1" value="8" />
+
+                <label class="admin-task-label" for="adminFireflyTimeL3">Time limit (seconds)</label>
+                <input id="adminFireflyTimeL3" class="admin-task-input" type="number" min="10" max="300" step="1" value="30" />
+
+                <label class="admin-task-label" for="adminFireflyMissesL3">Misses allowed</label>
+                <input id="adminFireflyMissesL3" class="admin-task-input" type="number" min="1" max="20" step="1" value="3" />
+
+                <label class="admin-task-label" for="adminFireflySizeL3">Firefly size (pixels)</label>
+                <input id="adminFireflySizeL3" class="admin-task-input" type="number" min="36" max="120" step="1" value="68" />
+
+                <label class="admin-task-label" for="adminFireflyDecoysL3">Decoy fireflies</label>
+                <input id="adminFireflyDecoysL3" class="admin-task-input" type="number" min="0" max="12" step="1" value="0" />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 4 — Glow Challenge</h3>
+
+                <label class="admin-task-label" for="adminFireflyGoalL4">Fireflies to catch</label>
+                <input id="adminFireflyGoalL4" class="admin-task-input" type="number" min="1" max="100" step="1" value="10" />
+
+                <label class="admin-task-label" for="adminFireflyTimeL4">Time limit (seconds)</label>
+                <input id="adminFireflyTimeL4" class="admin-task-input" type="number" min="10" max="300" step="1" value="30" />
+
+                <label class="admin-task-label" for="adminFireflyMissesL4">Misses allowed</label>
+                <input id="adminFireflyMissesL4" class="admin-task-input" type="number" min="1" max="20" step="1" value="3" />
+
+                <label class="admin-task-label" for="adminFireflySizeL4">Firefly size (pixels)</label>
+                <input id="adminFireflySizeL4" class="admin-task-input" type="number" min="36" max="120" step="1" value="54" />
+
+                <label class="admin-task-label" for="adminFireflyDecoysL4">Decoy fireflies</label>
+                <input id="adminFireflyDecoysL4" class="admin-task-input" type="number" min="0" max="12" step="1" value="5" />
+              </article>
+            </div>
+
+            <button
+              id="resetFireflyForestDefaultsBtn"
+              class="admin-apply admin-reset-action"
+              type="button"
+            >
+              Reset Firefly Forest to Defaults
+            </button>
+          </section>
+
+          <section class="admin-tab-content" id="panelMonsterLunch" role="tabpanel" aria-labelledby="tabMonsterLunch" aria-hidden="true">
+            <p class="admin-panel-note">
+              Configure Monster Lunch clicking difficulty for each level.
+            </p>
+
+            <div class="admin-level-grid">
+              <article class="admin-level-card">
+                <h3>Level 1 — Big &amp; Still</h3>
+
+                <label class="admin-task-label" for="adminMonsterGoalL1">Foods to feed</label>
+                <input id="adminMonsterGoalL1" class="admin-task-input" type="number" min="1" max="100" step="1" value="5" />
+
+                <label class="admin-task-label" for="adminMonsterMissesL1">Misses allowed</label>
+                <input id="adminMonsterMissesL1" class="admin-task-input" type="number" min="1" max="20" step="1" value="3" />
+
+                <label class="admin-task-label" for="adminMonsterChoicesL1">Food choices on screen</label>
+                <input id="adminMonsterChoicesL1" class="admin-task-input" type="number" min="3" max="10" step="1" value="3" />
+
+                <label class="admin-task-label" for="adminMonsterSizeL1">Food size (pixels)</label>
+                <input id="adminMonsterSizeL1" class="admin-task-input" type="number" min="60" max="140" step="1" value="118" />
+
+                <label class="admin-toggle-row" for="adminMonsterTimerEnabledL1">
+                  <input id="adminMonsterTimerEnabledL1" type="checkbox" />
+                  <span>Enable time limit</span>
+                </label>
+
+                <label class="admin-task-label" for="adminMonsterTimeL1">Time limit (seconds)</label>
+                <input id="adminMonsterTimeL1" class="admin-task-input" type="number" min="10" max="300" step="1" value="35" />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 2 — Smaller &amp; More</h3>
+
+                <label class="admin-task-label" for="adminMonsterGoalL2">Foods to feed</label>
+                <input id="adminMonsterGoalL2" class="admin-task-input" type="number" min="1" max="100" step="1" value="7" />
+
+                <label class="admin-task-label" for="adminMonsterMissesL2">Misses allowed</label>
+                <input id="adminMonsterMissesL2" class="admin-task-input" type="number" min="1" max="20" step="1" value="3" />
+
+                <label class="admin-task-label" for="adminMonsterChoicesL2">Food choices on screen</label>
+                <input id="adminMonsterChoicesL2" class="admin-task-input" type="number" min="3" max="10" step="1" value="5" />
+
+                <label class="admin-task-label" for="adminMonsterSizeL2">Food size (pixels)</label>
+                <input id="adminMonsterSizeL2" class="admin-task-input" type="number" min="60" max="140" step="1" value="88" />
+
+                <label class="admin-toggle-row" for="adminMonsterTimerEnabledL2">
+                  <input id="adminMonsterTimerEnabledL2" type="checkbox" />
+                  <span>Enable time limit</span>
+                </label>
+
+                <label class="admin-task-label" for="adminMonsterTimeL2">Time limit (seconds)</label>
+                <input id="adminMonsterTimeL2" class="admin-task-input" type="number" min="10" max="300" step="1" value="35" />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 3 — Moving + Snatcher</h3>
+
+                <label class="admin-task-label" for="adminMonsterGoalL3">Foods to feed</label>
+                <input id="adminMonsterGoalL3" class="admin-task-input" type="number" min="1" max="100" step="1" value="8" />
+
+                <label class="admin-task-label" for="adminMonsterMissesL3">Misses allowed</label>
+                <input id="adminMonsterMissesL3" class="admin-task-input" type="number" min="1" max="20" step="1" value="3" />
+
+                <label class="admin-task-label" for="adminMonsterChoicesL3">Food choices on screen</label>
+                <input id="adminMonsterChoicesL3" class="admin-task-input" type="number" min="3" max="10" step="1" value="5" />
+
+                <label class="admin-task-label" for="adminMonsterSizeL3">Food size (pixels)</label>
+                <input id="adminMonsterSizeL3" class="admin-task-input" type="number" min="60" max="140" step="1" value="88" />
+
+                <label class="admin-task-label" for="adminMonsterSpeedL3">Movement speed</label>
+                <input id="adminMonsterSpeedL3" class="admin-task-input" type="number" min="1" max="10" step="0.5" value="5" />
+
+                <label class="admin-task-label" for="adminMonsterSnatcherL3">Snatcher delay (seconds)</label>
+                <input id="adminMonsterSnatcherL3" class="admin-task-input" type="number" min="1" max="15" step="0.5" value="5" />
+
+                <label class="admin-toggle-row" for="adminMonsterTimerEnabledL3">
+                  <input id="adminMonsterTimerEnabledL3" type="checkbox" checked />
+                  <span>Enable time limit</span>
+                </label>
+
+                <label class="admin-task-label" for="adminMonsterTimeL3">Time limit (seconds)</label>
+                <input id="adminMonsterTimeL3" class="admin-task-input" type="number" min="10" max="300" step="1" value="35" />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 4 — Monster Challenge</h3>
+
+                <label class="admin-task-label" for="adminMonsterGoalL4">Foods to feed</label>
+                <input id="adminMonsterGoalL4" class="admin-task-input" type="number" min="1" max="100" step="1" value="10" />
+
+                <label class="admin-task-label" for="adminMonsterMissesL4">Misses allowed</label>
+                <input id="adminMonsterMissesL4" class="admin-task-input" type="number" min="1" max="20" step="1" value="3" />
+
+                <label class="admin-task-label" for="adminMonsterChoicesL4">Food choices on screen</label>
+                <input id="adminMonsterChoicesL4" class="admin-task-input" type="number" min="3" max="10" step="1" value="9" />
+
+                <label class="admin-task-label" for="adminMonsterSizeL4">Food size (pixels)</label>
+                <input id="adminMonsterSizeL4" class="admin-task-input" type="number" min="60" max="140" step="1" value="82" />
+
+                <label class="admin-task-label" for="adminMonsterSpeedL4">Movement speed</label>
+                <input id="adminMonsterSpeedL4" class="admin-task-input" type="number" min="1" max="10" step="0.5" value="6" />
+
+                <label class="admin-task-label" for="adminMonsterSnatcherL4">Snatcher delay (seconds)</label>
+                <input id="adminMonsterSnatcherL4" class="admin-task-input" type="number" min="1" max="15" step="0.5" value="3.5" />
+
+                <label class="admin-toggle-row" for="adminMonsterTimerEnabledL4">
+                  <input id="adminMonsterTimerEnabledL4" type="checkbox" checked />
+                  <span>Enable time limit</span>
+                </label>
+
+                <label class="admin-task-label" for="adminMonsterTimeL4">Time limit (seconds)</label>
+                <input id="adminMonsterTimeL4" class="admin-task-input" type="number" min="10" max="300" step="1" value="30" />
+              </article>
+            </div>
+
+            <button
+              id="resetMonsterLunchDefaultsBtn"
+              class="admin-apply admin-reset-action"
+              type="button"
+            >
+              Reset Monster Lunch to Defaults
+            </button>
+          </section>
+
+          <section class="admin-tab-content" id="panelDeerRun" role="tabpanel" aria-labelledby="tabDeerRun" aria-hidden="true">
+            <p class="admin-panel-note">
+              Configure Deer Run difficulty and choose which animals appear on each level.
+            </p>
+
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Deer Run Input</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="deerRunRequireClickAndDragToggle">
+                  <input id="deerRunRequireClickAndDragToggle" type="checkbox" />
+                  <span>Require click and drag</span>
+                </label>
+              </div>
+            </article>
+
+            <div class="admin-level-grid">
+              <article class="admin-level-card">
+                <h3>Level 1</h3>
+
+                <label class="admin-task-label" for="adminDeerRunGoalL1">
+                  Animals to avoid
+                </label>
+                <input
+                  id="adminDeerRunGoalL1"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="5"
+                />
+
+                <label class="admin-task-label" for="adminDeerRunTimeL1">
+                  Time limit (seconds)
+                </label>
+                <input
+                  id="adminDeerRunTimeL1"
+                  class="admin-task-input"
+                  type="number"
+                  min="10"
+                  max="300"
+                  step="1"
+                  value="35"
+                />
+
+                <label class="admin-task-label" for="adminDeerRunMissesL1">
+                  Misses allowed
+                </label>
+                <input
+                  id="adminDeerRunMissesL1"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="3"
+                />
+
+                
+                <label class="admin-task-label" for="adminDeerRunSpawnMinL1">
+                  Minimum spawn delay (seconds)
+                </label>
+                <input
+                  id="adminDeerRunSpawnMinL1"
+                  class="admin-task-input"
+                  type="number"
+                  min="0.5"
+                  max="10"
+                  step="0.1"
+                  value="3.0"
+                />
+
+                <label class="admin-task-label" for="adminDeerRunSpawnMaxL1">
+                  Maximum spawn delay (seconds)
+                </label>
+                <input
+                  id="adminDeerRunSpawnMaxL1"
+                  class="admin-task-input"
+                  type="number"
+                  min="0.5"
+                  max="10"
+                  step="0.1"
+                  value="4.0"
+                />
+<hr />
+
+                <label class="admin-toggle-row" for="adminDeerRunRabbitEnabledL1">
+                  <input
+                    id="adminDeerRunRabbitEnabledL1"
+                    type="checkbox" checked
+                  />
+                  <span>Rabbit enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunRabbitSpeedL1">
+                  Rabbit speed
+                </label>
+                <input
+                  id="adminDeerRunRabbitSpeedL1"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="115"
+                />
+
+                <label class="admin-toggle-row" for="adminDeerRunFoxEnabledL1">
+                  <input
+                    id="adminDeerRunFoxEnabledL1"
+                    type="checkbox"
+                  />
+                  <span>Fox enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunFoxSpeedL1">
+                  Fox speed
+                </label>
+                <input
+                  id="adminDeerRunFoxSpeedL1"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="130"
+                />
+
+                <label class="admin-toggle-row" for="adminDeerRunFalconEnabledL1">
+                  <input
+                    id="adminDeerRunFalconEnabledL1"
+                    type="checkbox"
+                  />
+                  <span>Falcon enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunFalconSpeedL1">
+                  Falcon speed
+                </label>
+                <input
+                  id="adminDeerRunFalconSpeedL1"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="145"
+                />
+
+                <label class="admin-toggle-row" for="adminDeerRunOwlEnabledL1">
+                  <input
+                    id="adminDeerRunOwlEnabledL1"
+                    type="checkbox"
+                  />
+                  <span>Owl enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunOwlSpeedL1">
+                  Owl speed
+                </label>
+                <input
+                  id="adminDeerRunOwlSpeedL1"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="135"
+                />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 2</h3>
+
+                <label class="admin-task-label" for="adminDeerRunGoalL2">
+                  Animals to avoid
+                </label>
+                <input
+                  id="adminDeerRunGoalL2"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="7"
+                />
+
+                <label class="admin-task-label" for="adminDeerRunTimeL2">
+                  Time limit (seconds)
+                </label>
+                <input
+                  id="adminDeerRunTimeL2"
+                  class="admin-task-input"
+                  type="number"
+                  min="10"
+                  max="300"
+                  step="1"
+                  value="35"
+                />
+
+                <label class="admin-task-label" for="adminDeerRunMissesL2">
+                  Misses allowed
+                </label>
+                <input
+                  id="adminDeerRunMissesL2"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="3"
+                />
+
+                
+                <label class="admin-task-label" for="adminDeerRunSpawnMinL2">
+                  Minimum spawn delay (seconds)
+                </label>
+                <input
+                  id="adminDeerRunSpawnMinL2"
+                  class="admin-task-input"
+                  type="number"
+                  min="0.5"
+                  max="10"
+                  step="0.1"
+                  value="2.8"
+                />
+
+                <label class="admin-task-label" for="adminDeerRunSpawnMaxL2">
+                  Maximum spawn delay (seconds)
+                </label>
+                <input
+                  id="adminDeerRunSpawnMaxL2"
+                  class="admin-task-input"
+                  type="number"
+                  min="0.5"
+                  max="10"
+                  step="0.1"
+                  value="3.6"
+                />
+<hr />
+
+                <label class="admin-toggle-row" for="adminDeerRunRabbitEnabledL2">
+                  <input
+                    id="adminDeerRunRabbitEnabledL2"
+                    type="checkbox" checked
+                  />
+                  <span>Rabbit enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunRabbitSpeedL2">
+                  Rabbit speed
+                </label>
+                <input
+                  id="adminDeerRunRabbitSpeedL2"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="120"
+                />
+
+                <label class="admin-toggle-row" for="adminDeerRunFoxEnabledL2">
+                  <input
+                    id="adminDeerRunFoxEnabledL2"
+                    type="checkbox" checked
+                  />
+                  <span>Fox enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunFoxSpeedL2">
+                  Fox speed
+                </label>
+                <input
+                  id="adminDeerRunFoxSpeedL2"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="130"
+                />
+
+                <label class="admin-toggle-row" for="adminDeerRunFalconEnabledL2">
+                  <input
+                    id="adminDeerRunFalconEnabledL2"
+                    type="checkbox"
+                  />
+                  <span>Falcon enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunFalconSpeedL2">
+                  Falcon speed
+                </label>
+                <input
+                  id="adminDeerRunFalconSpeedL2"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="145"
+                />
+
+                <label class="admin-toggle-row" for="adminDeerRunOwlEnabledL2">
+                  <input
+                    id="adminDeerRunOwlEnabledL2"
+                    type="checkbox"
+                  />
+                  <span>Owl enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunOwlSpeedL2">
+                  Owl speed
+                </label>
+                <input
+                  id="adminDeerRunOwlSpeedL2"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="135"
+                />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 3</h3>
+
+                <label class="admin-task-label" for="adminDeerRunGoalL3">
+                  Animals to avoid
+                </label>
+                <input
+                  id="adminDeerRunGoalL3"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="9"
+                />
+
+                <label class="admin-task-label" for="adminDeerRunTimeL3">
+                  Time limit (seconds)
+                </label>
+                <input
+                  id="adminDeerRunTimeL3"
+                  class="admin-task-input"
+                  type="number"
+                  min="10"
+                  max="300"
+                  step="1"
+                  value="30"
+                />
+
+                <label class="admin-task-label" for="adminDeerRunMissesL3">
+                  Misses allowed
+                </label>
+                <input
+                  id="adminDeerRunMissesL3"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="3"
+                />
+
+                
+                <label class="admin-task-label" for="adminDeerRunSpawnMinL3">
+                  Minimum spawn delay (seconds)
+                </label>
+                <input
+                  id="adminDeerRunSpawnMinL3"
+                  class="admin-task-input"
+                  type="number"
+                  min="0.5"
+                  max="10"
+                  step="0.1"
+                  value="2.4"
+                />
+
+                <label class="admin-task-label" for="adminDeerRunSpawnMaxL3">
+                  Maximum spawn delay (seconds)
+                </label>
+                <input
+                  id="adminDeerRunSpawnMaxL3"
+                  class="admin-task-input"
+                  type="number"
+                  min="0.5"
+                  max="10"
+                  step="0.1"
+                  value="3.2"
+                />
+<hr />
+
+                <label class="admin-toggle-row" for="adminDeerRunRabbitEnabledL3">
+                  <input
+                    id="adminDeerRunRabbitEnabledL3"
+                    type="checkbox" checked
+                  />
+                  <span>Rabbit enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunRabbitSpeedL3">
+                  Rabbit speed
+                </label>
+                <input
+                  id="adminDeerRunRabbitSpeedL3"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="125"
+                />
+
+                <label class="admin-toggle-row" for="adminDeerRunFoxEnabledL3">
+                  <input
+                    id="adminDeerRunFoxEnabledL3"
+                    type="checkbox" checked
+                  />
+                  <span>Fox enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunFoxSpeedL3">
+                  Fox speed
+                </label>
+                <input
+                  id="adminDeerRunFoxSpeedL3"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="140"
+                />
+
+                <label class="admin-toggle-row" for="adminDeerRunFalconEnabledL3">
+                  <input
+                    id="adminDeerRunFalconEnabledL3"
+                    type="checkbox" checked
+                  />
+                  <span>Falcon enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunFalconSpeedL3">
+                  Falcon speed
+                </label>
+                <input
+                  id="adminDeerRunFalconSpeedL3"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="150"
+                />
+
+                <label class="admin-toggle-row" for="adminDeerRunOwlEnabledL3">
+                  <input
+                    id="adminDeerRunOwlEnabledL3"
+                    type="checkbox"
+                  />
+                  <span>Owl enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunOwlSpeedL3">
+                  Owl speed
+                </label>
+                <input
+                  id="adminDeerRunOwlSpeedL3"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="140"
+                />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 4</h3>
+
+                <label class="admin-task-label" for="adminDeerRunGoalL4">
+                  Animals to avoid
+                </label>
+                <input
+                  id="adminDeerRunGoalL4"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="12"
+                />
+
+                <label class="admin-task-label" for="adminDeerRunTimeL4">
+                  Time limit (seconds)
+                </label>
+                <input
+                  id="adminDeerRunTimeL4"
+                  class="admin-task-input"
+                  type="number"
+                  min="10"
+                  max="300"
+                  step="1"
+                  value="30"
+                />
+
+                <label class="admin-task-label" for="adminDeerRunMissesL4">
+                  Misses allowed
+                </label>
+                <input
+                  id="adminDeerRunMissesL4"
+                  class="admin-task-input"
+                  type="number"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="4"
+                />
+
+                
+                <label class="admin-task-label" for="adminDeerRunSpawnMinL4">
+                  Minimum spawn delay (seconds)
+                </label>
+                <input
+                  id="adminDeerRunSpawnMinL4"
+                  class="admin-task-input"
+                  type="number"
+                  min="0.5"
+                  max="10"
+                  step="0.1"
+                  value="2.0"
+                />
+
+                <label class="admin-task-label" for="adminDeerRunSpawnMaxL4">
+                  Maximum spawn delay (seconds)
+                </label>
+                <input
+                  id="adminDeerRunSpawnMaxL4"
+                  class="admin-task-input"
+                  type="number"
+                  min="0.5"
+                  max="10"
+                  step="0.1"
+                  value="2.8"
+                />
+<hr />
+
+                <label class="admin-toggle-row" for="adminDeerRunRabbitEnabledL4">
+                  <input
+                    id="adminDeerRunRabbitEnabledL4"
+                    type="checkbox" checked
+                  />
+                  <span>Rabbit enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunRabbitSpeedL4">
+                  Rabbit speed
+                </label>
+                <input
+                  id="adminDeerRunRabbitSpeedL4"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="135"
+                />
+
+                <label class="admin-toggle-row" for="adminDeerRunFoxEnabledL4">
+                  <input
+                    id="adminDeerRunFoxEnabledL4"
+                    type="checkbox" checked
+                  />
+                  <span>Fox enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunFoxSpeedL4">
+                  Fox speed
+                </label>
+                <input
+                  id="adminDeerRunFoxSpeedL4"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="150"
+                />
+
+                <label class="admin-toggle-row" for="adminDeerRunFalconEnabledL4">
+                  <input
+                    id="adminDeerRunFalconEnabledL4"
+                    type="checkbox" checked
+                  />
+                  <span>Falcon enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunFalconSpeedL4">
+                  Falcon speed
+                </label>
+                <input
+                  id="adminDeerRunFalconSpeedL4"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="165"
+                />
+
+                <label class="admin-toggle-row" for="adminDeerRunOwlEnabledL4">
+                  <input
+                    id="adminDeerRunOwlEnabledL4"
+                    type="checkbox" checked
+                  />
+                  <span>Owl enabled</span>
+                </label>
+
+                <label class="admin-task-label" for="adminDeerRunOwlSpeedL4">
+                  Owl speed
+                </label>
+                <input
+                  id="adminDeerRunOwlSpeedL4"
+                  class="admin-task-input"
+                  type="number"
+                  min="40"
+                  max="400"
+                  step="5"
+                  value="150"
+                />
+              </article>
+
+            </div>
+
+            <button
+              id="resetDeerRunDefaultsBtn"
+              class="admin-apply admin-reset-action"
+              type="button"
+            >
+              Reset Deer Run to Defaults
+            </button>
+          </section>
+
+          <section class="admin-tab-content" id="panelTractorJobCrew" role="tabpanel" aria-labelledby="tabTractorJobCrew" aria-hidden="true"><article class="admin-mini-card admin-mini-card--wide"><div class="admin-level-selection"><h4>Tractor Job Crew — Levels Available</h4><p>Select the farm jobs students may open. At least one must remain enabled. Save Settings to share with students.</p><label class="admin-toggle-row"><input id="tractorJobCrewLevel1" type="checkbox" checked><span>Level 1 — Hay Bale Hustle</span></label><label class="admin-toggle-row"><input id="tractorJobCrewLevel2" type="checkbox" ><span>Level 2 — Field Fixer</span></label><label class="admin-toggle-row"><input id="tractorJobCrewLevel3" type="checkbox" ><span>Level 3 — Harvest Hauler</span></label><label class="admin-toggle-row"><input id="tractorJobCrewLevel4" type="checkbox" ><span>Level 4 — Farm Rescue</span></label><label class="admin-toggle-row"><input id="tractorJobCrewLevel5" type="checkbox" ><span>Level 5 — Master Farm Operator</span></label></div></article></section>
+          <section class="admin-tab-content" id="panelSenseBuilder" role="tabpanel" aria-labelledby="tabSenseBuilder" aria-hidden="true">
+            <p class="admin-panel-note">
+              Choose which Sense Builder levels students can play.
+            </p>
+            <article class="admin-mini-card admin-mini-card--wide">
+<div class="admin-level-selection">
+  <h4>Sense Builder — Active Levels</h4>
+  <p>Choose which levels students can play.</p>
+
+  <label class="admin-toggle-row">
+    <input id="senseBuilderLevel1" type="checkbox" checked />
+    <span>Level 1</span>
+  </label>
+
+  <label class="admin-toggle-row">
+    <input id="senseBuilderLevel2" type="checkbox" checked />
+    <span>Level 2</span>
+  </label>
+
+  <label class="admin-toggle-row">
+    <input id="senseBuilderLevel3" type="checkbox" checked />
+    <span>Level 3</span>
+  </label>
+
+  <label class="admin-toggle-row">
+    <input id="senseBuilderLevel4" type="checkbox" checked />
+    <span>Level 4 — Five Senses Rescue</span>
+  </label>
+</div>
+<label class="admin-toggle-row" for="senseBuilderRequireClickAndDrag">
+                  <input id="senseBuilderRequireClickAndDrag" type="checkbox" />
+                  <span>Sense Builder: Require click and drag</span>
+                </label>
+            </article>
+          </section>
+          <section class="admin-tab-content" id="panelTortoisePuzzle" role="tabpanel" aria-labelledby="tabTortoisePuzzle" aria-hidden="true">
+            <h3>Slow and Steady</h3>
+            <label class="admin-toggle-row" for="tortoisePuzzleRequireClickAndDrag"><input id="tortoisePuzzleRequireClickAndDrag" type="checkbox"><span>Require click and drag</span></label><p class="admin-task-help">Off by default: slide onto a movable piece, then move it into its outline. Clicks still operate puzzle controls. On: hold and drag pieces, then release to place them.</p>
+<label class="admin-task-label" for="tortoisePuzzleAdventureLength">Adventure length</label>
+            <select id="tortoisePuzzleAdventureLength" class="admin-task-input">
+              <option value="short">Short — 6 stops</option>
+              <option value="medium" selected>Medium — 12 stops</option>
+              <option value="long">Long — 18 stops</option>
+            </select>
+            <p class="admin-task-help">Every length finishes the race with Tortoise crossing first. Short teaches bridges, gates, and rafts before combining them. Medium teaches all nine basic obstacles before three familiar puzzle trails. Long includes the full set of later challenges. Each length remembers its own progress. Changes apply when students next open the game.</p>
+            <p class="admin-task-help">These settings apply when students open Slow and Steady. Use Save Settings below after making a change.</p>
+            <label class="admin-toggle-row" for="tortoisePuzzleVoiceInstructions">
+              <input id="tortoisePuzzleVoiceInstructions" type="checkbox" checked />
+              <span>Voice instructions</span>
+            </label>
+            <p class="admin-task-help">Turn this off to stop spoken directions, Help narration, and spoken feedback before students open the game. Visual guidance and game sound effects remain available. Students cannot turn voice back on while this setting is off.</p>
+          </section>
+
+          <section class="admin-tab-content" id="panelChickenLittle" role="tabpanel" aria-labelledby="tabChickenLittle" aria-hidden="true">
+            <p class="admin-panel-note">
+              Configure the time, falling acorn speed, and hits allowed for each Chicken Little level.
+            </p>
+
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Chicken Little Controls</h3>
+              <label class="admin-toggle-row" for="chickenLittleRequireClickAndDrag">
+                <input id="chickenLittleRequireClickAndDrag" type="checkbox" />
+                <span>Require click and drag to move</span>
+              </label>
+              <p class="admin-panel-note">
+                When off, students move the flock by sliding the cursor without clicking.
+              </p>
+            </article>
+
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Chicken Little — Active Levels</h3>
+              <p class="admin-panel-note">
+                Choose which levels students will play. At least one level must be enabled.
+              </p>
+
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row">
+                  <input id="chickenLittleLevel1" type="checkbox" checked />
+                  <span>Level 1 — Chicken Little</span>
+                </label>
+
+                <label class="admin-toggle-row">
+                  <input id="chickenLittleLevel2" type="checkbox" checked />
+                  <span>Level 2 — Turkey Lurky</span>
+                </label>
+
+                <label class="admin-toggle-row">
+                  <input id="chickenLittleLevel3" type="checkbox" checked />
+                  <span>Level 3 — Ducky Lucky</span>
+                </label>
+
+                <label class="admin-toggle-row">
+                  <input id="chickenLittleLevel4" type="checkbox" checked />
+                  <span>Level 4 — Henny Penny</span>
+                </label>
+
+                <label class="admin-toggle-row">
+                  <input id="chickenLittleLevel5" type="checkbox" checked />
+                  <span>Level 5 — Foxy Loxy Boss Battle</span>
+                </label>
+              </div>
+            </article>
+            <div class="admin-level-grid">
+              <article class="admin-level-card">
+                <h3>Level 1 — Chicken Little</h3>
+
+                <label class="admin-task-label" for="chickenLittleTime1">Level time (seconds)</label>
+                <input id="chickenLittleTime1" class="admin-task-input" type="number" min="5" max="120" step="5" value="45" />
+
+                <label class="admin-task-label" for="chickenLittleSpeed1">Acorn speed (%)</label>
+                <input id="chickenLittleSpeed1" class="admin-task-input" type="number" min="50" max="200" step="5" value="100" />
+                <p class="admin-panel-note">100% keeps the normal acorn speed.</p>
+
+                <label class="admin-task-label" for="chickenLittleHits1">Hits allowed</label>
+                <input id="chickenLittleHits1" class="admin-task-input" type="number" min="1" max="10" step="1" value="3" />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 2 — Turkey Lurky</h3>
+
+                <label class="admin-task-label" for="chickenLittleTime2">Level time (seconds)</label>
+                <input id="chickenLittleTime2" class="admin-task-input" type="number" min="5" max="120" step="5" value="45" />
+
+                <label class="admin-task-label" for="chickenLittleSpeed2">Acorn speed (%)</label>
+                <input id="chickenLittleSpeed2" class="admin-task-input" type="number" min="50" max="200" step="5" value="100" />
+                <p class="admin-panel-note">100% keeps the normal acorn speed.</p>
+
+                <label class="admin-task-label" for="chickenLittleHits2">Hits allowed</label>
+                <input id="chickenLittleHits2" class="admin-task-input" type="number" min="1" max="10" step="1" value="3" />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 3 — Ducky Lucky</h3>
+
+                <label class="admin-task-label" for="chickenLittleTime3">Level time (seconds)</label>
+                <input id="chickenLittleTime3" class="admin-task-input" type="number" min="5" max="120" step="5" value="45" />
+
+                <label class="admin-task-label" for="chickenLittleSpeed3">Acorn speed (%)</label>
+                <input id="chickenLittleSpeed3" class="admin-task-input" type="number" min="50" max="200" step="5" value="100" />
+                <p class="admin-panel-note">100% keeps the normal acorn speed.</p>
+
+                <label class="admin-task-label" for="chickenLittleHits3">Hits allowed</label>
+                <input id="chickenLittleHits3" class="admin-task-input" type="number" min="1" max="10" step="1" value="3" />
+              </article>
+
+              <article class="admin-level-card">
+                <h3>Level 4 — Henny Penny</h3>
+
+                <label class="admin-task-label" for="chickenLittleTime4">Level time (seconds)</label>
+                <input id="chickenLittleTime4" class="admin-task-input" type="number" min="5" max="120" step="5" value="45" />
+
+                <label class="admin-task-label" for="chickenLittleSpeed4">Acorn speed (%)</label>
+                <input id="chickenLittleSpeed4" class="admin-task-input" type="number" min="50" max="200" step="5" value="100" />
+                <p class="admin-panel-note">100% keeps the normal acorn speed.</p>
+
+                <label class="admin-task-label" for="chickenLittleHits4">Hits allowed</label>
+                <input id="chickenLittleHits4" class="admin-task-input" type="number" min="1" max="10" step="1" value="3" />
+              </article>
+            </div>
+          </section>
+          <section class="admin-tab-content" id="panelClambakeAdventure" role="tabpanel" aria-labelledby="tabClambakeAdventure" aria-hidden="true">
+            <p class="admin-panel-note">
+              Configure spoken directions for Clambake Adventure.
+            </p>
+
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Clambake Adventure Directions</h3>
+
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="clambakeAdventureVoiceDirections">
+                  <input id="clambakeAdventureVoiceDirections" type="checkbox" checked />
+                  <span>Enable voice directions</span>
+                </label>
+              <label
+                class="admin-toggle-row"
+                for="clambakeAdventureRequireClickAndDrag"
+              >
+                <input
+                  id="clambakeAdventureRequireClickAndDrag"
+                  type="checkbox"
+                />
+                <span>
+                  Require click and drag to move
+                </span>
+              </label>
+
+              <p class="admin-panel-note">
+                When off, students can move game objects by sliding the cursor without clicking.
+              </p>
+              </div>
+
+              <div class="admin-setting-row">
+                <label for="clambakeAdventureDifficulty">
+                  Game Difficulty
+                </label>
+                <select id="clambakeAdventureDifficulty">
+                  <option value="normal">Normal - Independent Play</option>
+                  <option value="easy">Easy - Classroom Introduction</option>
+                </select>
+                <p class="admin-panel-note">
+                  Easy slows moving hazards and gives students more reaction time.
+                </p>
+              </div>
+
+              <p class="admin-panel-note">
+                Turning voice directions off stops spoken instructions only. Game sounds, music, and sound effects are controlled separately.
+              </p>
+            </article>
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Clambake Adventure — Active Levels</h3>
+              <p class="admin-panel-note">
+                Choose which levels students can play.
+              </p>
+
+              <label class="admin-toggle-row">
+                <input id="clambakeAdventureLevel1" type="checkbox" checked />
+                <span>Level 1 — Digging for Clams</span>
+              </label>
+
+              <label class="admin-toggle-row">
+                <input id="clambakeAdventureLevel2" type="checkbox" checked />
+                <span>Level 2 — Gathering the Feast</span>
+              </label>
+
+              <label class="admin-toggle-row">
+                <input id="clambakeAdventureLevel3" type="checkbox" checked />
+                <span>Level 3 — Preparing the Pit</span>
+              </label>
+
+              <label class="admin-toggle-row">
+                <input id="clambakeAdventureLevel4" type="checkbox" checked />
+                <span>Level 4 — Revealing and Serving the Feast</span>
+              </label>
+            </article>
+          </section>
+
+          <section class="admin-tab-content" id="panelHauntedStreet" role="tabpanel" aria-labelledby="tabHauntedStreet" aria-hidden="true">
+            <p class="admin-panel-note">
+              Configure how students control Haunted Street.
+            </p>
+
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Haunted Street Input</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="hauntedStreetRequireClickAndDrag">
+                  <input id="hauntedStreetRequireClickAndDrag" type="checkbox" />
+                  <span>Require click and drag to move</span>
+                </label>
+                <label class="admin-toggle-row" for="hauntedStreetClickToThrow">
+                  <input id="hauntedStreetClickToThrow" type="checkbox" />
+                  <span>Require clicking to throw pumpkins</span>
+                </label>
+                <label class="admin-toggle-row" for="hauntedStreetSoundEnabled">
+                  <input id="hauntedStreetSoundEnabled" type="checkbox" checked />
+                  <span>Enable Haunted Street sound</span>
+                </label>
+              </div>
+              <p class="admin-panel-note">
+                When clicking to throw is off, pumpkins throw automatically.
+              </p>
+            </article>
+            <div class="admin-level-grid">
+              <article class="admin-level-card">
+                <h3>Level 1 — Bat Night</h3>
+                <label class="admin-task-label" for="hauntedStreetSpeed1">Creature speed</label>
+                <input id="hauntedStreetSpeed1" class="admin-task-input" type="number" min="20" max="300" step="1" value="55" />
+                <label class="admin-task-label" for="hauntedStreetMaximum1">Maximum creatures on screen</label>
+                <input id="hauntedStreetMaximum1" class="admin-task-input" type="number" min="1" max="15" step="1" value="3" />
+                <label class="admin-task-label" for="hauntedStreetThrowInterval1">Automatic throw interval (milliseconds)</label>
+                <input id="hauntedStreetThrowInterval1" class="admin-task-input" type="number" min="150" max="3000" step="25" value="650" />
+                <p class="admin-panel-note">Lower numbers throw pumpkins more often.</p>
+                <label class="admin-task-label" for="hauntedStreetPumpkinSpeed1">Pumpkin travel speed</label>
+                <input id="hauntedStreetPumpkinSpeed1" class="admin-task-input" type="number" min="150" max="1200" step="10" value="520" />
+                <label class="admin-task-label" for="hauntedStreetGoal1">Creatures needed to complete level</label>
+                <input id="hauntedStreetGoal1" class="admin-task-input" type="number" min="1" max="100" step="1" value="7" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 2 — Ghostly Streets</h3>
+                <label class="admin-task-label" for="hauntedStreetSpeed2">Creature speed</label>
+                <input id="hauntedStreetSpeed2" class="admin-task-input" type="number" min="20" max="300" step="1" value="66" />
+                <label class="admin-task-label" for="hauntedStreetMaximum2">Maximum creatures on screen</label>
+                <input id="hauntedStreetMaximum2" class="admin-task-input" type="number" min="1" max="15" step="1" value="4" />
+                <label class="admin-task-label" for="hauntedStreetThrowInterval2">Automatic throw interval (milliseconds)</label>
+                <input id="hauntedStreetThrowInterval2" class="admin-task-input" type="number" min="150" max="3000" step="25" value="650" />
+                <p class="admin-panel-note">Lower numbers throw pumpkins more often.</p>
+                <label class="admin-task-label" for="hauntedStreetPumpkinSpeed2">Pumpkin travel speed</label>
+                <input id="hauntedStreetPumpkinSpeed2" class="admin-task-input" type="number" min="150" max="1200" step="10" value="520" />
+                <label class="admin-task-label" for="hauntedStreetGoal2">Creatures needed to complete level</label>
+                <input id="hauntedStreetGoal2" class="admin-task-input" type="number" min="1" max="100" step="1" value="10" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 3 — Witching Hour</h3>
+                <label class="admin-task-label" for="hauntedStreetSpeed3">Creature speed</label>
+                <input id="hauntedStreetSpeed3" class="admin-task-input" type="number" min="20" max="300" step="1" value="79" />
+                <label class="admin-task-label" for="hauntedStreetMaximum3">Maximum creatures on screen</label>
+                <input id="hauntedStreetMaximum3" class="admin-task-input" type="number" min="1" max="15" step="1" value="4" />
+                <label class="admin-task-label" for="hauntedStreetThrowInterval3">Automatic throw interval (milliseconds)</label>
+                <input id="hauntedStreetThrowInterval3" class="admin-task-input" type="number" min="150" max="3000" step="25" value="650" />
+                <p class="admin-panel-note">Lower numbers throw pumpkins more often.</p>
+                <label class="admin-task-label" for="hauntedStreetPumpkinSpeed3">Pumpkin travel speed</label>
+                <input id="hauntedStreetPumpkinSpeed3" class="admin-task-input" type="number" min="150" max="1200" step="10" value="520" />
+                <label class="admin-task-label" for="hauntedStreetGoal3">Creatures needed to complete level</label>
+                <input id="hauntedStreetGoal3" class="admin-task-input" type="number" min="1" max="100" step="1" value="13" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 4 — Midnight Mayhem</h3>
+                <label class="admin-task-label" for="hauntedStreetSpeed4">Creature speed</label>
+                <input id="hauntedStreetSpeed4" class="admin-task-input" type="number" min="20" max="300" step="1" value="94" />
+                <label class="admin-task-label" for="hauntedStreetMaximum4">Maximum creatures on screen</label>
+                <input id="hauntedStreetMaximum4" class="admin-task-input" type="number" min="1" max="15" step="1" value="5" />
+                <label class="admin-task-label" for="hauntedStreetThrowInterval4">Automatic throw interval (milliseconds)</label>
+                <input id="hauntedStreetThrowInterval4" class="admin-task-input" type="number" min="150" max="3000" step="25" value="650" />
+                <p class="admin-panel-note">Lower numbers throw pumpkins more often.</p>
+                <label class="admin-task-label" for="hauntedStreetPumpkinSpeed4">Pumpkin travel speed</label>
+                <input id="hauntedStreetPumpkinSpeed4" class="admin-task-input" type="number" min="150" max="1200" step="10" value="520" />
+                <label class="admin-task-label" for="hauntedStreetGoal4">Creatures needed to complete level</label>
+                <input id="hauntedStreetGoal4" class="admin-task-input" type="number" min="1" max="100" step="1" value="17" />
+              </article>
+              <article class="admin-level-card">
+                <h3>Level 5 — Haunted Rush</h3>
+                <label class="admin-task-label" for="hauntedStreetSpeed5">Creature speed</label>
+                <input id="hauntedStreetSpeed5" class="admin-task-input" type="number" min="20" max="300" step="1" value="112" />
+                <label class="admin-task-label" for="hauntedStreetMaximum5">Maximum creatures on screen</label>
+                <input id="hauntedStreetMaximum5" class="admin-task-input" type="number" min="1" max="15" step="1" value="6" />
+                <label class="admin-task-label" for="hauntedStreetThrowInterval5">Automatic throw interval (milliseconds)</label>
+                <input id="hauntedStreetThrowInterval5" class="admin-task-input" type="number" min="150" max="3000" step="25" value="650" />
+                <p class="admin-panel-note">Lower numbers throw pumpkins more often.</p>
+                <label class="admin-task-label" for="hauntedStreetPumpkinSpeed5">Pumpkin travel speed</label>
+                <input id="hauntedStreetPumpkinSpeed5" class="admin-task-input" type="number" min="150" max="1200" step="10" value="520" />
+                <label class="admin-task-label" for="hauntedStreetGoal5">Creatures needed to complete level</label>
+                <input id="hauntedStreetGoal5" class="admin-task-input" type="number" min="1" max="100" step="1" value="22" />
+              </article>
+            </div>
+          </section>
+          <section class="admin-tab-content" id="panelAdvanced" role="tabpanel" aria-labelledby="tabAdvanced" aria-hidden="true">
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Jack Jump</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="jackRequireClickAndDragToggle">
+                  <input id="jackRequireClickAndDragToggle" type="checkbox" />
+                  <span>Require click and drag</span>
+                </label>
+              </div>
+            </article>
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Jack Jump: Flame Rain (Level 4)</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="jackFlameRain4EnabledToggle">
+                  <input id="jackFlameRain4EnabledToggle" type="checkbox" checked />
+                  <span>Enable falling flames on level 4</span>
+                </label>
+              </div>
+              <div class="admin-control-grid">
+                <div><label class="admin-task-label" for="jackFlameRain4Size">Flame size (px)</label><input id="jackFlameRain4Size" class="admin-task-input" type="number" min="10" max="64" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain4HitRadius">Hit radius (px)</label><input id="jackFlameRain4HitRadius" class="admin-task-input" type="number" min="4" max="48" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain4BurstMin">Burst minimum</label><input id="jackFlameRain4BurstMin" class="admin-task-input" type="number" min="1" max="8" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain4BurstMax">Burst maximum</label><input id="jackFlameRain4BurstMax" class="admin-task-input" type="number" min="1" max="10" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain4IntervalMin">Interval min (ms)</label><input id="jackFlameRain4IntervalMin" class="admin-task-input" type="number" min="160" max="4000" step="10" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain4IntervalMax">Interval max (ms)</label><input id="jackFlameRain4IntervalMax" class="admin-task-input" type="number" min="200" max="5000" step="10" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain4SpeedMin">Fall speed min (px/sec)</label><input id="jackFlameRain4SpeedMin" class="admin-task-input" type="number" min="20" max="900" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain4SpeedMax">Fall speed max (px/sec)</label><input id="jackFlameRain4SpeedMax" class="admin-task-input" type="number" min="20" max="1200" step="1" /></div>
+              </div>
+            </article>
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Jack Jump: Flame Rain (Level 5)</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="jackFlameRain5EnabledToggle">
+                  <input id="jackFlameRain5EnabledToggle" type="checkbox" checked />
+                  <span>Enable falling flames on level 5</span>
+                </label>
+              </div>
+              <div class="admin-control-grid">
+                <div><label class="admin-task-label" for="jackFlameRain5Size">Flame size (px)</label><input id="jackFlameRain5Size" class="admin-task-input" type="number" min="10" max="64" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain5HitRadius">Hit radius (px)</label><input id="jackFlameRain5HitRadius" class="admin-task-input" type="number" min="4" max="48" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain5BurstMin">Burst minimum</label><input id="jackFlameRain5BurstMin" class="admin-task-input" type="number" min="1" max="8" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain5BurstMax">Burst maximum</label><input id="jackFlameRain5BurstMax" class="admin-task-input" type="number" min="1" max="10" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain5IntervalMin">Interval min (ms)</label><input id="jackFlameRain5IntervalMin" class="admin-task-input" type="number" min="160" max="4000" step="10" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain5IntervalMax">Interval max (ms)</label><input id="jackFlameRain5IntervalMax" class="admin-task-input" type="number" min="200" max="5000" step="10" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain5SpeedMin">Fall speed min (px/sec)</label><input id="jackFlameRain5SpeedMin" class="admin-task-input" type="number" min="20" max="900" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain5SpeedMax">Fall speed max (px/sec)</label><input id="jackFlameRain5SpeedMax" class="admin-task-input" type="number" min="20" max="1200" step="1" /></div>
+              </div>
+            </article>
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Jack Jump: Flame Rain (Level 6)</h3>
+              <div class="admin-inline-toggles">
+                <label class="admin-toggle-row" for="jackFlameRain6EnabledToggle">
+                  <input id="jackFlameRain6EnabledToggle" type="checkbox" checked />
+                  <span>Enable falling flames on level 6</span>
+                </label>
+              </div>
+              <div class="admin-control-grid">
+                <div><label class="admin-task-label" for="jackFlameRain6Size">Flame size (px)</label><input id="jackFlameRain6Size" class="admin-task-input" type="number" min="10" max="64" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain6HitRadius">Hit radius (px)</label><input id="jackFlameRain6HitRadius" class="admin-task-input" type="number" min="4" max="48" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain6BurstMin">Burst minimum</label><input id="jackFlameRain6BurstMin" class="admin-task-input" type="number" min="1" max="8" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain6BurstMax">Burst maximum</label><input id="jackFlameRain6BurstMax" class="admin-task-input" type="number" min="1" max="10" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain6IntervalMin">Interval min (ms)</label><input id="jackFlameRain6IntervalMin" class="admin-task-input" type="number" min="160" max="4000" step="10" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain6IntervalMax">Interval max (ms)</label><input id="jackFlameRain6IntervalMax" class="admin-task-input" type="number" min="200" max="5000" step="10" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain6SpeedMin">Fall speed min (px/sec)</label><input id="jackFlameRain6SpeedMin" class="admin-task-input" type="number" min="20" max="900" step="1" /></div>
+                <div><label class="admin-task-label" for="jackFlameRain6SpeedMax">Fall speed max (px/sec)</label><input id="jackFlameRain6SpeedMax" class="admin-task-input" type="number" min="20" max="1200" step="1" /></div>
+              </div>
+            </article>
+
+
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Jack Jump: Bonus Level</h3>
+
+              <p class="admin-panel-note">
+                Set how long Jack must survive and how the falling flames behave.
+              </p>
+
+              <div class="admin-inline-toggles">
+                <label
+                  class="admin-toggle-row"
+                  for="jackFlameRain7EnabledToggle"
+                >
+                  <input
+                    id="jackFlameRain7EnabledToggle"
+                    type="checkbox"
+                    checked
+                  />
+                  <span>Enable falling flames on the bonus level</span>
+                </label>
+              </div>
+
+              <div class="admin-control-grid">
+                <div>
+                  <label
+                    class="admin-task-label"
+                    for="jackBonusSurvivalSeconds"
+                  >
+                    Survival time (seconds)
+                  </label>
+                  <input
+                    id="jackBonusSurvivalSeconds"
+                    class="admin-task-input"
+                    type="number"
+                    min="5"
+                    max="120"
+                    step="1"
+                    value="20"
+                  />
+                </div>
+
+                <div>
+                  <label class="admin-task-label" for="jackFlameRain7Size">
+                    Flame size (px)
+                  </label>
+                  <input id="jackFlameRain7Size" class="admin-task-input" type="number" min="10" max="64" step="1" />
+                </div>
+
+                <div>
+                  <label class="admin-task-label" for="jackFlameRain7HitRadius">
+                    Hit radius (px)
+                  </label>
+                  <input id="jackFlameRain7HitRadius" class="admin-task-input" type="number" min="4" max="48" step="1" />
+                </div>
+
+                <div>
+                  <label class="admin-task-label" for="jackFlameRain7BurstMin">
+                    Flames per drop — minimum
+                  </label>
+                  <input id="jackFlameRain7BurstMin" class="admin-task-input" type="number" min="1" max="8" step="1" />
+                </div>
+
+                <div>
+                  <label class="admin-task-label" for="jackFlameRain7BurstMax">
+                    Flames per drop — maximum
+                  </label>
+                  <input id="jackFlameRain7BurstMax" class="admin-task-input" type="number" min="1" max="10" step="1" />
+                </div>
+
+                <div>
+                  <label class="admin-task-label" for="jackFlameRain7IntervalMin">
+                    Longest frequency (minimum ms)
+                  </label>
+                  <input id="jackFlameRain7IntervalMin" class="admin-task-input" type="number" min="160" max="4000" step="10" />
+                </div>
+
+                <div>
+                  <label class="admin-task-label" for="jackFlameRain7IntervalMax">
+                    Longest frequency (maximum ms)
+                  </label>
+                  <input id="jackFlameRain7IntervalMax" class="admin-task-input" type="number" min="200" max="5000" step="10" />
+                </div>
+
+                <div>
+                  <label class="admin-task-label" for="jackFlameRain7SpeedMin">
+                    Fall speed minimum (px/sec)
+                  </label>
+                  <input id="jackFlameRain7SpeedMin" class="admin-task-input" type="number" min="20" max="900" step="1" />
+                </div>
+
+                <div>
+                  <label class="admin-task-label" for="jackFlameRain7SpeedMax">
+                    Fall speed maximum (px/sec)
+                  </label>
+                  <input id="jackFlameRain7SpeedMax" class="admin-task-input" type="number" min="20" max="1200" step="1" />
+                </div>
+              </div>
+            </article>
+
+            <article class="admin-mini-card admin-mini-card--wide">
+              <h3>Tips</h3>
+              <p class="admin-panel-note">Use Fullscreen Trackpad for day-to-day changes, Maze for ghost tuning, Car Game for driving levels, and Jumping Jack for flame rain settings.</p>
+              <p class="admin-panel-note">All values save to the same settings keys and shared API endpoint used before this redesign.</p>
+            </article>
+
+            <button id="resetJackDefaultsBtn" class="admin-apply admin-reset-action" type="button">Reset Jumping Jack to Defaults</button>
+          </section>
+
+
+
+          <div class="admin-task-actions admin-task-actions--sticky">
+            <button id="applyPresetsBtn" class="admin-task-open" type="button">Apply Progressive Presets</button>
+            <button id="saveTask1Btn" class="admin-task-save" type="button">Save Settings</button>
+            <a class="admin-back-home" href="index.html" aria-label="Back to home">Back To Home</a>
+          </div>
+
+          <p id="task1SavedMessage" class="admin-task-message" hidden>Settings saved.</p>
+        </section>
+      </section>
+    </main>
+    <script src="freeze-screen.js?v=timer-1"></script>
+    <script src="games/pumpkin-studio/admin.js?v=2"></script><script src="games/turkey-design-studio/admin.js?v=1"></script>
+    <script src="games/three-little-pigs/admin.js?v=1"></script>
+    <script src="games/harvest-heroes/admin.js?v=1"></script>
+    <script src="games/river-trail/visitor-settings.js?v=1"></script>
+    <script src="games/river-trail/admin.js?v=visitor-controls-2"></script>
+    <script src="games/farmyard-helpers/admin.js?v=3"></script>
+    <script src="admin-settings.js?v=river-trail-1"></script>
+<script src="games/sheep-roundup/admin.js?v=1"></script>
+<script src="games/sheep-roundup/input-settings-admin.js?v=3"></script>
+  </body>
+</html>
+

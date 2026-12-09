@@ -1,0 +1,25 @@
+{
+    "projectPath":  "C:\\Users\\stephen.cline\\Documents\\hands-on-trackpad",
+    "files":  [
+                  {
+                      "path":  "admin-settings.html",
+                      "existed":  true,
+                      "installedHash":  "94BAD8172FB24DF36F9390B4419641945ADC0E40704AE15CF063F36B6D5356D9"
+                  },
+                  {
+                      "path":  "admin-settings.js",
+                      "existed":  true,
+                      "installedHash":  "4637240276C1B6D2B2DA13A2C11EBA345A4808D5DA1BBFD4AB523E6AE4391EC2"
+                  },
+                  {
+                      "path":  "server.js",
+                      "existed":  true,
+                      "installedHash":  "389B4090F29DF7929382BA7236C3B772DB67E824331B5074CDDCB9FA5D250D00"
+                  },
+                  {
+                      "path":  "student-home-setting.js",
+                      "existed":  false,
+                      "installedHash":  "FF9132B1171696A9DEA117E633802BE15D2BCCFF984452114F3228E8BD68C6E4"
+                  }
+              ]
+}

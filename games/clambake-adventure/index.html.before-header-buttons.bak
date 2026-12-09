@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+
+  <title>
+    Clambake Adventure | Hands-On Trackpad
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="../../freeze-screen.css"
+  />
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  />
+  <link rel="stylesheet" href="gather-feast.css" />
+  <link rel="stylesheet" href="prepare-pit.css" />
+  <link rel="stylesheet" href="reveal-feast.css">
+</head>
+
+<body
+  class="clambake-adventure-page"
+  data-game-active-key="clambakeAdventureGameActive"
+>
+  <main class="clambake-shell">
+
+    <header class="adventure-header">
+
+      <a
+        class="home-button"
+        href="../../index.html"
+        aria-label="Home"
+      >
+        Home
+      </a>
+
+      <div class="title-block">
+        <span class="title-kicker">
+          WAMPANOAG STORY ADVENTURE
+        </span>
+
+        <h1>
+          Clambake Adventure
+        </h1>
+      </div>
+
+      <button
+        id="soundToggle"
+        class="sound-button"
+        type="button"
+        aria-pressed="true"
+      >
+        Sound On
+      </button>
+
+    </header>
+
+    <section
+      class="mission-bar"
+      aria-label="Clam hunt mission"
+    >
+
+      <div class="mission-copy">
+
+        <span class="mission-label">
+          BEACH CLAM HUNT
+        </span>
+
+        <span
+          id="instructionText"
+          class="instruction-text"
+        >
+          Find the squirting sand and dig for a clam.
+        </span>
+
+      </div>
+
+      <div
+        class="clam-progress"
+        aria-label="Clams collected"
+      >
+
+        <div
+          id="clamDots"
+          class="clam-dots"
+          aria-hidden="true"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <strong id="clamCount">
+          0 / 5
+        </strong>
+
+      </div>
+
+    </section>
+
+    <section
+      id="beachStage"
+      class="beach-stage"
+      aria-label="Animated beach clam hunt"
+    >
+
+      <div
+        class="sky-layer"
+        aria-hidden="true"
+      >
+        <div class="sun"></div>
+
+        <div class="cloud cloud-a"></div>
+        <div class="cloud cloud-b"></div>
+
+        <div class="sky-bird bird-a"></div>
+        <div class="sky-bird bird-b"></div>
+      </div>
+
+      <div
+        class="horizon"
+        aria-hidden="true"
+      ></div>
+
+      <div
+        class="ocean"
+        aria-hidden="true"
+      >
+        <div class="wave wave-a"></div>
+        <div class="wave wave-b"></div>
+      </div>
+
+      <div
+        class="wet-sand"
+        aria-hidden="true"
+      ></div>
+
+      <div
+        class="dry-sand"
+        aria-hidden="true"
+      ></div>
+
+      <aside
+        class="animal-lookout"
+        aria-label="Bear, Gull, and Crow"
+      >
+
+        <div
+          id="reactionBubble"
+          class="reaction-bubble"
+          aria-live="polite"
+        >
+          <strong id="reactionSpeaker">
+            Gull:
+          </strong>
+
+          <span id="reactionText">
+            Look! Water is spurting from the wet sand.
+          </span>
+        </div>
+
+        <div class="animal-row">
+
+          <div
+            id="bearCharacter"
+            class="story-animal bear-character"
+          >
+            <div class="bear-shape">
+              <span class="bear-muzzle"></span>
+            </div>
+
+            <span class="animal-name">
+              Bear
+            </span>
+          </div>
+
+          <div
+            id="gullCharacter"
+            class="story-animal gull-character"
+          >
+            <div class="gull-shape">
+              <span class="gull-beak"></span>
+              <span class="gull-leg leg-one"></span>
+              <span class="gull-leg leg-two"></span>
+            </div>
+
+            <span class="animal-name">
+              Gull
+            </span>
+          </div>
+
+          <div
+            id="crowCharacter"
+            class="story-animal crow-character"
+          >
+            <div class="crow-shape">
+              <span class="crow-beak"></span>
+              <span class="crow-leg leg-one"></span>
+              <span class="crow-leg leg-two"></span>
+            </div>
+
+            <span class="animal-name">
+              Crow
+            </span>
+          </div>
+
+        </div>
+
+      </aside>
+
+      <div
+        id="patchField"
+        class="patch-field"
+      >
+
+        <div class="clam-patch" data-slot="0">
+          <span class="water-spurt"></span>
+          <span class="clam-hole"></span>
+          <div class="dig-meter"><span></span></div>
+        </div>
+
+        <div class="clam-patch" data-slot="1">
+          <span class="water-spurt"></span>
+          <span class="clam-hole"></span>
+          <div class="dig-meter"><span></span></div>
+        </div>
+
+        <div class="clam-patch" data-slot="2">
+          <span class="water-spurt"></span>
+          <span class="clam-hole"></span>
+          <div class="dig-meter"><span></span></div>
+        </div>
+
+        <div class="clam-patch" data-slot="3">
+          <span class="water-spurt"></span>
+          <span class="clam-hole"></span>
+          <div class="dig-meter"><span></span></div>
+        </div>
+
+        <div class="clam-patch" data-slot="4">
+          <span class="water-spurt"></span>
+          <span class="clam-hole"></span>
+          <div class="dig-meter"><span></span></div>
+        </div>
+
+        <div class="clam-patch" data-slot="5">
+          <span class="water-spurt"></span>
+          <span class="clam-hole"></span>
+          <div class="dig-meter"><span></span></div>
+        </div>
+
+      </div>
+
+      <div
+        id="diggingStick"
+        class="digging-stick"
+        role="button"
+        tabindex="0"
+        aria-label="Digging stick. Click, hold, and drag."
+      >
+        <span class="stick-grip"></span>
+        <span class="stick-shaft"></span>
+        <span class="stick-tip"></span>
+      </div>
+
+      <div
+        id="foundClam"
+        class="found-clam"
+        role="button"
+        tabindex="0"
+        aria-label="Clam. Click, hold, and drag to the basket."
+        hidden
+      >
+        <div class="clam-art">
+          <span></span>
+        </div>
+      </div>
+
+      <div
+        id="clamBasket"
+        class="clam-basket"
+        aria-label="Clam basket"
+      >
+
+        <div class="basket-handle"></div>
+
+        <div class="basket-body">
+          <div
+            id="basketFill"
+            class="basket-fill"
+          ></div>
+        </div>
+
+        <span class="basket-label">
+          BASKET
+        </span>
+
+      </div>
+
+      <div
+        id="predatorGull"
+        class="predator-gull"
+        aria-hidden="true"
+        hidden
+      >
+        <div class="enemy-gull-shape">
+          <span class="enemy-beak"></span>
+          <span class="enemy-wing wing-left"></span>
+          <span class="enemy-wing wing-right"></span>
+        </div>
+      </div>
+
+      <div
+        id="gullWarning"
+        class="gull-warning"
+        hidden
+      >
+        SNEAKY GULL!
+      </div>
+
+      <div
+        class="skill-coach"
+        aria-hidden="true"
+      >
+        <span>1. CLICK</span>
+        <span>2. HOLD</span>
+        <span>3. DRAG</span>
+        <span>4. RELEASE</span>
+      </div>
+
+      <div
+        id="startOverlay"
+        class="game-overlay"
+      >
+
+        <div class="overlay-card">
+
+          <span class="overlay-kicker">
+            LEVEL 1
+          </span>
+
+          <h2>
+            Dig for 5 clams!
+          </h2>
+
+          <p>
+            Use the digging stick.
+            Then get each clam to the basket
+            before the sneaky gull!
+          </p>
+
+          <button
+            id="startButton"
+            class="primary-button"
+            type="button"
+          >
+            START CLAM HUNT
+          </button>
+
+        </div>
+
+      </div>
+
+      <div
+        id="winOverlay"
+        class="game-overlay"
+        hidden
+      >
+
+        <div class="overlay-card win-card">
+
+          <span class="overlay-kicker">
+            BEACH COMPLETE!
+          </span>
+
+          <h2>
+            5 clams collected!
+          </h2>
+
+          <div
+            class="shell-row"
+            aria-hidden="true"
+          >
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+
+          <p>
+            Bear, Gull, and Crow are ready
+            for the next part of the
+            clambake adventure.
+          </p>
+
+          <button
+            id="playAgainButton"
+            class="primary-button"
+            type="button"
+          >
+            PLAY AGAIN
+          </button>
+
+        </div>
+
+      </div>
+
+      <div
+        id="liveStatus"
+        class="sr-only"
+        aria-live="assertive"
+      ></div>
+
+    </section>
+
+
+    <section
+      class="imported-trackpad-guide clambake-trackpad-guide"
+      aria-label="Trackpad Guide"
+    >
+      <p class="imported-trackpad-guide-label">
+        Trackpad Guide
+      </p>
+
+      <section
+        id="clambakeTrackpadScene"
+        class="imported-trackpad-scene"
+        aria-label="Trackpad guide animation"
+      >
+        <img
+          class="imported-trackpad-image"
+          src="../../images/trackpad.png"
+          alt="Trackpad"
+          draggable="false"
+        />
+
+        <img
+          id="clambakeTrackpadLeftHand"
+          class="imported-trackpad-hand imported-trackpad-left-hand"
+          src="../../images/left-hand-transparent.png"
+          alt="Left hand"
+          draggable="false"
+        />
+
+        <img
+          id="clambakeTrackpadRightHand"
+          class="imported-trackpad-hand imported-trackpad-right-hand"
+          src="../../images/right-hand-transparent.png"
+          alt="Right hand"
+          draggable="false"
+        />
+
+        <div
+          class="imported-trackpad-press-indicator"
+          aria-hidden="true"
+        ></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="../../game-access.js"></script>
+  <script src="../../trackpad-guide.js"></script>
+  <script src="../../trackpad-guide-setting.js"></script>
+  <script src="input-mode.js"></script>
+  <script src="../../freeze-screen.js"></script>
+  <script src="../../input-device-guard.js"></script>
+  <script src="script.js"></script>
+  <script src="gather-feast.js"></script>
+  <script src="prepare-pit.js"></script>
+  <script src="reveal-feast.js"></script>
+  <script src="visual-directions.js"></script>
+</body>
+</html>

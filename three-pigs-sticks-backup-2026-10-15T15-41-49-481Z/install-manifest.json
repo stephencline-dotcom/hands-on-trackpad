@@ -1,0 +1,45 @@
+{
+  "installedAt": "2026-10-15T15:41:49.528Z",
+  "files": [
+    {
+      "path": "admin-settings.html",
+      "existed": true,
+      "newHash": "18428d804ea2cb62028f950d7c47d2189893610b623834203abf26178e9fd114"
+    },
+    {
+      "path": "games/three-little-pigs/README.md",
+      "existed": true,
+      "newHash": "bbfd8597970f3827b8b521541715039b355222f7cab5c457d6174a4117cf2f58"
+    },
+    {
+      "path": "games/three-little-pigs/action-icons.svg",
+      "existed": true,
+      "newHash": "92297cd2ae9f93df12fbec049851f1466547b41c4f3166b63a68f01bf4f990a9"
+    },
+    {
+      "path": "games/three-little-pigs/art.js",
+      "existed": true,
+      "newHash": "907046de1ddd5355dd661a5575176f3f2109c3f636e7dc12a41e616e6e65b9ff"
+    },
+    {
+      "path": "games/three-little-pigs/engine.js",
+      "existed": true,
+      "newHash": "10231ff15d09f6f595054cdf91d87b609fcf3942b4de54179cc65f67899fe093"
+    },
+    {
+      "path": "games/three-little-pigs/index.html",
+      "existed": true,
+      "newHash": "b19ba24770355a2dec787e6c961c386b8bb2d940d454647a20232f47f9a9658e"
+    },
+    {
+      "path": "games/three-little-pigs/script.js",
+      "existed": true,
+      "newHash": "5749a93a85a820788a11279a99743292e0aa7aab98db07286165efef174e9ff1"
+    },
+    {
+      "path": "index.html",
+      "existed": true,
+      "newHash": "aa847b89365d2fcc890dced7d322f714f894129f62e477a71cacb70232be3608"
+    }
+  ]
+}

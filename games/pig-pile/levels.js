@@ -1,0 +1,23 @@
+(function(root){'use strict';const levels=[];const box=(x,y,w,h,kind='crate',angle=0)=>({x,y,w,h,kind,angle}),wheel=(x,y,r)=>box(x,y,r*2,r*2,'wheel');
+function level(name,blocks,px=550,py=null,width=420){const top=blocks.filter(b=>Math.abs(px-b.x)<b.w/2+35).reduce((a,b)=>Math.min(a,b.y-b.h/2),650);levels.push({id:levels.length,name,platform:{x:550,y:650,w:width},pig:{x:px,y:py??top-30},blocks});}
+level('One little crate',[box(550,610,150,80)]);
+level('Hay, then hooray!',[box(550,595,190,110,'hay'),box(550,505,120,70)]);
+level('Apple stand',[...[-69,-23,23,69].map(x=>box(550+x,627,38,46,'can')),box(550,555,210,98,'hay'),box(550,478,125,56)]);
+level('The little bridge',[box(482,606,80,88),box(618,606,80,88),box(550,548,235,28,'plank')]);
+level('A rolling tire',[wheel(550,606,44),box(550,529,110,66)]);
+level('Two round wheels',[wheel(476,612,38),wheel(624,612,38),box(550,560,248,28,'plank'),box(550,510,118,72,'hay')]);
+level('Three hay steps',[box(550,615,260,70,'hay'),box(570,540,180,80,'hay'),box(548,467,105,66)]);
+level('Barn door arch',[box(455,590,75,120),box(645,590,75,120),box(550,515,280,30,'plank'),...[-43,43].map(x=>box(550+x,470,65,60))]);
+level('Cans and a crossbar',[...[-90,-30,30,90].map(x=>box(550+x,620,43,60,'can')),box(550,575,285,30,'plank'),box(550,521,115,78,'hay')]);
+level('Tall tire tower',[wheel(550,616,34),wheel(550,548,34),wheel(550,480,34),box(550,430,156,32,'plank')]);
+level('Twin hay towers',[box(445,590,105,120,'hay'),box(655,590,105,120,'hay'),box(550,513,330,34,'plank'),box(560,461,110,70)]);
+level('The zigzag stack',[box(550,610,220,80),box(580,537,140,66,'hay'),box(540,472,120,64),box(560,426,180,28,'plank')]);
+level('Wheel sandwich',[wheel(480,615,35),wheel(620,615,35),box(550,563,260,34,'plank'),box(550,512,180,68,'hay'),box(550,461,255,34,'plank'),box(550,417,98,54)]);
+level('A big wide bridge',[box(420,600,75,100),box(550,600,65,100,'hay'),box(680,600,75,100),box(550,533,365,34,'plank')],605);
+level('Apple orchard pile',[...[-80,0,80].map(x=>box(550+x,620,50,60,'can')),box(550,573,275,34,'plank'),box(495,517,90,78),box(605,517,90,78),box(550,460,230,36,'hay')],550,null,620);
+level('A pair of shelves',[box(470,605,80,90),box(630,605,80,90),box(550,542,270,36,'plank'),box(490,494,68,60),box(610,494,68,60),box(550,448,218,32,'plank')],550,null,620);
+level('Haystack seesaw',[box(550,605,85,90,'hay'),box(550,544,350,32,'plank'),box(445,493,80,70),box(655,493,80,70),box(550,441,300,34,'plank')],570);
+level('Wheels in the barn',[wheel(455,608,42),wheel(645,608,42),box(550,550,330,32,'plank'),box(550,495,130,78),wheel(550,385,71),box(550,303,160,22,'plank')]);
+level('The patchwork pile',[box(550,610,280,80,'hay'),box(470,540,65,60,'can'),box(550,540,65,60,'can'),box(630,540,65,60,'can'),box(550,492,305,36,'plank'),box(495,438,85,72),box(605,438,85,72),box(550,386,230,32,'plank')]);
+level('The grand farm finale',[box(435,595,95,110,'hay'),box(665,595,95,110,'hay'),box(550,524,360,32,'plank'),wheel(475,474,34),wheel(625,474,34),box(550,424,265,32,'plank'),box(550,375,110,66),box(550,327,195,30,'plank')]);
+root.PigPileLevels=Object.freeze(levels);if(typeof module!=='undefined')module.exports=levels;})(typeof window==='undefined'?globalThis:window);

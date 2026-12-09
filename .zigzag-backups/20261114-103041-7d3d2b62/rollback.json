@@ -1,0 +1,15 @@
+{
+    "projectPath":  "C:\\Users\\stephen.cline\\Documents\\hands-on-trackpad",
+    "files":  [
+                  {
+                      "path":  "games/zig-zag-trail/index.html",
+                      "existed":  true,
+                      "installedHash":  "F42FABFB8CE3B737D997DD6D22A169D8AB0DB1AF9C9011AB172515F77C466585"
+                  },
+                  {
+                      "path":  "games/zig-zag-trail/model.js",
+                      "existed":  true,
+                      "installedHash":  "157DE18BAB793FB85FABB53655F74708C0B5EA96F39A7D386CA706AC5885B25B"
+                  }
+              ]
+}

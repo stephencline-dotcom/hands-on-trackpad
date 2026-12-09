@@ -1,0 +1,20 @@
+{
+    "projectPath":  "C:\\Users\\stephen.cline\\Documents\\hands-on-trackpad",
+    "files":  [
+                  {
+                      "path":  "games/golden-dot/game.js",
+                      "existed":  true,
+                      "installedHash":  "6E0174B1DF735154BE94A47DEE647C8BBB32CDE4C4676782BADB562906E1D27B"
+                  },
+                  {
+                      "path":  "games/golden-dot/index.html",
+                      "existed":  true,
+                      "installedHash":  "F4DC89B0AE47587E7314B89372148C773EC4ECAAE905D0B6436C6077144E9A24"
+                  },
+                  {
+                      "path":  "games/golden-dot/model.js",
+                      "existed":  true,
+                      "installedHash":  "6FCA2A3E676F353B48AB8B6178B082EE8FBECBCC047B99742C8D96510972EDAF"
+                  }
+              ]
+}

@@ -1,0 +1,50 @@
+{
+    "projectPath":  "C:\\Users\\stephen.cline\\Documents\\hands-on-trackpad",
+    "files":  [
+                  {
+                      "path":  "admin-settings.html",
+                      "existed":  true,
+                      "installedHash":  "767AF108ADE0A8D12DD94A3C87B281BA04D8ECD69C45F0D9A4CAE4455BB29BE4"
+                  },
+                  {
+                      "path":  "admin-settings.js",
+                      "existed":  true,
+                      "installedHash":  "65AD93774A42DF5653D494E1766C0D448893529CD4C8507736C4A31718E5364D"
+                  },
+                  {
+                      "path":  "games/zig-zag-trail/game.js",
+                      "existed":  false,
+                      "installedHash":  "CAB9D4BA15C4C2B9FABBCE2D4224A8A8B45A7B3FF720124303668A017EDD11E0"
+                  },
+                  {
+                      "path":  "games/zig-zag-trail/index.html",
+                      "existed":  false,
+                      "installedHash":  "CDC35447EC724E053B16079263D3835ECA206EB09A3E7B81CFB64158CCCB0B3A"
+                  },
+                  {
+                      "path":  "games/zig-zag-trail/model.js",
+                      "existed":  false,
+                      "installedHash":  "CA1A243300D62FF72256DC8A6E54E8A2354DE61CA08AB5D0DFCBC200530B3EF1"
+                  },
+                  {
+                      "path":  "games/zig-zag-trail/style.css",
+                      "existed":  false,
+                      "installedHash":  "A27A03C43452B7CE97EDC6A56E0C92067140484BA29A7F28FF2DC01367426566"
+                  },
+                  {
+                      "path":  "games/zig-zag-trail/thumb.svg",
+                      "existed":  false,
+                      "installedHash":  "85481CE3FE6D3B983AA5A1219A895F89F67186E4190670A71E3BB1180EC5830A"
+                  },
+                  {
+                      "path":  "index.html",
+                      "existed":  true,
+                      "installedHash":  "620F1528C5375DB44950CA383F0EC77DD2584CC091229629DA10DD2CFA804361"
+                  },
+                  {
+                      "path":  "server.js",
+                      "existed":  true,
+                      "installedHash":  "9C9332C6366AC7234C2AADB103320785C3380DFC438D3B5B33DF63F265697471"
+                  }
+              ]
+}

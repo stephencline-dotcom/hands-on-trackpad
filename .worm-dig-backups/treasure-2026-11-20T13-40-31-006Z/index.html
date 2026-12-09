@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trackpad Hand Trainer - Home</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="home-card-order.css?v=1" />
+      <link rel="stylesheet" href="freeze-screen.css?v=timer-1" />
+  <style id="admin-button-bottom-left-only">
+    /* Homepage-only Admin Login placement; login behavior unchanged. */
+    body.home-page #adminLoginBtn.admin-login-btn {
+      position: fixed !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: max(12px, env(safe-area-inset-bottom)) !important;
+      left: max(12px, env(safe-area-inset-left)) !important;
+      width: auto !important;
+      min-width: 0 !important;
+      min-height: 34px !important;
+      height: 34px !important;
+      padding: 5px 12px !important;
+      margin: 0 !important;
+      font-size: 12px !important;
+      line-height: 20px !important;
+      border-radius: 9px !important;
+      transform: none !important;
+      z-index: 100 !important;
+    }
+  </style>
+</head>
+  <body class="home-page">
+    <button id="adminLoginBtn" class="admin-login-btn" type="button" aria-haspopup="dialog" aria-controls="adminLoginModal">
+      Admin Login
+    </button>
+
+    <div id="adminLoginModal" class="admin-login-modal" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle" hidden>
+      <div class="admin-login-panel">
+        <h2 id="adminLoginTitle">Admin Login</h2>
+        <label class="admin-login-label" for="adminPasswordInput">Password</label>
+        <input id="adminPasswordInput" class="admin-login-input" type="password" autocomplete="current-password" />
+        <p id="adminLoginError" class="admin-login-error" hidden>Incorrect password.</p>
+        <div class="admin-login-actions">
+          <button id="adminCancelBtn" class="admin-login-cancel" type="button">Cancel</button>
+          <button id="adminSubmitBtn" class="admin-login-submit" type="button">Login</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="home-shell">
+      <section class="home-hero" aria-label="Game selection">
+        <div class="training-tools-row">
+          <a class="training-tool-link" href="trackpad-fullscreen.html" aria-label="Open fullscreen trackpad training tool" data-game-active-key="fullscreenGameActive">
+            <img class="training-tool-thumb" src="images/trackpad-hands-composite.png" alt="Fullscreen trackpad training thumbnail" loading="lazy" />
+            <span class="training-tool-title">Fullscreen Trackpad</span>
+            <span class="training-tool-subtitle">Training Tool</span>
+          </a>
+
+          <a class="training-tool-link" href="follow-the-bird.html" aria-label="Open Follow the Bird trackpad trainer" data-game-active-key="followBirdGameActive">
+            <img class="training-tool-thumb follow-bird-tool-thumb" src="images/follow-bird.png" alt="Follow the Bird training thumbnail" loading="lazy" />
+            <span class="training-tool-title">Follow the Bird</span>
+            <span class="training-tool-subtitle">Trackpad Trainer</span>
+          </a>
+        </div>
+
+        <div class="home-hero-top">
+          <div class="home-hero-text">
+            <h1>Trackpad Challenge Zone</h1>
+            <p class="home-copy">Click on any open activity.</p>
+          </div>
+        </div>
+
+        <div class="game-grid">
+<a class="game-card" href="jack-jump.html" aria-label="Open Jack Jump Game page" data-game-active-key="jackGameActive">
+            <img
+              class="game-card-thumb"
+              src="images/jack.png"
+              alt="Jack jump game thumbnail"
+              loading="lazy"
+            />
+            <div class="game-card-body">
+              <span class="game-card-title">Jack Jump</span>
+              <span class="game-card-subtitle">Drag Jack along dots, jump the candle, and land on target.</span>
+            </div>
+          </a>
+
+
+
+<a
+            class="game-card"
+            href="games/sense-builder/index.html"
+            aria-label="Open Sense Builder"
+            data-game-active-key="senseBuilderGameActive"
+          >
+            <span
+              class="game-card-thumb game-thumb-sense-builder"
+              aria-hidden="true"
+            >
+              <span class="sense-builder-thumb-face">😊</span>
+              <span class="sense-builder-thumb-pictures">
+                🌸 🎵 🍦
+              </span>
+            </span>
+
+            <div class="game-card-body">
+              <span class="game-card-title">
+                Sense Builder
+              </span>
+
+              <span class="game-card-subtitle">
+                Drag and match the five senses
+              </span>
+            </div>
+          </a>
+
+<a
+            class="game-card"
+            href="games/clambake-adventure/index.html"
+            aria-label="Open Clambake Adventure"
+            data-game-active-key="clambakeAdventureGameActive"
+          >
+            <span
+              class="game-card-thumb game-thumb-clambake"
+              aria-hidden="true"
+            >
+              <span class="clambake-thumb-sun"></span>
+              <span class="clambake-thumb-ocean"></span>
+              <span class="clambake-thumb-sand"></span>
+
+              <span class="clambake-thumb-pit">
+                <span class="clambake-thumb-rock r1"></span>
+                <span class="clambake-thumb-rock r2"></span>
+                <span class="clambake-thumb-rock r3"></span>
+                <span class="clambake-thumb-rock r4"></span>
+                <span class="clambake-thumb-rock r5"></span>
+                <span class="clambake-thumb-rock r6"></span>
+                <span class="clambake-thumb-weed"></span>
+              </span>
+
+              <span class="clambake-thumb-steam steam-one"></span>
+              <span class="clambake-thumb-steam steam-two"></span>
+              <span class="clambake-thumb-steam steam-three"></span>
+              <span class="clambake-thumb-basket"></span>
+              <span class="clambake-thumb-clam clam-one"></span>
+              <span class="clambake-thumb-clam clam-two"></span>
+            </span>
+
+            <div class="game-card-body">
+              <span class="game-card-title">Clambake Adventure</span>
+              <span class="game-card-subtitle">
+                Dig, gather, prepare, and reveal the Wampanoag feast
+              </span>
+            </div>
+          </a>
+
+<a
+            class="game-card"
+            href="games/chicken-little/index.html"
+            aria-label="Open Chicken Little Sky Dash"
+            data-game-active-key="chickenLittleGameActive"
+          >
+            <span
+              class="game-card-thumb game-thumb-chicken-little"
+              aria-hidden="true"
+            >
+              <span class="chicken-little-thumb-sky">☁️</span>
+              <span class="chicken-little-thumb-acorn">🌰</span>
+              <span class="chicken-little-thumb-chicken">🐔</span>
+            </span>
+
+            <div class="game-card-body">
+              <span class="game-card-title">
+                Chicken Little: Sky Dash
+              </span>
+              <span class="game-card-subtitle">
+                Dodge the falling sky with Chicken Little
+              </span>
+            </div>
+          </a>
+
+<a class="game-card" href="games/tortoise-puzzle/index.html" aria-label="Open Slow and Steady Tortoise Puzzle Race" data-game-active-key="tortoisePuzzleGameActive">
+  <span class="game-card-thumb" aria-hidden="true"><img src="games/tortoise-puzzle/thumb.svg" alt="" style="width:100%;height:100%;object-fit:cover"></span>
+  <div class="game-card-body"><span class="game-card-title">Slow and Steady</span><span class="game-card-subtitle">Solve woodland puzzles. Help Tortoise win the race!</span></div>
+</a>
+<a class="game-card" href="games/sheep-roundup/index.html" aria-label="Open Sheep Roundup" data-game-active-key="sheepRoundupGameActive"><span class="game-card-thumb" style="background: url('games/sheep-roundup/thumb.svg') center / cover no-repeat"></span><div class="game-card-body"><span class="game-card-title">Sheep Roundup</span><span class="game-card-subtitle">Help Bo Peep herd her sheep and chase away a sneaky fox</span></div></a>
+
+<a class="game-card" href="games/three-little-pigs/index.html" aria-label="Open Three Little Pigs" data-game-active-key="threeLittlePigsGameActive"><span class="game-card-thumb" style="background:url('games/three-little-pigs/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Three Little Pigs</span><span class="game-card-subtitle">Build with straw and sticks. Help the brothers escape!</span></div></a>
+
+<a class="game-card" href="games/river-trail/index.html" aria-label="Open River Trail Adventure" data-game-active-key="riverTrailGameActive"><span class="game-card-thumb" style="background:url('games/river-trail/thumb-card.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">River Trail Adventure</span><span class="game-card-subtitle">Paddle the river. Explore the woods. Find your way home!</span></div></a>
+<a class="game-card" href="games/farmyard-helpers/index.html" aria-label="Open Farmyard Helpers" data-game-active-key="farmyardHelpersGameActive"><span class="game-card-thumb" style="background:url('games/farmyard-helpers/thumb.png') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Farmyard Helpers</span><span class="game-card-subtitle">Feed animals. Match families. Care for your farm!</span></div></a>
+<a class="game-card" href="games/johnny-appleseed/index.html" aria-label="Open Johnny’s Apple Orchard" data-game-active-key="johnnyAppleseedGameActive"><span class="game-card-thumb" style="background:url('games/johnny-appleseed/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Johnny’s Apple Orchard</span><span class="game-card-subtitle">Dig, plant, water, and grow apple trees!</span></div></a>
+<a class="game-card" href="games/tractor-job-crew/index.html" aria-label="Open Tractor Job Crew" data-game-active-key="tractorJobCrewGameActive"><span class="game-card-thumb" style="background:linear-gradient(145deg,#8ecb70,#f6df89);display:flex;align-items:center;justify-content:center;font-size:72px" aria-hidden="true">🚜</span><div class="game-card-body"><span class="game-card-title">Tractor Job Crew</span><span class="game-card-subtitle">Steer your tractor. Haul hay. Feed the animals!</span></div></a>
+<a class="game-card" href="games/harvest-heroes/index.html" aria-label="Open Harvest Heroes" data-game-active-key="harvestHeroesGameActive"><span class="game-card-thumb" style="background:url('games/harvest-heroes/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Harvest Heroes</span><span class="game-card-subtitle">Drive the tractor. Grow crops. Fill your wagon!</span></div></a>
+
+<a class="game-card" href="games/hoop-hopper/index.html" aria-label="Open Hoop Hopper" data-game-active-key="hoopHopperGameActive"><span class="game-card-thumb" style="background:url('games/hoop-hopper/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Hoop Hopper</span><span class="game-card-subtitle">Watch the gap. Time your jump. Climb higher and beat your best!</span></div></a>
+<a class="game-card" href="games/golden-dot/index.html" aria-label="Open Golden Dot" data-game-active-key="goldenDotGameActive"><span class="game-card-thumb" style="background:url('games/golden-dot/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Golden Dot</span><span class="game-card-subtitle">Find the opening. Tap to shoot. Unlock 30 timing challenges!</span></div></a>
+<a class="game-card" href="games/zig-zag-trail/index.html" aria-label="Open Zig Zag Trail" data-game-active-key="zigZagGameActive"><span class="game-card-thumb" style="background:url('games/zig-zag-trail/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Zig Zag Trail</span><span class="game-card-subtitle">Tap to turn. Collect gems. Roll through four sky trails!</span></div></a>
+<a class="game-card" href="games/turkey-trot/index.html" aria-label="Open Turkey Trot four-level adventure" data-game-active-key="turkeyTrotGameActive"><span class="game-card-thumb" style="background:url('games/turkey-trot/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Turkey Trot</span><span class="game-card-subtitle">Help the turkey escape through four exciting adventures!</span></div></a>
+<a class="game-card" href="games/turkey-design-studio/index.html" aria-label="Open Turkey Design Studio" data-game-active-key="turkeyStudioGameActive"><span class="game-card-thumb" style="background:url('games/turkey-design-studio/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Turkey Design Studio</span><span class="game-card-subtitle">Decorate colorful feathers and dress your turkey!</span></div></a>
+<a class="game-card" href="games/dream-house-studio/index.html" aria-label="Open Dream House Studio" data-game-active-key="houseStudioGameActive"><span class="game-card-thumb" style="background:url('games/dream-house-studio/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Dream House Studio</span><span class="game-card-subtitle">Build a colorful home, a magical castle, and a whole world around it!</span></div></a>
+<a class="game-card" href="games/worm-dig/index.html" aria-label="Open Worm Dig" data-game-active-key="wormDigGameActive"><span class="game-card-thumb" style="background:url('games/worm-dig/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Worm Dig</span><span class="game-card-subtitle">Point, click and scoop five wiggly worms!</span></div></a>
+<a class="game-card" href="games/pig-pile/index.html" aria-label="Open Pig Pile" data-game-active-key="pigPileGameActive"><span class="game-card-thumb" style="background:url('games/pig-pile/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Pig Pile</span><span class="game-card-subtitle">Click away farm objects. Keep Piggy safely on the platform!</span></div></a>
+<a class="game-card" href="games/penguin-drop/index.html" aria-label="Open Penguin Drop" data-game-active-key="penguinDropGameActive"><span class="game-card-thumb" style="background:url('games/penguin-drop/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Penguin Drop</span><span class="game-card-subtitle">Aim snowballs. Save the iceberg. Earn more time!</span></div></a>
+<a class="game-card" href="games/cookie-studio/index.html" aria-label="Open Cookie Studio" data-game-active-key="cookieStudioGameActive"><span class="game-card-thumb" style="background:url('games/cookie-studio/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Cookie Studio</span><span class="game-card-subtitle">Roll, cut, decorate, and bake! Fill your plate or feed a silly monster.</span></div></a>
+<a class="game-card" href="games/snowman-studio/index.html" aria-label="Open Snowman Studio" data-game-active-key="snowmanStudioGameActive"><span class="game-card-thumb" style="background:url('games/snowman-studio/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Snowman Studio</span><span class="game-card-subtitle">Build a snow friend. Dress it up. Make a winter wonderland!</span></div></a>
+<a class="game-card" href="games/melon-heist/index.html" aria-label="Open Melon Heist" data-game-active-key="melonHeistGameActive"><span class="game-card-thumb" style="background:url('games/melon-heist/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Melon Heist</span><span class="game-card-subtitle">Choose your guards. Block the roads. Catch the melon thief!</span></div></a>
+<a class="game-card" href="games/pumpkin-studio/index.html" aria-label="Open Pumpkin Patch Studio" data-game-active-key="pumpkinStudioGameActive"><span class="game-card-thumb" style="background:url('games/pumpkin-studio/thumb.svg') center / cover no-repeat" aria-hidden="true"></span><div class="game-card-body"><span class="game-card-title">Pumpkin Patch Studio</span><span class="game-card-subtitle">Make a pumpkin, give it a face, and decorate!</span></div></a>
+
+<a class="game-card" href="maze.html" aria-label="Open Maze Game page" data-game-active-key="mazeGameActive">
+            <img
+              class="game-card-thumb"
+              src="images/maze-thumbnail.svg"
+              alt="Maze game thumbnail"
+              loading="lazy"
+            />
+            <div class="game-card-body">
+              <span class="game-card-title">Maze Game</span>
+              <span class="game-card-subtitle">Slide through six levels and reach FINISH.</span>
+            </div>
+          </a>
+
+<a class="game-card" href="car.html" aria-label="Open Car Game page" data-game-active-key="carGameActive">
+            <img
+              class="game-card-thumb"
+              src="images/car-thumbnail.svg"
+              alt="Car game thumbnail"
+              loading="lazy"
+            />
+            <div class="game-card-body">
+              <span class="game-card-title">Car Game</span>
+              <span class="game-card-subtitle">Use arrow keys to dodge obstacles across six levels.</span>
+            </div>
+          </a>
+
+<a class="game-card" href="games/moving-sound-mini-game/index.html?game=light" aria-label="Open Light Tap Game" data-game-active-key="lightGameActive">
+            <span class="game-card-thumb game-thumb-light" aria-hidden="true"></span>
+            <div class="game-card-body">
+              <span class="game-card-title">Light Tap Game</span>
+              <span class="game-card-subtitle">Tap the glowing lights</span>
+            </div>
+          </a>
+
+<a class="game-card" href="games/moving-sound-mini-game/index.html?game=car" aria-label="Open Street Car Game" data-game-active-key="streetCarGameActive">
+            <span class="game-card-thumb game-thumb-car" aria-hidden="true"></span>
+            <div class="game-card-body">
+              <span class="game-card-title">Street Car Game</span>
+              <span class="game-card-subtitle">Tap the matching cars</span>
+            </div>
+          </a>
+
+<a class="game-card" href="games/moving-sound-mini-game/index.html?game=dragon" aria-label="Open Dragon Dodge" data-game-active-key="dragonDodgeGameActive">
+            <span class="game-card-thumb game-thumb-dragon" aria-hidden="true">
+              <span class="dragon-target thumb-dragon-target">
+                <span class="dragon-wing dragon-wing-a"></span>
+                <span class="dragon-tail">
+                  <span class="tail-spike tail-spike-a"></span>
+                  <span class="tail-spike tail-spike-b"></span>
+                  <span class="tail-spike tail-spike-c"></span>
+                  <span class="tail-spike tail-spike-d"></span>
+                </span>
+                <span class="dragon-body"></span>
+                <span class="dragon-wing dragon-wing-b"></span>
+                <span class="dragon-head">
+                  <span class="dragon-ear dragon-ear-a"></span>
+                  <span class="dragon-eye"></span>
+                  <span class="dragon-fire"></span>
+                </span>
+              </span>
+              <img class="thumb-dragon-castle" src="games/moving-sound-mini-game/images/GILEAD_A.png" alt="" aria-hidden="true" />
+              <img class="thumb-dragon-hero" src="games/moving-sound-mini-game/images/horse.png" alt="" aria-hidden="true" />
+            </span>
+            <div class="game-card-body">
+              <span class="game-card-title">Dragon Dodge</span>
+              <span class="game-card-subtitle">Stop the dragon's fire breath</span>
+            </div>
+          </a>
+
+<a class="game-card" href="games/moving-sound-mini-game/index.html?game=fire" aria-label="Open Firefighter Rescue" data-game-active-key="firefighterRescueGameActive">
+            <span class="game-card-thumb game-thumb-fire" aria-hidden="true"></span>
+            <div class="game-card-body">
+              <span class="game-card-title">Firefighter Rescue</span>
+              <span class="game-card-subtitle">Spray flames in the windows</span>
+            </div>
+          </a>
+
+<a class="game-card" href="games/moving-sound-mini-game/index.html?game=martian" aria-label="Open Martian Madness" data-game-active-key="martianMadnessGameActive">
+            <span class="game-card-thumb game-thumb-martian" aria-hidden="true"></span>
+            <div class="game-card-body">
+              <span class="game-card-title">Martian Madness</span>
+              <span class="game-card-subtitle">Free people from alien beams</span>
+            </div>
+          </a>
+
+<a class="game-card" href="games/color-pump/index.html" aria-label="Open Color Pump" data-game-active-key="colorPumpGameActive"><span class="game-card-thumb" style="background:radial-gradient(circle at 20% 25%,#ffeb4b 0 10%,transparent 11%),radial-gradient(circle at 78% 22%,#ff625d 0 10%,transparent 11%),radial-gradient(circle at 28% 78%,#a87bff 0 11%,transparent 12%),radial-gradient(circle at 80% 75%,#57e986 0 10%,transparent 11%),linear-gradient(135deg,#124a9e,#20b8dc);display:flex;align-items:center;justify-content:center" aria-hidden="true"><span style="width:44px;height:44px;border-radius:9px;background:#29caff;border:4px solid #fff;box-shadow:0 4px 14px #093f8c;transform:rotate(-12deg)"></span></span><div class="game-card-body"><span class="game-card-title">Color Pump</span><span class="game-card-subtitle">Guide your color through 20 scrolling mazes!</span></div></a>
+<a class="game-card" href="games/frogs-find-the-path/index.html" aria-label="Open Frogs Find the Path" data-game-active-key="frogsFindThePathGameActive"><span class="game-card-thumb" style="background:#278d88;display:flex;align-items:center;justify-content:center" aria-hidden="true"><img src="games/frogs-find-the-path/thumb.svg" alt="" style="width:100%;height:100%;object-fit:cover"></span><div class="game-card-body"><span class="game-card-title">Frogs Find the Path</span><span class="game-card-subtitle">Remember the hidden path. Hop home through 45 ponds!</span></div></a>
+<a class="game-card" href="games/black-hole/index.html" aria-label="Open Black Hole" data-game-active-key="blackHoleGameActive"><span class="game-card-thumb" style="background:#101d35;display:flex;align-items:center;justify-content:center" aria-hidden="true"><svg viewBox="0 0 320 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="blackHoleCardGlow"><stop stop-color="#986cff" stop-opacity=".7"/><stop offset="1" stop-color="#101d35" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" fill="#101d35"/><ellipse cx="170" cy="88" rx="110" ry="88" fill="url(#blackHoleCardGlow)"/><g fill="#d7f3ff"><circle cx="30" cy="30" r="2"/><circle cx="280" cy="35" r="2"/><circle cx="260" cy="140" r="1.5"/><circle cx="95" cy="25" r="1.5"/><circle cx="35" cy="125" r="1.5"/></g><g transform="translate(170 88) rotate(-24)"><ellipse rx="62" ry="30" fill="none" stroke="#9983ff" stroke-width="9" opacity=".6"/><circle r="34" fill="#060817" stroke="#fff0bc" stroke-width="6"/><ellipse rx="69" ry="16" fill="none" stroke="#ffda87" stroke-width="5"/><path d="M-67 3 Q0 43 67 3" fill="none" stroke="#fff3cf" stroke-width="6"/></g><path d="M75 135 L113 108" stroke="#78e9ff" stroke-width="3" stroke-dasharray="4 7"/><circle cx="64" cy="143" r="12" fill="#76e4ff" stroke="#c6fbff" stroke-width="2"/><path d="m257 65 3 7 8 1-6 5 2 8-7-4-7 4 1-8-6-5 8-1Z" fill="#ffdb7c"/></svg></span><div class="game-card-body"><span class="game-card-title">Black Hole</span><span class="game-card-subtitle">Aim, launch, and bounce through 20 cosmic courses!</span></div></a>
+<a class="game-card" href="games/in-orbit/index.html" aria-label="Open In Orbit" data-game-active-key="inOrbitGameActive"><span class="game-card-thumb" style="background:#111b35;display:flex;align-items:center;justify-content:center" aria-hidden="true"><img src="games/in-orbit/thumb.svg" alt="" style="width:100%;height:100%;object-fit:cover"></span><div class="game-card-body"><span class="game-card-title">In Orbit</span><span class="game-card-subtitle">Time your launch. Reach new planets. Dodge the moving moons!</span></div></a>
+<a class="game-card" href="games/balloon-maze/index.html" aria-label="Open Balloon Maze" data-game-active-key="balloonMazeGameActive"><span class="game-card-thumb" style="background:linear-gradient(135deg,#59b8ff,#a27bff);display:flex;align-items:center;justify-content:center;font-size:64px" aria-hidden="true">&#127880;</span><div class="game-card-body"><span class="game-card-title">Balloon Maze</span><span class="game-card-subtitle">Spin the maze! Splash paint and pop every balloon!</span></div></a>
+<a class="game-card" href="games/bug-meadow/index.html" aria-label="Open Bug Meadow" data-game-active-key="bugMeadowGameActive">
+            <span class="game-card-thumb game-thumb-bug-meadow" aria-hidden="true">
+              <span class="bug-meadow-thumb-sky">🐝</span>
+              <span class="bug-meadow-thumb-flowers">🌷 🌻 🌼</span>
+            </span>
+            <div class="game-card-body">
+              <span class="game-card-title">Bug Meadow</span>
+              <span class="game-card-subtitle">Fly your bug to the matching flowers</span>
+            </div>
+          </a>
+
+<a
+            class="game-card"
+            href="games/firefly-forest/index.html"
+            aria-label="Open Firefly Forest"
+            data-game-active-key="fireflyForestGameActive"
+          >
+            <span
+              class="game-card-thumb game-thumb-firefly-forest"
+              aria-hidden="true"
+            >
+              <span class="firefly-thumb-moon">●</span>
+              <span class="firefly-thumb-glow firefly-thumb-glow-1">●</span>
+              <span class="firefly-thumb-glow firefly-thumb-glow-2">●</span>
+              <span class="firefly-thumb-glow firefly-thumb-glow-3">●</span>
+              <span class="firefly-thumb-trees">▲ ▲ ▲ ▲</span>
+            </span>
+
+            <div class="game-card-body">
+              <span class="game-card-title">Firefly Forest</span>
+              <span class="game-card-subtitle">Find and click glowing fireflies</span>
+            </div>
+          </a>
+
+<a
+            class="game-card"
+            href="games/monster-lunch/index.html"
+            aria-label="Open Monster Lunch"
+            data-game-active-key="monsterLunchGameActive"
+          >
+            <span
+              class="game-card-thumb game-thumb-monster-lunch"
+              aria-hidden="true"
+            >
+              <span class="monster-lunch-thumb-face">😋</span>
+              <span class="monster-lunch-thumb-food">🍪 🍕 🍎</span>
+            </span>
+
+            <div class="game-card-body">
+              <span class="game-card-title">Monster Lunch</span>
+              <span class="game-card-subtitle">Find the food and feed the monster</span>
+            </div>
+          </a>
+
+<a
+            class="game-card"
+            href="games/deer-run/index.html"
+            aria-label="Open Deer Run"
+            data-game-active-key="deerRunGameActive"
+          >
+            <img
+              class="game-card-thumb deer-run-thumb-image"
+              src="images/deer-run-thumbnail-art.png"
+              alt="Deer Run thumbnail"
+              loading="lazy"
+            />
+
+            <div class="game-card-body">
+              <span class="game-card-title">Deer Run</span>
+              <span class="game-card-subtitle">Jump and duck through the forest</span>
+            </div>
+          </a>
+
+<a
+            class="game-card"
+            href="games/haunted-street/index.html"
+            aria-label="Open Haunted Street"
+            data-game-active-key="hauntedStreetGameActive"
+          >
+            <span
+              class="game-card-thumb game-thumb-haunted-street"
+              aria-hidden="true"
+            >
+              <span class="haunted-thumb-moon">●</span>
+              <span class="haunted-thumb-house">🏚️</span>
+              <span class="haunted-thumb-bat haunted-thumb-bat-one">🦇</span>
+              <span class="haunted-thumb-bat haunted-thumb-bat-two">🦇</span>
+              <span class="haunted-thumb-pumpkin">🎃</span>
+            </span>
+
+            <div class="game-card-body">
+              <span class="game-card-title">Haunted Street</span>
+              <span class="game-card-subtitle">Defend the street from Halloween creatures</span>
+            </div>
+          </a>
+
+
+        </div>
+      </section>
+    </main>
+    <script src="home-admin.js"></script>
+    <script src="freeze-screen.js?v=timer-1"></script>
+    <script src="input-device-guard.js"></script>
+    <script src="home-card-order-model.js?v=1"></script>
+    <script src="home-card-order.js?v=1"></script>
+</body>
+</html>
