@@ -3148,7 +3148,7 @@ function ensureDragonFlapSound() {
   const sound = new Audio('sounds/flap.mp3');
   sound.preload = 'auto';
   sound.loop = true;
-  sound.volume = 0.3;
+  sound.volume = 0.18;
   dragonGameState.flapSound = sound;
 }
 
@@ -3159,7 +3159,7 @@ function ensureGileadYellSound() {
 
   const sound = new Audio('sounds/yell.mp3');
   sound.preload = 'auto';
-  sound.volume = 0.72;
+  sound.volume = 0.4;
   dragonGameState.gileadYellSound = sound;
 }
 
@@ -3170,7 +3170,7 @@ function ensurePrincessScreamSound() {
 
   const sound = new Audio('sounds/girl-scream.mp3');
   sound.preload = 'auto';
-  sound.volume = 0.62;
+  sound.volume = 0.35;
   dragonGameState.princessScreamSound = sound;
 }
 
@@ -3182,7 +3182,7 @@ function ensureKnightGallopSound() {
   const sound = new Audio('sounds/gallop.mp3');
   sound.preload = 'auto';
   sound.loop = true;
-  sound.volume = 0.42;
+  sound.volume = 0.24;
   dragonGameState.knightGallopSound = sound;
 }
 
