@@ -156,37 +156,28 @@
     };
   }
 
-  function loadFireflyForestLevels() {
-    try {
-      const raw =
-        localStorage.getItem(
-          FIREFLY_SETTINGS_KEY
-        );
-
-      const parsed =
-        raw ? JSON.parse(raw) : {};
-
-      const saved =
-        Array.isArray(parsed.fireflyForestLevels)
-          ? parsed.fireflyForestLevels
-          : [];
-
-      return DEFAULT_FIREFLY_LEVELS.map(
-        (defaults, index) =>
-          normalizeFireflyLevel(
-            saved[index],
-            defaults
-          )
-      );
-    } catch {
-      return DEFAULT_FIREFLY_LEVELS.map(
-        (level) => ({ ...level })
-      );
-    }
+  // Teacher settings are shared by the classroom server, never taken from a student browser cache.
+  let FIREFLY_LEVELS = DEFAULT_FIREFLY_LEVELS.map(level=>({...level}));
+  let fireflySettingsReady=false,fireflySettingsEnabled=false,fireflySettingsRequest=null,fireflyStartPending=false;
+  function fireflyStartBlocked(){return document.hidden||document.body.classList.contains('student-screen-frozen')||Boolean(document.getElementById('trackpadNameOverlay')?.getClientRects().length);}
+  function readSharedFireflySettings(){
+    if(fireflySettingsRequest)return fireflySettingsRequest;
+    fireflyStartButton.disabled=true;
+    fireflySettingsRequest=(async()=>{let timeout;try{
+      const controller=new AbortController();timeout=setTimeout(()=>controller.abort(),7000);
+      const response=await fetch('/api/settings?confirmed=1',{cache:'no-store',credentials:'same-origin',signal:controller.signal});
+      if(!response.ok||response.redirected||!(response.headers.get('content-type')||'').includes('application/json'))throw Error('Classroom settings unavailable');
+      const data=await response.json(),levels=data.fireflyForestLevels??data.movingSoundSettings?.fireflyForestLevels;
+      if(!Array.isArray(levels)||levels.length!==DEFAULT_FIREFLY_LEVELS.length)throw Error('Restart the server to load Firefly Forest settings.');
+      FIREFLY_LEVELS=DEFAULT_FIREFLY_LEVELS.map((d,i)=>normalizeFireflyLevel(levels[i],d));fireflySettingsReady=true;fireflySettingsEnabled=data.fireflyForestGameActive!==false;
+      if(!fireflySettingsEnabled){fireflyStartButton.hidden=false;fireflyStartButton.textContent='Check again';fireflyStatus.textContent='Your teacher has turned off Firefly Forest.';}
+      return fireflySettingsEnabled;
+    }catch(error){if(!fireflySettingsReady){fireflyStartButton.hidden=false;fireflyStartButton.textContent='Check settings again';fireflyStatus.textContent=error.message==='Restart the server to load Firefly Forest settings.'?error.message:'We could not check your classroom. Click Check settings again.';return false;}
+      return fireflySettingsEnabled;
+    }finally{clearTimeout(timeout);fireflySettingsRequest=null;fireflyStartButton.disabled=false;}})();
+    return fireflySettingsRequest;
   }
-
-  const FIREFLY_LEVELS =
-    loadFireflyForestLevels();
+  async function startPracticeRound(){if(fireflyStartPending||fireflyGameRunning||fireflyStartBlocked())return;fireflyStartPending=true;try{if(!await readSharedFireflySettings()||fireflyStartBlocked())return;startConfirmedFireflyRound();}finally{fireflyStartPending=false;}}
 
   let currentLevelIndex = 0;
   let firefliesCollected = 0;
@@ -1169,7 +1160,7 @@
     startLevelTwoFireflyTimer(firefly);
   }
 
-  function startPracticeRound() {
+  function startConfirmedFireflyRound() {
     removeCurrentFirefly();
 
     fireflyGameRunning = true;
@@ -1291,7 +1282,10 @@
   );
 
   prepareCurrentFireflyLevel();
+  fireflyStartButton.disabled=true;
+  fireflyStatus.textContent='Checking classroom settings…';
+  readSharedFireflySettings().then(ok=>{if(ok&&!fireflyGameRunning)prepareCurrentFireflyLevel();});
 
   // TEACHER_SKIP_ADAPTER_V1
-  window.trackpadTeacherSkipAdapter = { advance() { if (currentLevelIndex >= FIREFLY_LEVELS.length - 1) return false; pauseFireflyGameplay(); fireflyLevelResult?.hide(); prepareNextFireflyLevel(); return true; } };
+  window.trackpadTeacherSkipAdapter = { advance() { if (!fireflySettingsReady || !fireflySettingsEnabled || currentLevelIndex >= FIREFLY_LEVELS.length - 1) return false; pauseFireflyGameplay(); fireflyLevelResult?.hide(); prepareNextFireflyLevel(); return true; } };
 })();

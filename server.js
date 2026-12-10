@@ -7,6 +7,45 @@ function normalizeTracingStudioDifficulty(value) {
 function normalizeLightTapStartingDifficulty(value) {
   return ['easy', 'medium', 'hard'].includes(value) ? value : 'easy';
 }
+const FIREFLY_FOREST_SHARED_DEFAULTS = [
+  {
+    goal: 5,
+    timeLimit: 35,
+    missesAllowed: 3,
+    targetSize: 92,
+    targetLifetimeSeconds: 0,
+    decoyCount: 0,
+  },
+  {
+    goal: 8,
+    timeLimit: 35,
+    missesAllowed: 3,
+    targetSize: 56,
+    targetLifetimeSeconds: 4,
+    decoyCount: 0,
+  },
+  {
+    goal: 8,
+    timeLimit: 30,
+    missesAllowed: 3,
+    targetSize: 68,
+    targetLifetimeSeconds: 0,
+    decoyCount: 0,
+  },
+  {
+    goal: 10,
+    timeLimit: 30,
+    missesAllowed: 3,
+    targetSize: 54,
+    targetLifetimeSeconds: 0,
+    decoyCount: 5,
+  },
+];
+function normalizeSharedFireflyForestLevels(value) {
+  const integer=(v,min,max,fallback)=>{const n=Number.parseInt(v,10);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback;};
+  return FIREFLY_FOREST_SHARED_DEFAULTS.map((d,i)=>{const s=Array.isArray(value)&&value[i]&&typeof value[i]==='object'?value[i]:{};const lifetime=Number(s.targetLifetimeSeconds);return {goal:integer(s.goal,1,100,d.goal),timeLimit:integer(s.timeLimit,10,300,d.timeLimit),missesAllowed:integer(s.missesAllowed,1,20,d.missesAllowed),targetSize:integer(s.targetSize,36,120,d.targetSize),targetLifetimeSeconds:Number.isFinite(lifetime)?Math.min(15,Math.max(0,lifetime)):d.targetLifetimeSeconds,decoyCount:integer(s.decoyCount,0,12,d.decoyCount)};});
+}
+
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -310,6 +349,7 @@ const DEFAULT_SETTINGS = {
   chickenLittleLevelSpeeds: [100, 100, 100, 100],
   chickenLittleLevelHits: [3, 3, 3, 3],
   fireflyForestGameActive: true,
+  fireflyForestLevels: normalizeSharedFireflyForestLevels(),
   followBirdGameActive: true,
   followBirdClickingEnabled: false,
   monsterLunchGameActive: true,
@@ -1055,6 +1095,7 @@ function loadSettings() {
         data.fireflyForestGameActive,
         DEFAULT_SETTINGS.fireflyForestGameActive
       ),
+      fireflyForestLevels: normalizeSharedFireflyForestLevels(data.fireflyForestLevels ?? data.movingSoundSettings?.fireflyForestLevels),
       followBirdGameActive: parseTaskEnabled(data.followBirdGameActive, DEFAULT_SETTINGS.followBirdGameActive),
       followBirdClickingEnabled: parseTaskEnabled(
         data.followBirdClickingEnabled,
@@ -1620,6 +1661,7 @@ function saveSettings(settings) {
         existing.fireflyForestGameActive,
       DEFAULT_SETTINGS.fireflyForestGameActive
     ),
+    fireflyForestLevels: normalizeSharedFireflyForestLevels(settings.fireflyForestLevels ?? settings.movingSoundSettings?.fireflyForestLevels ?? existing.fireflyForestLevels ?? existing.movingSoundSettings?.fireflyForestLevels),
     followBirdGameActive: parseTaskEnabled(settings.followBirdGameActive ?? existing.followBirdGameActive, DEFAULT_SETTINGS.followBirdGameActive),
     followBirdClickingEnabled: parseTaskEnabled(
       settings.followBirdClickingEnabled ??
@@ -2365,6 +2407,8 @@ const server = http.createServer(async (req, res) => {
               }
             : localSettings;
 
+        normalized.fireflyForestLevels = normalizeSharedFireflyForestLevels(remoteSettings?.fireflyForestLevels ?? remoteSettings?.movingSoundSettings?.fireflyForestLevels ?? localSettings.fireflyForestLevels);
+
         applyFreezeFeature(normalized.freezeScreenFeatureEnabled);
 
         /*
@@ -2490,6 +2534,7 @@ const server = http.createServer(async (req, res) => {
           saveSettings({
             ...currentPersistentSettings,
             ...parsed,
+            fireflyForestLevels: parsed.fireflyForestLevels ?? parsed.movingSoundSettings?.fireflyForestLevels ?? currentPersistentSettings.fireflyForestLevels ?? currentPersistentSettings.movingSoundSettings?.fireflyForestLevels,
             deerRunLevels: parsed.deerRunLevels ?? currentPersistentSettings.deerRunLevels ??
               parsed.movingSoundSettings?.deerRunLevels ?? currentPersistentSettings.movingSoundSettings?.deerRunLevels,
           });

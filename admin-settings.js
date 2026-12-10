@@ -3300,6 +3300,11 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
         data.fireflyForestGameActive,
         fireflyForestGameActive
       );
+      // Shared classroom settings take precedence over this browser's cached preview.
+      if (Array.isArray(data.fireflyForestLevels) || Array.isArray(data.movingSoundSettings?.fireflyForestLevels)) {
+        fireflyForestLevels = normalizeFireflyForestLevels(data.fireflyForestLevels ?? data.movingSoundSettings.fireflyForestLevels);
+        saveStoredFireflyForestLevels(fireflyForestLevels);
+      }
       chickenLittleLevels = normalizeChickenLittleLevels(
         Array.isArray(data.chickenLittleLevels)
           ? data.chickenLittleLevels
