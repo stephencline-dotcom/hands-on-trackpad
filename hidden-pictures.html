@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hidden Pictures - Trackpad Hand Trainer</title>
+  <link rel="stylesheet" href="freeze-screen.css" />
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b84d8; color: #ffffff;
+      display: flex; flex-direction: column; height: 100vh; overflow: hidden;
+    }
+    header {
+      background: #065a9e;
+      color: #fff; padding: 6px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2); z-index: 10;
+    }
+    .home-btn {
+      background: rgba(255,255,255,0.2); color: #fff; text-decoration: none;
+      padding: 4px 14px; border-radius: 18px; font-size: 1.45rem; line-height: 1.2;
+    }
+    .home-btn:hover { background: rgba(255,255,255,0.35); }
+    .header-center {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .header-badge {
+      background: rgba(0,0,0,0.25); padding: 4px 14px; border-radius: 16px;
+      font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 6px;
+    }
+    .header-actions {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hdr-btn {
+      background: rgba(255,255,255,0.22); color: #fff; border: 2px solid rgba(255,255,255,0.55);
+      border-radius: 16px; padding: 4px 12px; font-size: 1.3rem; line-height: 1.1; cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .hdr-btn:hover { background: rgba(255,255,255,0.38); transform: scale(1.06); }
+    .hdr-btn.active { background: #fde047; color: #1e293b; border-color: #facc15; }
+
+    /* Top Control Strip */
+    .control-bar {
+      background: #0870bd; border-bottom: 2px solid rgba(255,255,255,0.22); padding: 6px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; z-index: 9;
+    }
+    .diff-group {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .diff-btn {
+      border: 2px solid rgba(255,255,255,0.55); background: rgba(255,255,255,0.15); border-radius: 14px;
+      padding: 4px 11px; cursor: pointer; display: flex; align-items: center; gap: 5px;
+      font-size: 1.02rem; font-weight: 800; color: #ffffff;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .diff-btn:hover { transform: scale(1.05); background: rgba(255,255,255,0.28); }
+    .diff-btn.active { background: #fde047; border-color: #ffffff; color: #1e293b; }
+
+    .scene-pager {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .scene-arrow {
+      background: rgba(255,255,255,0.22); color: #fff; border: 2px solid rgba(255,255,255,0.5);
+      border-radius: 12px; padding: 3px 10px; font-size: 1.15rem; font-weight: 900; cursor: pointer;
+    }
+    .scene-arrow:hover { background: rgba(255,255,255,0.38); }
+    .scene-pills {
+      display: flex; align-items: center; gap: 5px;
+    }
+    .scene-pill {
+      border: 2px solid rgba(255,255,255,0.5); background: rgba(255,255,255,0.16); border-radius: 12px;
+      padding: 3px 8px; font-size: 1.3rem; cursor: pointer; position: relative;
+      transition: transform 0.1s;
+    }
+    .scene-pill:hover { transform: scale(1.08); }
+    .scene-pill.active { border-color: #fde047; background: #ffffff; transform: scale(1.1); }
+    .scene-pill.bw-badge::after {
+      content: "BW"; position: absolute; bottom: -4px; right: -4px;
+      background: #0f172a; color: #fff; font-size: 0.56rem; font-weight: 900;
+      padding: 1px 4px; border-radius: 6px;
+    }
+
+    /* Main Split Layout */
+    .workspace {
+      flex: 1; display: flex; overflow: hidden; position: relative;
+      background: #0b84d8; padding: 10px 14px; gap: 16px;
+    }
+    .scene-stage {
+      flex: 1.25; position: relative; display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    #sceneCanvas {
+      background: #fcfaf2;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      border: 4px solid #ffffff;
+      border-radius: 6px;
+      cursor: pointer; touch-action: none;
+      max-width: 100%; max-height: 100%;
+    }
+
+    /* Right Blue Clue Panel */
+    .clue-sidebar {
+      flex: 1; max-width: 470px; min-width: 310px;
+      display: flex; flex-direction: column; gap: 10px; padding: 4px 4px; overflow: hidden;
+    }
+    .clue-toggles {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .clue-check {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 1.15rem; font-weight: 800; cursor: pointer; color: #ffffff;
+    }
+    .clue-check input {
+      width: 20px; height: 20px; accent-color: #ffffff; cursor: pointer;
+    }
+    .clue-instructions {
+      font-size: 0.96rem; line-height: 1.35; color: #e0f2fe; font-weight: 600;
+    }
+    .clue-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 10px; align-content: start; overflow-y: auto; padding: 2px 4px 6px 2px;
+    }
+    .clue-item {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      cursor: pointer;
+    }
+    .clue-box {
+      width: 100%; aspect-ratio: 1 / 1; max-width: 82px;
+      background: #ffffff; border: 3px solid #065a9e; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; box-shadow: 0 3px 8px rgba(0,0,0,0.16);
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .clue-item:hover:not(.found) .clue-box {
+      transform: scale(1.06); border-color: #fde047;
+    }
+    .clue-item.hint-focus .clue-box {
+      border-color: #f59e0b; background: #fef3c7;
+      animation: pulseCard 0.8s infinite alternate;
+    }
+    .clue-item.found .clue-box {
+      background: #dcfce7; border-color: #22c55e; opacity: 0.72;
+    }
+    .clue-item.found .clue-box::after {
+      content: "\2705"; position: absolute; top: 2px; right: 3px; font-size: 1.05rem;
+    }
+    .clue-name {
+      font-size: 0.82rem; font-weight: 800; color: #ffffff; text-align: center;
+      line-height: 1.1; text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+    }
+    .clue-item.found .clue-name {
+      text-decoration: line-through; opacity: 0.75;
+    }
+    .clue-grid.hide-pictures .clue-box canvas { visibility: hidden; }
+    .clue-grid.hide-names .clue-name { visibility: hidden; }
+
+    @keyframes pulseCard {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    .pic-directions {
+      background: rgba(6, 90, 158, 0.75); border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 14px; padding: 6px 10px;
+      display: flex; align-items: center; justify-content: space-around;
+      font-size: 1.25rem;
+    }
+    .pic-dir-step {
+      display: flex; flex-direction: column; align-items: center; gap: 1px;
+    }
+    .pic-dir-step span:last-child {
+      font-size: 0.65rem; font-weight: 800; color: #bae6fd; text-transform: uppercase;
+    }
+
+    .win-overlay {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: flex; align-items: center; justify-content: center; z-index: 30;
+    }
+    .win-overlay[hidden] { display: none; }
+    .win-card {
+      background: #ffffff; border: 5px solid #22c55e; border-radius: 28px;
+      padding: 24px 32px; text-align: center; color: #0f172a;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .win-icons { font-size: 3.4rem; line-height: 1.1; }
+    .win-title { font-size: 1.85rem; font-weight: 900; color: #15803d; }
+    .win-next-btn {
+      background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff;
+      border: none; border-radius: 20px; padding: 12px 28px;
+      font-size: 1.45rem; font-weight: 900; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.35);
+    }
+    .win-next-btn:hover { transform: scale(1.06); }
+          /* Large 3x3 clue cards filling the clean sidebar */
+    #clueGrid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 12px !important;
+      padding: 10px !important;
+      max-height: none !important;
+      overflow: hidden !important;
+      align-content: center !important;
+      flex: 1 1 auto !important;
+    }
+    #clueGrid .clue-item {
+      padding: 8px 6px !important;
+      gap: 6px !important;
+      min-height: 0 !important;
+      border-radius: 14px !important;
+    }
+    #clueGrid .clue-box {
+      width: 96px !important;
+      height: 96px !important;
+      border-radius: 12px !important;
+    }
+    #clueGrid .clue-box canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+    #clueGrid .clue-name {
+      font-size: 0.95rem !important;
+      font-weight: 800 !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      max-width: 100% !important;
+    }
+      .clue-instructions,
+    .pic-directions {
+      display: none !important;
+    }
+    #clueGrid .clue-item {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 8px !important;
+    }
+    #clueGrid .clue-box {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin: 0 auto !important;
+      overflow: hidden !important;
+    }
+    #clueGrid .clue-box canvas {
+      display: block !important;
+      margin: auto !important;
+    }
+  </style>
+    <style id="clueGridFitFix">
+      #clueGrid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        align-content: center !important;
+        max-height: calc(100vh - 110px) !important;
+      }
+      #clueGrid .clue-card {
+        padding: 6px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+      #clueGrid .clue-card canvas {
+        width: 100% !important;
+        max-width: 98px !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1 !important;
+        background: #ffffff !important;
+        border-radius: 10px !important;
+      }
+      #clueGrid .clue-label {
+        margin-top: 4px !important;
+        font-size: 13px !important;
+        line-height: 1.15 !important;
+      }
+    </style>
+  </head>
+<body data-game-active-key="hiddenPicturesGameActive">
+  <header>
+    <a href="index.html" class="home-btn" aria-label="Home">&#127968;</a>
+    <div class="header-center">
+      <div class="header-badge" id="sceneTitleBadge">&#128269; &#128719; Cozy Attic Bedroom</div>
+      <div class="header-badge" id="progressBadge">FOUND 0 / 9</div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="hdr-btn" id="hintBtn" title="Show Visual Clue">&#128161; HINT</button>
+      <button type="button" class="hdr-btn" id="resetSceneBtn" title="Play Picture Again">&#128260;</button>
+    </div>
+  </header>
+
+  <div class="control-bar">
+    
+
+    <div class="scene-pager">
+      <button type="button" class="scene-arrow" id="prevSceneBtn" title="Previous Picture">&#9664;</button>
+      <div class="scene-pills" id="scenePills"></div>
+      <button type="button" class="scene-arrow" id="nextSceneBtn" title="Next Picture">&#9654;</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <main class="scene-stage" id="sceneStage">
+      <canvas id="sceneCanvas" width="760" height="680"></canvas>
+      <div class="win-overlay" id="winOverlay" hidden>
+        <div class="win-card">
+          <div class="win-icons">&#127881; &#128269; &#11088;</div>
+          <div class="win-title" id="winTitle">You Found All 8!</div>
+          <button type="button" class="win-next-btn" id="winNextBtn">&#9654;&#65039; Next Picture</button>
+        </div>
+      </div>
+    </main>
+
+    <aside class="clue-sidebar">
+      
+      
+      <div class="clue-grid" id="clueGrid"></div>
+      </aside>
+  </div>
+  <script>
+    const SCENES = [
+      {
+        id: "hayride", title: "Autumn Hayride", icon: "🚜", bw: false,
+        imgSrc: "images/hayride.webp", clueSheet: "images/hayride-clues.webp",
+        items: [
+          { type: "lantern",  x: 320, y: 400, size: 54, label: "Lantern" },
+          { type: "basket",   x: 500, y: 406, size: 58, label: "Picnic Basket" },
+          { type: "tractor",  x: 517, y: 492, size: 54, label: "Toy Tractor" },
+          { type: "beanie",   x: 586, y: 363, size: 50, label: "Beanie" },
+          { type: "corn",     x: 78,  y: 446, size: 50, label: "Corn" },
+          { type: "pie",      x: 491, y: 345, size: 48, label: "Pumpkin Pie" },
+          { type: "squirrel", x: 147, y: 428, size: 52, label: "Squirrel" },
+          { type: "dog",      x: 247, y: 534, size: 68, label: "Farm Dog" },
+          { type: "pumpkin",  x: 94,  y: 616, size: 64, label: "Pumpkin" }
+        ]
+      },
+      {
+        id: "beach", title: "Sunny Beach", icon: "🏖️", bw: false,
+        imgSrc: "images/beach.webp", clueSheet: "images/cozy-images.webp",
+        items: [
+          { type: "mug",        x: 94,  y: 590, size: 56, label: "Mug" },
+          { type: "bandage",    x: 96,  y: 458, size: 52, label: "Bandage" },
+          { type: "pencil",     x: 234, y: 358, size: 78, label: "Pencil" },
+          { type: "bow",        x: 186, y: 128, size: 62, label: "Bow" },
+          { type: "balloon",    x: 391, y: 204, size: 66, label: "Balloon" },
+          { type: "toothbrush", x: 444, y: 458, size: 52, label: "Toothbrush" },
+          { type: "umbrella",   x: 393, y: 396, size: 52, label: "Umbrella" },
+          { type: "comb",       x: 514, y: 510, size: 54, label: "Comb" },
+          { type: "fish",       x: 684, y: 596, size: 54, label: "Fish" }
+        ]
+      },
+      {
+        id: "fall", title: "Autumn Day", icon: "🍂", bw: false,
+        imgSrc: "images/fall-day.webp", clueSheet: "images/fall-clues.webp",
+        items: [
+          { type: "kite",        x: 214, y: 302, size: 72, label: "Kite" },
+          { type: "pumpkin",     x: 270, y: 408, size: 68, label: "Pumpkin" },
+          { type: "apple",       x: 226, y: 474, size: 48, label: "Apple" },
+          { type: "acorn",       x: 146, y: 286, size: 46, label: "Acorn" },
+          { type: "scarf",       x: 358, y: 344, size: 58, label: "Scarf" },
+          { type: "boots",       x: 530, y: 600, size: 54, label: "Boots" },
+          { type: "mushroom",    x: 112, y: 414, size: 54, label: "Mushroom" },
+          { type: "wateringcan", x: 686, y: 606, size: 58, label: "Watering Can" },
+          { type: "bird",        x: 682, y: 250, size: 52, label: "Bird" }
+        ]
+      },
+      {
+        id: "bedroom", title: "Cozy Attic Bedroom", icon: "🛌", bw: false,
+        imgSrc: "images/bedroom-puzzle.webp", clueSheet: "images/cozy-images.webp",
+        items: [
+          { type: "balloon",    x: 43,  y: 94,  size: 54, label: "Balloon" },
+          { type: "umbrella",   x: 372, y: 276, size: 52, label: "Umbrella" },
+          { type: "comb",       x: 314, y: 378, size: 52, label: "Comb" },
+          { type: "pencil",     x: 274, y: 418, size: 60, label: "Pencil" },
+          { type: "mug",        x: 220, y: 474, size: 46, label: "Mug" },
+          { type: "bandage",    x: 198, y: 536, size: 48, label: "Bandage" },
+          { type: "toothbrush", x: 338, y: 284, size: 52, label: "Toothbrush" },
+          { type: "bow",        x: 527, y: 554, size: 52, label: "Bow" },
+          { type: "fish",       x: 470, y: 290, size: 48, label: "Fish" }
+        ]
+      }
+    ];
+
+    const ALL_CROPS = {
+      hayride: {
+        lantern:   [0.03, 0.03, 0.30, 0.30],
+        basket:    [0.35, 0.03, 0.30, 0.30],
+        tractor:   [0.67, 0.03, 0.30, 0.30],
+        beanie:    [0.03, 0.35, 0.30, 0.30],
+        corn:      [0.35, 0.35, 0.30, 0.30],
+        pie:       [0.67, 0.35, 0.30, 0.30],
+        squirrel:  [0.03, 0.67, 0.30, 0.30],
+        dog:       [0.35, 0.67, 0.30, 0.30],
+        pumpkin:   [0.67, 0.67, 0.30, 0.30]
+      },
+      beach: {
+        mug:        [0.040, 0.015, 0.285, 0.275],
+        toothbrush: [0.357, 0.015, 0.285, 0.275],
+        bow:        [0.673, 0.015, 0.285, 0.275],
+        pencil:     [0.040, 0.345, 0.285, 0.275],
+        balloon:    [0.357, 0.345, 0.285, 0.275],
+        bandage:    [0.673, 0.345, 0.285, 0.275],
+        comb:       [0.040, 0.705, 0.285, 0.245],
+        umbrella:   [0.357, 0.705, 0.285, 0.245],
+        fish:       [0.673, 0.705, 0.285, 0.245]
+      },
+      fall: {
+        kite:        [0.03, 0.03, 0.30, 0.30],
+        pumpkin:     [0.35, 0.03, 0.30, 0.30],
+        apple:       [0.67, 0.03, 0.30, 0.30],
+        acorn:       [0.03, 0.35, 0.30, 0.30],
+        scarf:       [0.35, 0.35, 0.30, 0.30],
+        boots:       [0.67, 0.35, 0.30, 0.30],
+        mushroom:    [0.03, 0.67, 0.30, 0.30],
+        wateringcan: [0.35, 0.67, 0.30, 0.30],
+        bird:        [0.67, 0.67, 0.30, 0.30]
+      },
+      bedroom: {
+        mug:        [0.040, 0.015, 0.285, 0.275],
+        toothbrush: [0.357, 0.015, 0.285, 0.275],
+        bow:        [0.673, 0.015, 0.285, 0.275],
+        pencil:     [0.040, 0.345, 0.285, 0.275],
+        balloon:    [0.357, 0.345, 0.285, 0.275],
+        bandage:    [0.673, 0.345, 0.285, 0.275],
+        comb:       [0.040, 0.705, 0.285, 0.245],
+        umbrella:   [0.357, 0.705, 0.285, 0.245],
+        fish:       [0.673, 0.705, 0.285, 0.245]
+      }
+    };
+
+    const adminConfig = {
+      hintsEnabled: localStorage.getItem("hiddenPicturesHintsEnabled") !== "false",
+      soundEnabled: localStorage.getItem("hiddenPicturesSoundEnabled") !== "false"
+    };
+
+    let currentSceneIdx = 0;
+    let currentItems = [];
+    let activeHintObj = null;
+    let hintPulseUntil = 0;
+    let sparkleBursts = [];
+    let wrongTapEffect = null;
+
+    const canvas = document.getElementById("sceneCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let audioCtx = null;
+    function playTone(kind) {
+      if (!adminConfig.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (kind === "found") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.29);
+        } else if (kind === "win") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = "triangle";
+            o.frequency.setValueAtTime(freq, now + i * 0.1);
+            g.gain.setValueAtTime(0.16, now + i * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.35);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(now + i * 0.1); o.stop(now + i * 0.1 + 0.36);
+          });
+        } else if (kind === "hint") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now); osc.stop(now + 0.15);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(165, now);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now); osc.stop(now + 0.13);
+        }
+      } catch {}
+    }
+
+    const imageCache = {};
+    function getCachedImage(src, onLoad) {
+      if (!src) return null;
+      if (imageCache[src]) return imageCache[src];
+      const img = new Image();
+      img.onload = () => { if (onLoad) onLoad(); };
+      img.src = src;
+      imageCache[src] = img;
+      return img;
+    }
+
+    const cleanCardCache = {};
+    function getTrimmedWhiteCard(sheet, key, sx, sy, sw, sh) {
+      if (cleanCardCache[key]) return cleanCardCache[key];
+      const tmp = document.createElement("canvas");
+      tmp.width = Math.max(1, Math.round(sw));
+      tmp.height = Math.max(1, Math.round(sh));
+      const tctx = tmp.getContext("2d");
+      tctx.drawImage(sheet, sx, sy, sw, sh, 0, 0, tmp.width, tmp.height);
+      const data = tctx.getImageData(0, 0, tmp.width, tmp.height).data;
+
+      // 1. Find the white card rectangle
+      let wMinX = tmp.width, wMinY = tmp.height, wMaxX = -1, wMaxY = -1;
+      for (let y = 0; y < tmp.height; y++) {
+        for (let x = 0; x < tmp.width; x++) {
+          const i = (y * tmp.width + x) * 4;
+          if (data[i] > 235 && data[i + 1] > 235 && data[i + 2] > 235) {
+            if (x < wMinX) wMinX = x;
+            if (x > wMaxX) wMaxX = x;
+            if (y < wMinY) wMinY = y;
+            if (y > wMaxY) wMaxY = y;
+          }
+        }
+      }
+
+      // 2. Inside that white card, find the exact tight bounds of the colored object illustration
+      if (wMaxX - wMinX > 20 && wMaxY - wMinY > 20) {
+        const inset = 6;
+        let oMinX = wMaxX, oMinY = wMaxY, oMaxX = wMinX, oMaxY = wMinY;
+        let foundArt = false;
+        for (let y = wMinY + inset; y <= wMaxY - inset; y++) {
+          for (let x = wMinX + inset; x <= wMaxX - inset; x++) {
+            const i = (y * tmp.width + x) * 4;
+            if (data[i] < 240 || data[i + 1] < 240 || data[i + 2] < 240) {
+              foundArt = true;
+              if (x < oMinX) oMinX = x;
+              if (x > oMaxX) oMaxX = x;
+              if (y < oMinY) oMinY = y;
+              if (y > oMaxY) oMaxY = y;
+            }
+          }
+        }
+        if (foundArt && (oMaxX - oMinX > 8) && (oMaxY - oMinY > 8)) {
+          const cw = oMaxX - oMinX + 1;
+          const ch = oMaxY - oMinY + 1;
+          const out = document.createElement("canvas");
+          out.width = cw;
+          out.height = ch;
+          out.getContext("2d").drawImage(tmp, oMinX, oMinY, cw, ch, 0, 0, cw, ch);
+          cleanCardCache[key] = out;
+          return out;
+        }
+      }
+      cleanCardCache[key] = tmp;
+      return tmp;
+    }
+
+    function makeClueBoxCanvas(item, scene) {
+      const box = document.createElement("canvas");
+      box.width = 160;
+      box.height = 160;
+      const bctx = box.getContext("2d");
+      const sheet = scene.clueSheet ? getCachedImage(scene.clueSheet, renderClueGrid) : null;
+      const crop = ALL_CROPS[scene.id]?.[item.type];
+
+      if (sheet && sheet.complete && sheet.naturalWidth > 0 && crop) {
+        const [rx, ry, rw, rh] = crop;
+        const sx = rx * sheet.naturalWidth;
+        const sy = ry * sheet.naturalHeight;
+        const sw = rw * sheet.naturalWidth;
+        const sh = rh * sheet.naturalHeight;
+        const card = getTrimmedWhiteCard(sheet, `${scene.id}_${item.type}`, sx, sy, sw, sh);
+        const pad = 18;
+        const maxSide = 160 - pad * 2;
+        const scale = Math.min(maxSide / card.width, maxSide / card.height);
+        const dw = card.width * scale;
+        const dh = card.height * scale;
+        bctx.drawImage(card, 0, 0, card.width, card.height, (160 - dw) / 2, (160 - dh) / 2, dw, dh);
+      } else {
+        const bg = getCachedImage(scene.imgSrc, renderClueGrid);
+        if (bg && bg.complete && bg.naturalWidth > 0) {
+          const scaleX = bg.naturalWidth / canvas.width;
+          const scaleY = bg.naturalHeight / canvas.height;
+          const half = Math.max(44, item.size * 0.95);
+          const sw = half * 2 * scaleX;
+          const sh = half * 2 * scaleY;
+          const sx = Math.max(0, Math.min(bg.naturalWidth - sw, item.x * scaleX - sw / 2));
+          const sy = Math.max(0, Math.min(bg.naturalHeight - sh, item.y * scaleY - sh / 2));
+          bctx.drawImage(bg, sx, sy, sw, sh, 0, 0, 160, 160);
+        }
+      }
+      return box;
+    }
+
+    function renderClueGrid() {
+      const grid = document.getElementById("clueGrid");
+      if (!grid) return;
+      const scene = SCENES[currentSceneIdx];
+      const showNames = document.getElementById("toggleNamesChk")?.checked ?? true;
+      grid.innerHTML = "";
+      currentItems.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "clue-card" + (item.found ? " found" : "") + (activeHintObj === item.id ? " hinting" : "");
+        card.appendChild(makeClueBoxCanvas(item, scene));
+        if (showNames) {
+          const lbl = document.createElement("div");
+          lbl.className = "clue-label";
+          lbl.textContent = item.label;
+          card.appendChild(lbl);
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    function updateHeaderBadges() {
+      const scene = SCENES[currentSceneIdx];
+      const titleEl = document.getElementById("sceneTitleBadge");
+      const countEl = document.getElementById("foundCountBadge");
+      if (titleEl) titleEl.textContent = `${scene.icon} ${scene.title}`;
+      if (countEl) {
+        const found = currentItems.filter(it => it.found).length;
+        countEl.textContent = `FOUND ${found} / ${currentItems.length}`;
+      }
+    }
+
+    function buildSceneItems() {
+      const scene = SCENES[currentSceneIdx];
+      activeHintObj = null;
+      hintPulseUntil = 0;
+      sparkleBursts = [];
+      wrongTapEffect = null;
+      const winOverlay = document.getElementById("winOverlay");
+      if (winOverlay) winOverlay.hidden = true;
+
+      getCachedImage(scene.imgSrc);
+      getCachedImage(scene.clueSheet, renderClueGrid);
+
+      currentItems = scene.items.map((raw, idx) => ({
+        ...raw,
+        id: `${scene.id}_${idx}_${raw.type}`,
+        found: false
+      }));
+
+      document.querySelectorAll(".scene-pill").forEach((pill, idx) => {
+        pill.classList.toggle("active", idx === currentSceneIdx);
+      });
+
+      updateHeaderBadges();
+      renderClueGrid();
+    }
+
+    function renderFrame(now) {
+      const scene = SCENES[currentSceneIdx];
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const bg = getCachedImage(scene.imgSrc);
+      if (bg && bg.complete && bg.naturalWidth > 0) {
+        ctx.drawImage(bg, 0, 0, canvas.width, canvas.height);
+      } else {
+        ctx.fillStyle = "#fef3c7";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
+      currentItems.forEach(item => {
+        if (item.found) {
+          ctx.save();
+          ctx.strokeStyle = "#22c55e";
+          ctx.lineWidth = 5;
+          ctx.shadowColor = "rgba(34,197,94,0.55)";
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(item.x, item.y, Math.max(26, item.size * 0.56), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        } else if (activeHintObj === item.id && now < hintPulseUntil) {
+          const pulse = 1 + 0.18 * Math.sin(now / 110);
+          ctx.save();
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.arc(item.x, item.y, Math.max(30, item.size * 0.62) * pulse, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+      });
+
+      sparkleBursts = sparkleBursts.filter(p => p.life > 0);
+      sparkleBursts.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.035;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      if (wrongTapEffect && now < wrongTapEffect.until) {
+        const t = 1 - (wrongTapEffect.until - now) / 360;
+        ctx.save();
+        ctx.strokeStyle = `rgba(239,68,68,${1 - t})`;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(wrongTapEffect.x, wrongTapEffect.y, 12 + t * 24, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(renderFrame);
+    }
+
+    canvas.addEventListener("pointerdown", e => {
+      if (e.shiftKey) {
+        const r = canvas.getBoundingClientRect();
+        console.log(`x: ${Math.round((e.clientX - r.left) * (canvas.width / r.width))}, y: ${Math.round((e.clientY - r.top) * (canvas.height / r.height))}`);
+        return;
+      }
+      if (e.button !== 0) return;
+      const rect = canvas.getBoundingClientRect();
+      const cx = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const cy = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+      let hitItem = null;
+      let bestDist = Infinity;
+      currentItems.forEach(item => {
+        if (item.found) return;
+        const d = Math.hypot(cx - item.x, cy - item.y);
+        const hitRadius = Math.max(30, item.size * 0.72);
+        if (d <= hitRadius && d < bestDist) {
+          bestDist = d;
+          hitItem = item;
+        }
+      });
+
+      if (hitItem) {
+        hitItem.found = true;
+        if (activeHintObj === hitItem.id) activeHintObj = null;
+        playTone("found");
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2;
+          const spd = 1.8 + Math.random() * 2.5;
+          sparkleBursts.push({
+            x: hitItem.x, y: hitItem.y,
+            vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+            life: 1, color: ["#22c55e", "#facc15", "#38bdf8", "#f472b6"][i % 4]
+          });
+        }
+        renderClueGrid();
+        updateHeaderBadges();
+
+        if (currentItems.every(it => it.found)) {
+          setTimeout(() => {
+            playTone("win");
+            const winTitle = document.getElementById("winTitle");
+            const winOverlay = document.getElementById("winOverlay");
+            if (winTitle) winTitle.textContent = `You Found All ${currentItems.length}!`;
+            if (winOverlay) winOverlay.hidden = false;
+          }, 320);
+        }
+      } else {
+        wrongTapEffect = { x: cx, y: cy, until: performance.now() + 360 };
+        playTone("miss");
+      }
+    });
+
+    const sceneStrip = document.getElementById("sceneStrip");
+    if (sceneStrip) {
+      sceneStrip.innerHTML = "";
+      SCENES.forEach((sc, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "scene-pill" + (idx === 0 ? " active" : "");
+        btn.textContent = `${sc.icon} ${sc.title}`;
+        btn.addEventListener("click", () => {
+          currentSceneIdx = idx;
+          buildSceneItems();
+          playTone("hint");
+        });
+        sceneStrip.appendChild(btn);
+      });
+    }
+
+    document.getElementById("toggleNamesChk")?.addEventListener("change", renderClueGrid);
+
+    document.getElementById("prevSceneBtn")?.addEventListener("click", () => {
+      currentSceneIdx = (currentSceneIdx - 1 + SCENES.length) % SCENES.length;
+      buildSceneItems();
+      playTone("hint");
+    });
+    document.getElementById("nextSceneBtn")?.addEventListener("click", () => {
+      currentSceneIdx = (currentSceneIdx + 1) % SCENES.length;
+      buildSceneItems();
+      playTone("hint");
+    });
+    document.getElementById("winNextBtn")?.addEventListener("click", () => {
+      currentSceneIdx = (currentSceneIdx + 1) % SCENES.length;
+      buildSceneItems();
+    });
+    document.getElementById("resetSceneBtn")?.addEventListener("click", () => {
+      buildSceneItems();
+      playTone("hint");
+    });
+    document.getElementById("hintBtn")?.addEventListener("click", () => {
+      if (!adminConfig.hintsEnabled) return;
+      const next = currentItems.find(it => !it.found);
+      if (!next) return;
+      activeHintObj = next.id;
+      hintPulseUntil = performance.now() + 3800;
+      renderClueGrid();
+      playTone("hint");
+    });
+
+    async function loadHiddenPictureSettings() {
+      try {
+        const res = await fetch("/api/settings", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.hiddenPicturesHintsEnabled === "boolean") {
+          adminConfig.hintsEnabled = data.hiddenPicturesHintsEnabled;
+          localStorage.setItem("hiddenPicturesHintsEnabled", String(adminConfig.hintsEnabled));
+        }
+        if (typeof data.hiddenPicturesSoundEnabled === "boolean") {
+          adminConfig.soundEnabled = data.hiddenPicturesSoundEnabled;
+          localStorage.setItem("hiddenPicturesSoundEnabled", String(adminConfig.soundEnabled));
+        }
+        const hintBtn = document.getElementById("hintBtn");
+        if (hintBtn) hintBtn.style.display = adminConfig.hintsEnabled ? "" : "none";
+      } catch {}
+    }
+
+    buildSceneItems();
+    loadHiddenPictureSettings();
+    requestAnimationFrame(renderFrame);
+  </script>
+  <script src="game-access.js"></script>
+  <script src="freeze-screen.js"></script>
+  <script src="student-home-setting.js"></script>
+  <script src="input-device-guard.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
