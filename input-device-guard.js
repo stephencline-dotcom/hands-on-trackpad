@@ -189,6 +189,7 @@
   }
 
   function blockTouchPointer(event) {
+    if (document.body?.dataset.allowTouch === 'true' && /\/games\/letter-tile-board\//.test(location.pathname)) return;
     if (event.pointerType !== 'touch') {
       return;
     }
@@ -200,6 +201,7 @@
   }
 
   function blockTouchEvent(event) {
+    if (document.body?.dataset.allowTouch === 'true' && /\/games\/letter-tile-board\//.test(location.pathname)) return;
     event.preventDefault();
     event.stopPropagation();
     event.stopImmediatePropagation();

@@ -54,6 +54,12 @@ const blackHoleGameActiveToggle = document.getElementById("blackHoleGameActive")
 const inOrbitGameActiveToggle = document.getElementById("inOrbitGameActive");
 const colorPumpGameActiveToggle = document.getElementById("colorPumpGameActive");
 const goldenDotGameActiveToggle = document.getElementById("goldenDotGameActive");
+const hiddenPicturesGameActiveToggle = document.getElementById("hiddenPicturesGameActive");
+const hiddenPicturesDefaultDifficultySelect = document.getElementById("hiddenPicturesDefaultDifficulty");
+const hiddenPicturesAllowDifficultySwitchToggle = document.getElementById("hiddenPicturesAllowDifficultySwitch");
+const hiddenPicturesHintsEnabledToggle = document.getElementById("hiddenPicturesHintsEnabled");
+const hiddenPicturesVoicePromptsToggle = document.getElementById("hiddenPicturesVoicePrompts");
+const hiddenPicturesSoundEnabledToggle = document.getElementById("hiddenPicturesSoundEnabled");
 const zigZagGameActiveToggle = document.getElementById("zigZagGameActive");
 const senseBuilderGameActiveToggle = document.getElementById("senseBuilderGameActive");
 const senseBuilderRequireClickAndDragToggle = document.getElementById("senseBuilderRequireClickAndDrag");
@@ -4815,6 +4821,7 @@ async function saveTask1Settings() {
         ...window.WormDigSettings.snapshot(),
         ...window.PenguinDropSettings.snapshot(),
         ...window.CookieStudioSettings.snapshot(),
+        ...window.LetterTileSettings.snapshot(),
         ...window.MelonHeistSettings.snapshot(),
         ...window.ThreeLittlePigsSettings.snapshot(),
         ...window.SheepRoundupSettings.snapshot(),
@@ -5111,6 +5118,11 @@ const allToggles = [
   inOrbitGameActiveToggle,
   colorPumpGameActiveToggle,
   goldenDotGameActiveToggle,
+  hiddenPicturesGameActiveToggle,
+  hiddenPicturesAllowDifficultySwitchToggle,
+  hiddenPicturesHintsEnabledToggle,
+  hiddenPicturesVoicePromptsToggle,
+  hiddenPicturesSoundEnabledToggle,
   studentHomeButtonEnabledToggle,
   balloonMazeShowTopScoresToggle,
   balloonMazeShowScoreNamesToggle,
