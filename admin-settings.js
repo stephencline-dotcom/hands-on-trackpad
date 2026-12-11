@@ -4814,6 +4814,7 @@ async function saveTask1Settings() {
           getMovingSoundSettingsSnapshot(),
         ...window.RiverTrailSettings.snapshot(),
         ...window.FarmyardHelpersSettings.snapshot(),
+        ...(window.HiddenPicturesSettings ? window.HiddenPicturesSettings.snapshot() : {}),
         ...window.HarvestHeroesSettings.snapshot(),
         ...window.PumpkinStudioSettings.snapshot(),
         ...window.TurkeyStudioSettings.snapshot(),
@@ -5540,3 +5541,5 @@ for(const n of [1,2,3,4]){
     finally{button.disabled=false;}
   });
 })();
+
+
