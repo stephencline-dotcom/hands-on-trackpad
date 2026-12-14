@@ -32,7 +32,7 @@
  let refreshBusy=false;
  async function refresh(){if(refreshBusy)return;refreshBusy=true;try{const [s,t]=await Promise.allSettled([readBackground('/api/settings'),readBackground('/api/teacher-session')]);if(t.status==='fulfilled'){const response=t.value,type=response.headers.get('content-type')||'';if(!response.redirected&&type.toLowerCase().includes('application/json')){const result=await response.json();if(response.ok&&result?.authenticated===true)teacher=true;else if(response.status===401&&result?.authenticated===false)teacher=false;}}if(s.status==='fulfilled'&&s.value.ok)configure(await s.value.json());else syncButton();}catch{syncButton();}finally{refreshBusy=false;}}
 
- window.trackpadStudentProfile=Object.freeze({getName,getStudentId,edit,configure,refresh});
+ window.trackpadStudentProfile=Object.freeze({getName,getStudentId,canReportPresence:()=>enabled&&teacher===false,edit,configure,refresh});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
  window.addEventListener('storage',event=>{if(event.key===KEY)syncButton();});
  refresh();

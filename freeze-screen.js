@@ -4,7 +4,7 @@ const SETTINGS='/api/settings',STATE='/api/classroom-state',TIMER='/api/freeze-t
 const TEACHER='handsOnTrackpadTeacherSession',FEATURE='freezeScreenFeatureEnabled',ARMED='freezeScreenArmed',DURATION='handsOnTrackpadFreezeTimerSeconds';
 const scriptURL=document.currentScript?.src||new URL('/freeze-screen.js',location.href).href,homeURL=new URL('index.html',scriptURL).href;
 const parse=(v,f=false)=>v===undefined||v===null?f:v===true||v==='true';
-let teacher=false,locked=false,armedAt=0,shared={freezeScreenFeatureEnabled:false,freezeScreenArmed:false,freezeScreenImmediate:false,freezeTimerEndsAt:null};
+let teacher=false,locked=false,studentScreenLocked=false,armedAt=0,shared={freezeScreenFeatureEnabled:false,freezeScreenArmed:false,freezeScreenImmediate:false,freezeTimerEndsAt:null};
 let epoch=null,revision=-1,issued=0,applied=0,remainingAt=0,timerSupported=false,inFlight=false,busy=false,stopped=false,pollHandle=null,drawHandle=null,heartbeatHandle=null,ui=null,errorText='';
 function teacherSession(){return sessionStorage.getItem(TEACHER)==='true';}
 function element(tag,id,text){const e=document.createElement(tag);if(id)e.id=id;if(text!==undefined)e.textContent=text;return e;}
@@ -16,12 +16,15 @@ function applyShared(data,id){
  const nextEpoch=data.freezeStateEpoch||'legacy',nextRevision=Number(data.freezeStateRevision)||0;
  if(epoch===nextEpoch&&nextRevision<revision)return;
  applied=id;epoch=nextEpoch;revision=nextRevision;
+ if(typeof data.studentScreenLocked==='boolean')studentScreenLocked=data.studentScreenLocked;
+ window.trackpadStudentScreens?.accept(data);
  const wasArmed=shared.freezeScreenArmed;
  shared={freezeScreenFeatureEnabled:parse(data.freezeScreenFeatureEnabled),freezeScreenArmed:parse(data.freezeScreenArmed),freezeScreenImmediate:parse(data.freezeScreenImmediate),freezeTimerEndsAt:Number.isFinite(data.freezeTimerEndsAt)?data.freezeTimerEndsAt:null};
  timerSupported=Object.prototype.hasOwnProperty.call(data,'freezeTimerEndsAt');
  remainingAt=shared.freezeTimerEndsAt===null?0:performance.now()+Math.max(0,shared.freezeTimerEndsAt-(Number(data.serverNow)||Date.now()));
  localStorage.setItem(FEATURE,String(shared.freezeScreenFeatureEnabled));
- if(teacher){sessionStorage.setItem(ARMED,String(shared.freezeScreenArmed));unlock();}
+ if(teacher){studentScreenLocked=false;sessionStorage.setItem(ARMED,String(shared.freezeScreenArmed));unlock();}
+ else if(studentScreenLocked)lock();
  else if(!shared.freezeScreenFeatureEnabled||!shared.freezeScreenArmed)unlock();
  else if(shared.freezeScreenImmediate)lock();
  else if(!wasArmed)armedAt=performance.now();
@@ -32,7 +35,7 @@ function blockInput(e){
  if(!locked&&shared.freezeScreenFeatureEnabled&&shared.freezeScreenArmed&&e.pointerType!=='touch'&&performance.now()-armedAt>=650&&(e.type==='pointermove'||e.type==='pointerdown'))lock();
  if(locked){e.preventDefault();e.stopImmediatePropagation();}
 }
-async function read(url){const id=++issued,controller=new AbortController(),timeout=window.setTimeout(()=>controller.abort(),7000);try{const response=await fetch(url,{cache:'no-store',signal:controller.signal});if(!response.ok||response.redirected)throw Error('Could not read Freeze controls.');const data=await response.json();if(typeof data?.freezeScreenFeatureEnabled!=='boolean'||typeof data?.freezeScreenArmed!=='boolean')throw Error('Unconfirmed classroom state.');applyShared(data,id);return data;}finally{window.clearTimeout(timeout);}}
+async function read(url){const id=++issued,controller=new AbortController(),timeout=window.setTimeout(()=>controller.abort(),7000);try{const link=url===STATE?window.trackpadStudentScreens?.request(teacher):null;const response=await fetch(link?.url||url,{cache:'no-store',...(link?.options||{}),signal:controller.signal});if(!response.ok||response.redirected)throw Error('Could not read Freeze controls.');const data=await response.json();if(typeof data?.freezeScreenFeatureEnabled!=='boolean'||typeof data?.freezeScreenArmed!=='boolean')throw Error('Unconfirmed classroom state.');applyShared(data,id);return data;}finally{window.clearTimeout(timeout);}}
 async function poll(){if(stopped||inFlight||busy||document.hidden)return;inFlight=true;try{await read(STATE);}catch{/* Keep the last confirmed classroom state while offline. */}finally{inFlight=false;}}
 async function change(url,body){
  if(busy||stopped||!teacher)return false;
@@ -43,6 +46,7 @@ async function change(url,body){
 }
 function timeText(){const seconds=Math.max(0,Math.ceil((remainingAt-performance.now())/1000));return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');}
 function render(){
+ window.trackpadStudentScreens?.auth(teacher,authHealthy);
  if(!ui)return;
  const enabled=shared.freezeScreenFeatureEnabled&&authHealthy,armed=shared.freezeScreenArmed,running=shared.freezeTimerEndsAt!==null;
  ui.freeze.disabled=busy||!enabled;ui.freeze.classList.toggle('is-armed',armed);ui.freeze.classList.toggle('is-off',!armed);ui.freeze.setAttribute('aria-pressed',String(armed));ui.freeze.setAttribute('aria-label',armed?'Release class':'Arm Freeze Screen');ui.freeze.title=armed?'Release class':'Arm Freeze Screen';
@@ -106,6 +110,7 @@ function installStudentProtection(){
 }
 
 function removeTeacherControls(){
+ window.trackpadStudentScreens?.auth(false,false);
  for(const id of [
   'teacherFreezeButton',
   'teacherFreezeTimerButton',

@@ -53,6 +53,7 @@ const { normalize: normalizeHomeCardOrder } = require("./home-card-order-model.j
 const { normalize: normalizeRiverVisitorLevels, normalizeCamp: normalizeRiverCampChance } = require("./games/river-trail/visitor-settings.js");
 const { createClient } = require("@supabase/supabase-js");
 const { createTeacherSessionStore } = require("./teacher-session-store.js");
+const { createStudentScreenStore } = require("./student-screen-store.js");
 
 const PORT = Number.parseInt(process.env.PORT || "8000", 10);
 const HOST = process.env.HOST || "0.0.0.0";
@@ -104,6 +105,7 @@ const TEACHER_LEASE_MS = 30000;
 const TEACHER_LOGIN_MS = 8 * 60 * 60 * 1000;
 const TEACHER_COOKIE = "trackpad_teacher";
 const teacherSessions = new Map();
+const studentScreenStore = createStudentScreenStore({ getTeacherSession: token => teacherSessions.get(token) });
 const teacherSessionStore = supabase
   ? createTeacherSessionStore({ supabase })
   : null;
@@ -167,6 +169,7 @@ function clearTeacherCookie(res) {
   res.setHeader("Set-Cookie", `${TEACHER_COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`);
 }
 function checkTeacherLease() {
+  studentScreenStore.prune();
   if (freezeOwner) {
     const session = teacherSessions.get(freezeOwner);
     if (!session || Date.now() > session.expiresAt || Date.now() > Math.max(session.freezeLeaseAt, timerOwnerGraceUntil)) {
@@ -2094,7 +2097,10 @@ function serveFile(reqPath, res) {
       // controls created later by result dialogs. Stored HTML stays untouched.
       fs.readFile(filePath, "utf8", (readErr, html) => {
         if (readErr) { res.writeHead(500); res.end("Could not load page"); return; }
-        const script = '<script src="/student-home-setting.js?v=background-read1" defer></script><script src="/score-reset-control.js?v=background-read1" defer></script><script src="/classroom-scores.js?v=basket-fall9" defer></script><script src="/student-profile.js?v=background-read1" defer></script>';
+        html=html.replace(/(<script\b[^>]*\bsrc=["'])([^"']*freeze-screen\.js)(?:\?[^"']*)?(["'][^>]*>)/gi,'$1$2?v=student-screens1$3');
+        const missingFreeze=/<script\b[^>]*\bsrc=["'][^"']*freeze-screen\.js(?:\?[^"']*)?["']/i.test(html)?'':'<link rel="stylesheet" href="/freeze-screen.css?v=student-screens1"><script src="/freeze-screen.js?v=student-screens1" defer></script>';
+        const screenLink='<script src="/student-screen-controls.js?v=1" defer></script>'+missingFreeze;
+        const script = '<script src="/student-home-setting.js?v=background-read1" defer></script><script src="/score-reset-control.js?v=background-read1" defer></script><script src="/classroom-scores.js?v=basket-fall9" defer></script><script src="/student-profile.js?v=student-screens1" defer></script>'+screenLink;
         const page = /<\/head\s*>/i.test(html)
           ? html.replace(/<\/head\s*>/i, script + "</head>")
           : html + script;
@@ -2320,6 +2326,7 @@ const server = http.createServer(async (req, res) => {
           return;
         }
         teacherSessions.delete(token);
+        studentScreenStore.releaseOwner(token);
         if (freezeOwner === token) {
           freezeOwner = null;
           setLiveFreeze(false);
@@ -2362,28 +2369,37 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (
-    requestUrl.pathname ===
-    "/api/classroom-state"
-  ) {
-    if (req.method !== "GET") {
-      sendJson(
-        res,
-        405,
-        {
-          error: "Method not allowed",
-        }
-      );
+  // Teacher-only names and individual controls. Public state contains only the requesting device's lock.
+  if (requestUrl.pathname === "/api/student-screens") {
+    checkTeacherLease();
+    if (!(await requireTeacher(req, res))) return;
+    if (req.method !== 'GET' && req.method !== 'PUT') { sendJson(res,405,{error:'Method not allowed'}); return; }
+    try {
+      const owner=await validTeacher(req);renewFreezeLease(owner,req);
+      if(req.method==='PUT'){
+        const command=JSON.parse((await readRequestBody(req))||'{}');
+        if(command.action==='releaseAll')studentScreenStore.releaseAll();
+        else studentScreenStore.set(command.deviceId,command.locked,owner);
+      }
+      sendJson(res,200,studentScreenStore.snapshot());
+    } catch(error){sendJson(res,error.status||400,{error:error.status?error.message:'Could not read the screen command.'});}
+    return;
+  }
 
-      return;
+  if (requestUrl.pathname === "/api/classroom-state") {
+    if(req.method!=='GET'&&req.method!=='POST'){sendJson(res,405,{error:'Method not allowed'});return;}
+    let deviceId=requestUrl.searchParams.get('deviceId');
+    if(req.method==='POST'){
+      try {const presence=JSON.parse((await readRequestBody(req))||'{}');studentScreenStore.present(presence);deviceId=presence.deviceId;}
+      catch(error){sendJson(res,error.status||400,{error:error.status?error.message:'Could not read student presence.'});return;}
     }
-
-    sendJson(
-      res,
-      200,
-      freezeSnapshot()
-    );
-
+    let roster={};
+    if(requestUrl.searchParams.get('studentScreens')==='1'){
+      if(!(await requireTeacher(req,res)))return;
+      try {const owner=await validTeacher(req);renewFreezeLease(owner,req);roster=studentScreenStore.snapshot();}
+      catch {sendJson(res,503,{error:'Teacher session temporarily unavailable.'});return;}
+    }
+    sendJson(res,200,{...freezeSnapshot(),...studentScreenStore.state(deviceId),...roster});
     return;
   }
 
