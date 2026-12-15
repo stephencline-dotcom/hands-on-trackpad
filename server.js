@@ -411,6 +411,8 @@ const DEFAULT_SETTINGS = {
   pumpkinStudioGameActive: true,
   turkeyStudioGameActive: true,
   houseStudioGameActive: true,
+  santaGravityGentlePace: true,
+  santaGravityGameActive: true,
   colorNumberGameActive: true,
   colorNumberPicFestiveTownEnabled: true,
   colorNumberPicSnowDayFriendsEnabled: true,
@@ -505,6 +507,8 @@ const DEFAULT_SETTINGS = {
   pumpkinStudioVoiceInstructions: true,
   turkeyStudioVoiceInstructions: false,
   houseStudioVoiceInstructions: false,
+  santaGravityAllowKeyboard: false,
+  santaGravityVoiceInstructions: false,
   colorNumberFreeColoring: false,
   colorNumberVoiceInstructions: false,
   tracingStudioVoiceInstructions: false,
@@ -1210,6 +1214,8 @@ function loadSettings() {
       pumpkinStudioGameActive: parseTaskEnabled(data.pumpkinStudioGameActive, true),
       turkeyStudioGameActive: parseTaskEnabled(data.turkeyStudioGameActive, true),
       houseStudioGameActive: parseTaskEnabled(data.houseStudioGameActive, true),
+      santaGravityGentlePace: parseTaskEnabled(data.santaGravityGentlePace, true),
+      santaGravityGameActive: parseTaskEnabled(data.santaGravityGameActive, true),
       colorNumberGameActive: parseTaskEnabled(data.colorNumberGameActive, true),
       colorNumberPicFestiveTownEnabled: parseTaskEnabled(data.colorNumberPicFestiveTownEnabled, true),
       colorNumberPicSnowDayFriendsEnabled: parseTaskEnabled(data.colorNumberPicSnowDayFriendsEnabled, true),
@@ -1303,6 +1309,8 @@ function loadSettings() {
       pumpkinStudioVoiceInstructions: parseTaskEnabled(data.pumpkinStudioVoiceInstructions, true),
       turkeyStudioVoiceInstructions: parseTaskEnabled(data.turkeyStudioVoiceInstructions, false),
       houseStudioVoiceInstructions: parseTaskEnabled(data.houseStudioVoiceInstructions, false),
+      santaGravityAllowKeyboard: parseTaskEnabled(data.santaGravityAllowKeyboard, false),
+      santaGravityVoiceInstructions: parseTaskEnabled(data.santaGravityVoiceInstructions, false),
       colorNumberFreeColoring: parseTaskEnabled(data.colorNumberFreeColoring, false),
       colorNumberVoiceInstructions: parseTaskEnabled(data.colorNumberVoiceInstructions, false),
       tracingStudioVoiceInstructions: parseTaskEnabled(data.tracingStudioVoiceInstructions, false),
@@ -1749,6 +1757,8 @@ function saveSettings(settings) {
     pumpkinStudioGameActive: parseTaskEnabled(settings.pumpkinStudioGameActive ?? existing.pumpkinStudioGameActive, true),
     turkeyStudioGameActive: parseTaskEnabled(settings.turkeyStudioGameActive ?? existing.turkeyStudioGameActive, true),
     houseStudioGameActive: parseTaskEnabled(settings.houseStudioGameActive ?? existing.houseStudioGameActive, true),
+    santaGravityGentlePace: parseTaskEnabled(settings.santaGravityGentlePace ?? existing.santaGravityGentlePace, true),
+    santaGravityGameActive: parseTaskEnabled(settings.santaGravityGameActive ?? existing.santaGravityGameActive, true),
     colorNumberGameActive: parseTaskEnabled(settings.colorNumberGameActive ?? existing.colorNumberGameActive, true),
     colorNumberPicFestiveTownEnabled: parseTaskEnabled(settings.colorNumberPicFestiveTownEnabled ?? existing.colorNumberPicFestiveTownEnabled, true),
     colorNumberPicSnowDayFriendsEnabled: parseTaskEnabled(settings.colorNumberPicSnowDayFriendsEnabled ?? existing.colorNumberPicSnowDayFriendsEnabled, true),
@@ -1843,6 +1853,8 @@ function saveSettings(settings) {
     pumpkinStudioVoiceInstructions: parseTaskEnabled(settings.pumpkinStudioVoiceInstructions ?? existing.pumpkinStudioVoiceInstructions, true),
     turkeyStudioVoiceInstructions: parseTaskEnabled(settings.turkeyStudioVoiceInstructions ?? existing.turkeyStudioVoiceInstructions, false),
     houseStudioVoiceInstructions: parseTaskEnabled(settings.houseStudioVoiceInstructions ?? existing.houseStudioVoiceInstructions, false),
+    santaGravityAllowKeyboard: parseTaskEnabled(settings.santaGravityAllowKeyboard ?? existing.santaGravityAllowKeyboard, false),
+    santaGravityVoiceInstructions: parseTaskEnabled(settings.santaGravityVoiceInstructions ?? existing.santaGravityVoiceInstructions, false),
     colorNumberFreeColoring: parseTaskEnabled(settings.colorNumberFreeColoring ?? existing.colorNumberFreeColoring, false),
     colorNumberVoiceInstructions: parseTaskEnabled(settings.colorNumberVoiceInstructions ?? existing.colorNumberVoiceInstructions, false),
     tracingStudioVoiceInstructions: parseTaskEnabled(settings.tracingStudioVoiceInstructions ?? existing.tracingStudioVoiceInstructions, false),
@@ -2100,7 +2112,7 @@ function serveFile(reqPath, res) {
         html=html.replace(/(<script\b[^>]*\bsrc=["'])([^"']*freeze-screen\.js)(?:\?[^"']*)?(["'][^>]*>)/gi,'$1$2?v=student-screens1$3');
         const missingFreeze=/<script\b[^>]*\bsrc=["'][^"']*freeze-screen\.js(?:\?[^"']*)?["']/i.test(html)?'':'<link rel="stylesheet" href="/freeze-screen.css?v=student-screens1"><script src="/freeze-screen.js?v=student-screens1" defer></script>';
         const screenLink='<script src="/student-screen-controls.js?v=1" defer></script>'+missingFreeze;
-        const script = '<script src="/student-home-setting.js?v=background-read1" defer></script><script src="/score-reset-control.js?v=background-read1" defer></script><script src="/classroom-scores.js?v=basket-fall9" defer></script><script src="/student-profile.js?v=student-screens1" defer></script>'+screenLink;
+        const script = '<script src="/student-home-setting.js?v=background-read1" defer></script><script src="/score-reset-control.js?v=background-read1" defer></script><script src="/classroom-scores.js?v=santa-gravity4" defer></script><script src="/student-profile.js?v=student-screens1" defer></script>'+screenLink;
         const page = /<\/head\s*>/i.test(html)
           ? html.replace(/<\/head\s*>/i, script + "</head>")
           : html + script;
@@ -2132,7 +2144,7 @@ function balloonStore(sessionId){
  if(!balloonStores.has(sessionId))balloonStores.set(sessionId,createBalloonMazeScoreStore({supabase,dataDir:DATA_DIR,classSession:sessionId}));
  return balloonStores.get(sessionId);
 }
-const scoredGames = new Set(['parking-path','basket-fall','on-the-hill','worm-dig-treasure','worm-dig','penguin-drop','melon-heist','in-orbit','color-pump','hoop-hopper','car-game','deer-run','bug-meadow','haunted-street','monster-lunch','firefly-forest','sense-rescue','follow-bird-clicking','follow-bird-moving','light-tap','street-car','dragon-dodge','firefighter-rescue','martian-madness','golden-dot',...Array.from({length:4},(_,i)=>'zig-zag-trail-'+i),...Array.from({length:30},(_,i)=>'golden-dot-'+(i+1))]);
+const scoredGames = new Set(['santa-gravity','parking-path','basket-fall','on-the-hill','worm-dig-treasure','worm-dig','penguin-drop','melon-heist','in-orbit','color-pump','hoop-hopper','car-game','deer-run','bug-meadow','haunted-street','monster-lunch','firefly-forest','sense-rescue','follow-bird-clicking','follow-bird-moving','light-tap','street-car','dragon-dodge','firefighter-rescue','martian-madness','golden-dot',...Array.from({length:4},(_,i)=>'zig-zag-trail-'+i),...Array.from({length:30},(_,i)=>'golden-dot-'+(i+1))]);
 const server = http.createServer(async (req, res) => {
   const requestUrl = new URL(req.url, `http://${req.headers.host || "localhost"}`);
 
@@ -2258,6 +2270,12 @@ const server = http.createServer(async (req, res) => {
           const accessSettings = supabase ? await loadSettingsFromSupabase() : loadSettings();
           if (!parseTaskEnabled(accessSettings.basketFallGameActive, true)) { sendJson(res,403,{error:'This game is disabled.'}); return; }
           if (!Number.isSafeInteger(body.score) || body.score<1 || body.score>20) { sendJson(res,400,{error:'Invalid Basket Fall score.'}); return; }
+        }
+        /* Santa Gravity score availability */
+        if (gameKey === 'santa-gravity') {
+          const accessSettings = supabase ? await loadSettingsFromSupabase() : loadSettings();
+          if (!parseTaskEnabled(accessSettings.santaGravityGameActive, true)) { sendJson(res,403,{error:'This game is disabled.'}); return; }
+          if (!Number.isSafeInteger(body.score) || body.score<1 || body.score>1000000) { sendJson(res,400,{error:'Invalid Santa Gravity score.'}); return; }
         }
         document = await store.submit({ runId: body.runId, score: body.score, name: cleanScoreName(body.name), studentId: body.studentId });
       } else document = await store.read();
