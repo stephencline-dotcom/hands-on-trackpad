@@ -2155,8 +2155,8 @@ function serveFile(reqPath, res) {
       // controls created later by result dialogs. Stored HTML stays untouched.
       fs.readFile(filePath, "utf8", (readErr, html) => {
         if (readErr) { res.writeHead(500); res.end("Could not load page"); return; }
-        html=html.replace(/(<script\b[^>]*\bsrc=["'])([^"']*freeze-screen\.js)(?:\?[^"']*)?(["'][^>]*>)/gi,'$1$2?v=student-screens1$3');
-        const missingFreeze=/<script\b[^>]*\bsrc=["'][^"']*freeze-screen\.js(?:\?[^"']*)?["']/i.test(html)?'':'<link rel="stylesheet" href="/freeze-screen.css?v=student-screens1"><script src="/freeze-screen.js?v=student-screens1" defer></script>';
+        html=html.replace(/(<script\b[^>]*\bsrc=["'])([^"']*freeze-screen\.js)(?:\?[^"']*)?(["'][^>]*>)/gi,'$1$2?v=letter-tiles-exempt1$3');
+        const missingFreeze=/<script\b[^>]*\bsrc=["'][^"']*freeze-screen\.js(?:\?[^"']*)?["']/i.test(html)?'':'<link rel="stylesheet" href="/freeze-screen.css?v=student-screens1"><script src="/freeze-screen.js?v=letter-tiles-exempt1" defer></script>';
         const screenLink='<script src="/student-screen-controls.js?v=1" defer></script>'+missingFreeze;
         const script = '<script src="/student-home-setting.js?v=background-read1" defer></script><script src="/score-reset-control.js?v=background-read1" defer></script><script src="/classroom-scores.js?v=christmas-furious1" defer></script><script src="/student-profile.js?v=student-screens1" defer></script>'+screenLink;
         const page = /<\/head\s*>/i.test(html)
