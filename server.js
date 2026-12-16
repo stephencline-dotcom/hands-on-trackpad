@@ -411,6 +411,9 @@ const DEFAULT_SETTINGS = {
   pumpkinStudioGameActive: true,
   turkeyStudioGameActive: true,
   houseStudioGameActive: true,
+  christmasFuriousStartingLevel: 1,
+  christmasFuriousGentlePace: true,
+  christmasFuriousGameActive: true,
   santaGravityGentlePace: true,
   santaGravityGameActive: true,
   colorNumberGameActive: true,
@@ -490,7 +493,8 @@ const DEFAULT_SETTINGS = {
   hiddenPicturesGameActive: true,
   hiddenPicturesDefaultDifficulty: "easy",
   hiddenPicturesAllowDifficultySwitch: true,
-  hiddenPicturesHintsEnabled: true,
+  hiddenPicturesHintsEnabled: false,
+  hiddenPicturesAutoHintEnabled: false,
   hiddenPicturesVoicePrompts: true,
   hiddenPicturesSoundEnabled: true,
   hiddenPicturesAntiSpamLevel: "standard",
@@ -509,6 +513,9 @@ const DEFAULT_SETTINGS = {
   pumpkinStudioVoiceInstructions: true,
   turkeyStudioVoiceInstructions: false,
   houseStudioVoiceInstructions: false,
+  christmasFuriousClickToFly: false,
+  christmasFuriousAllowKeyboard: false,
+  christmasFuriousVoiceInstructions: false,
   santaGravityAllowKeyboard: false,
   santaGravityVoiceInstructions: false,
   colorNumberFreeColoring: false,
@@ -1216,6 +1223,9 @@ function loadSettings() {
       pumpkinStudioGameActive: parseTaskEnabled(data.pumpkinStudioGameActive, true),
       turkeyStudioGameActive: parseTaskEnabled(data.turkeyStudioGameActive, true),
       houseStudioGameActive: parseTaskEnabled(data.houseStudioGameActive, true),
+      christmasFuriousStartingLevel: Math.max(1,Math.min(6,Math.floor(Number(data.christmasFuriousStartingLevel)||1))),
+      christmasFuriousGentlePace: parseTaskEnabled(data.christmasFuriousGentlePace, true),
+      christmasFuriousGameActive: parseTaskEnabled(data.christmasFuriousGameActive, true),
       santaGravityGentlePace: parseTaskEnabled(data.santaGravityGentlePace, true),
       santaGravityGameActive: parseTaskEnabled(data.santaGravityGameActive, true),
       colorNumberGameActive: parseTaskEnabled(data.colorNumberGameActive, true),
@@ -1295,7 +1305,28 @@ function loadSettings() {
       hiddenPicturesGameActive: parseTaskEnabled(data.hiddenPicturesGameActive, true),
       hiddenPicturesDefaultDifficulty: ["easy","medium","hard","harder"].includes(data.hiddenPicturesDefaultDifficulty) ? data.hiddenPicturesDefaultDifficulty : "easy",
       hiddenPicturesAllowDifficultySwitch: parseTaskEnabled(data.hiddenPicturesAllowDifficultySwitch, true),
-      hiddenPicturesHintsEnabled: parseTaskEnabled(data.hiddenPicturesHintsEnabled, true),
+      hiddenPicturesHintsEnabled: parseTaskEnabled(data.hiddenPicturesHintsEnabled, false),
+      hiddenPicturesAutoHintEnabled: parseTaskEnabled(data.hiddenPicturesAutoHintEnabled, false),
+      hpLevelEasyEnabled: parseTaskEnabled(data.hpLevelEasyEnabled, true),
+      hpLevelMediumEnabled: parseTaskEnabled(data.hpLevelMediumEnabled, true),
+      hpLevelHardEnabled: parseTaskEnabled(data.hpLevelHardEnabled, true),
+      hpPuzzleHayrideEnabled: parseTaskEnabled(data.hpPuzzleHayrideEnabled, true),
+      hpPuzzleAutumnDayEnabled: parseTaskEnabled(data.hpPuzzleAutumnDayEnabled, true),
+      hpPuzzleBeachEnabled: parseTaskEnabled(data.hpPuzzleBeachEnabled, true),
+      hpPuzzleSpringEnabled: parseTaskEnabled(data.hpPuzzleSpringEnabled, true),
+      hpPuzzleAirportEnabled: parseTaskEnabled(data.hpPuzzleAirportEnabled, true),
+      hpPuzzleKitchenEnabled: parseTaskEnabled(data.hpPuzzleKitchenEnabled, true),
+      hpPuzzleSchoolEnabled: parseTaskEnabled(data.hpPuzzleSchoolEnabled, true),
+      hpPuzzleSnowballEnabled: parseTaskEnabled(data.hpPuzzleSnowballEnabled, true),
+      hpPuzzleStoreEnabled: parseTaskEnabled(data.hpPuzzleStoreEnabled, true),
+      hpPuzzleLivingRoomEnabled: parseTaskEnabled(data.hpPuzzleLivingRoomEnabled, true),
+      hpPuzzleJuly4Enabled: parseTaskEnabled(data.hpPuzzleJuly4Enabled, true),
+      hpPuzzleRoadEnabled: parseTaskEnabled(data.hpPuzzleRoadEnabled, true),
+      hpPuzzleCircusEnabled: parseTaskEnabled(data.hpPuzzleCircusEnabled, true),
+      hpPuzzleIceRinkEnabled: parseTaskEnabled(data.hpPuzzleIceRinkEnabled, true),
+      hpPuzzleForestEnabled: parseTaskEnabled(data.hpPuzzleForestEnabled, true),
+      hpPuzzleBedroomEnabled: parseTaskEnabled(data.hpPuzzleBedroomEnabled, true),
+      hpPuzzleMarketEnabled: parseTaskEnabled(data.hpPuzzleMarketEnabled, true),
       hiddenPicturesVoicePrompts: parseTaskEnabled(data.hiddenPicturesVoicePrompts, true),
       hiddenPicturesSoundEnabled: parseTaskEnabled(data.hiddenPicturesSoundEnabled, true),
     hiddenPicturesAntiSpamLevel: ["off","gentle","standard","strict"].includes(data.hiddenPicturesAntiSpamLevel) ? data.hiddenPicturesAntiSpamLevel : "standard",
@@ -1313,6 +1344,9 @@ function loadSettings() {
       pumpkinStudioVoiceInstructions: parseTaskEnabled(data.pumpkinStudioVoiceInstructions, true),
       turkeyStudioVoiceInstructions: parseTaskEnabled(data.turkeyStudioVoiceInstructions, false),
       houseStudioVoiceInstructions: parseTaskEnabled(data.houseStudioVoiceInstructions, false),
+      christmasFuriousClickToFly: parseTaskEnabled(data.christmasFuriousClickToFly, false),
+      christmasFuriousAllowKeyboard: parseTaskEnabled(data.christmasFuriousAllowKeyboard, false),
+      christmasFuriousVoiceInstructions: parseTaskEnabled(data.christmasFuriousVoiceInstructions, false),
       santaGravityAllowKeyboard: parseTaskEnabled(data.santaGravityAllowKeyboard, false),
       santaGravityVoiceInstructions: parseTaskEnabled(data.santaGravityVoiceInstructions, false),
       colorNumberFreeColoring: parseTaskEnabled(data.colorNumberFreeColoring, false),
@@ -1761,6 +1795,9 @@ function saveSettings(settings) {
     pumpkinStudioGameActive: parseTaskEnabled(settings.pumpkinStudioGameActive ?? existing.pumpkinStudioGameActive, true),
     turkeyStudioGameActive: parseTaskEnabled(settings.turkeyStudioGameActive ?? existing.turkeyStudioGameActive, true),
     houseStudioGameActive: parseTaskEnabled(settings.houseStudioGameActive ?? existing.houseStudioGameActive, true),
+    christmasFuriousStartingLevel: Math.max(1,Math.min(6,Math.floor(Number(settings.christmasFuriousStartingLevel ?? existing.christmasFuriousStartingLevel ?? 1)||1))),
+    christmasFuriousGentlePace: parseTaskEnabled(settings.christmasFuriousGentlePace ?? existing.christmasFuriousGentlePace, true),
+    christmasFuriousGameActive: parseTaskEnabled(settings.christmasFuriousGameActive ?? existing.christmasFuriousGameActive, true),
     santaGravityGentlePace: parseTaskEnabled(settings.santaGravityGentlePace ?? existing.santaGravityGentlePace, true),
     santaGravityGameActive: parseTaskEnabled(settings.santaGravityGameActive ?? existing.santaGravityGameActive, true),
     colorNumberGameActive: parseTaskEnabled(settings.colorNumberGameActive ?? existing.colorNumberGameActive, true),
@@ -1859,6 +1896,9 @@ function saveSettings(settings) {
     pumpkinStudioVoiceInstructions: parseTaskEnabled(settings.pumpkinStudioVoiceInstructions ?? existing.pumpkinStudioVoiceInstructions, true),
     turkeyStudioVoiceInstructions: parseTaskEnabled(settings.turkeyStudioVoiceInstructions ?? existing.turkeyStudioVoiceInstructions, false),
     houseStudioVoiceInstructions: parseTaskEnabled(settings.houseStudioVoiceInstructions ?? existing.houseStudioVoiceInstructions, false),
+    christmasFuriousClickToFly: parseTaskEnabled(settings.christmasFuriousClickToFly ?? existing.christmasFuriousClickToFly, false),
+    christmasFuriousAllowKeyboard: parseTaskEnabled(settings.christmasFuriousAllowKeyboard ?? existing.christmasFuriousAllowKeyboard, false),
+    christmasFuriousVoiceInstructions: parseTaskEnabled(settings.christmasFuriousVoiceInstructions ?? existing.christmasFuriousVoiceInstructions, false),
     santaGravityAllowKeyboard: parseTaskEnabled(settings.santaGravityAllowKeyboard ?? existing.santaGravityAllowKeyboard, false),
     santaGravityVoiceInstructions: parseTaskEnabled(settings.santaGravityVoiceInstructions ?? existing.santaGravityVoiceInstructions, false),
     colorNumberFreeColoring: parseTaskEnabled(settings.colorNumberFreeColoring ?? existing.colorNumberFreeColoring, false),
@@ -2118,7 +2158,7 @@ function serveFile(reqPath, res) {
         html=html.replace(/(<script\b[^>]*\bsrc=["'])([^"']*freeze-screen\.js)(?:\?[^"']*)?(["'][^>]*>)/gi,'$1$2?v=student-screens1$3');
         const missingFreeze=/<script\b[^>]*\bsrc=["'][^"']*freeze-screen\.js(?:\?[^"']*)?["']/i.test(html)?'':'<link rel="stylesheet" href="/freeze-screen.css?v=student-screens1"><script src="/freeze-screen.js?v=student-screens1" defer></script>';
         const screenLink='<script src="/student-screen-controls.js?v=1" defer></script>'+missingFreeze;
-        const script = '<script src="/student-home-setting.js?v=background-read1" defer></script><script src="/score-reset-control.js?v=background-read1" defer></script><script src="/classroom-scores.js?v=santa-gravity4" defer></script><script src="/student-profile.js?v=student-screens1" defer></script>'+screenLink;
+        const script = '<script src="/student-home-setting.js?v=background-read1" defer></script><script src="/score-reset-control.js?v=background-read1" defer></script><script src="/classroom-scores.js?v=christmas-furious1" defer></script><script src="/student-profile.js?v=student-screens1" defer></script>'+screenLink;
         const page = /<\/head\s*>/i.test(html)
           ? html.replace(/<\/head\s*>/i, script + "</head>")
           : html + script;
@@ -2150,7 +2190,7 @@ function balloonStore(sessionId){
  if(!balloonStores.has(sessionId))balloonStores.set(sessionId,createBalloonMazeScoreStore({supabase,dataDir:DATA_DIR,classSession:sessionId}));
  return balloonStores.get(sessionId);
 }
-const scoredGames = new Set(['santa-gravity','parking-path','basket-fall','on-the-hill','worm-dig-treasure','worm-dig','penguin-drop','melon-heist','in-orbit','color-pump','hoop-hopper','car-game','deer-run','bug-meadow','haunted-street','monster-lunch','firefly-forest','sense-rescue','follow-bird-clicking','follow-bird-moving','light-tap','street-car','dragon-dodge','firefighter-rescue','martian-madness','golden-dot',...Array.from({length:4},(_,i)=>'zig-zag-trail-'+i),...Array.from({length:30},(_,i)=>'golden-dot-'+(i+1))]);
+const scoredGames = new Set(['christmas-furious','santa-gravity','parking-path','basket-fall','on-the-hill','worm-dig-treasure','worm-dig','penguin-drop','melon-heist','in-orbit','color-pump','hoop-hopper','car-game','deer-run','bug-meadow','haunted-street','monster-lunch','firefly-forest','sense-rescue','follow-bird-clicking','follow-bird-moving','light-tap','street-car','dragon-dodge','firefighter-rescue','martian-madness','golden-dot',...Array.from({length:4},(_,i)=>'zig-zag-trail-'+i),...Array.from({length:30},(_,i)=>'golden-dot-'+(i+1))]);
 const server = http.createServer(async (req, res) => {
   const requestUrl = new URL(req.url, `http://${req.headers.host || "localhost"}`);
 
@@ -2282,6 +2322,12 @@ const server = http.createServer(async (req, res) => {
           const accessSettings = supabase ? await loadSettingsFromSupabase() : loadSettings();
           if (!parseTaskEnabled(accessSettings.santaGravityGameActive, true)) { sendJson(res,403,{error:'This game is disabled.'}); return; }
           if (!Number.isSafeInteger(body.score) || body.score<1 || body.score>1000000) { sendJson(res,400,{error:'Invalid Santa Gravity score.'}); return; }
+        }
+        /* Christmas Furious score availability */
+        if (gameKey === 'christmas-furious') {
+          const accessSettings = supabase ? await loadSettingsFromSupabase() : loadSettings();
+          if (!parseTaskEnabled(accessSettings.christmasFuriousGameActive, true)) { sendJson(res,403,{error:'This game is disabled.'}); return; }
+          if (!Number.isSafeInteger(body.score) || body.score<1 || body.score>6000) { sendJson(res,400,{error:'Invalid Christmas Furious score.'}); return; }
         }
         document = await store.submit({ runId: body.runId, score: body.score, name: cleanScoreName(body.name), studentId: body.studentId });
       } else document = await store.read();
@@ -2660,3 +2706,4 @@ server.listen(PORT, HOST, () => {
   // eslint-disable-next-line no-console
   console.log(`hands-on-trackpad running at http://${HOST}:${PORT}`);
 });
+

@@ -2,8 +2,14 @@
 (() => {
   'use strict';
   const STORAGE_KEY = 'hiddenPicturesAdminLocks_v1';
+  const defaultFalseKeys = new Set([
+    'hiddenPicturesHintsEnabled',
+    'hiddenPicturesAutoHintEnabled'
+  ]);
   const keys = [
     'hiddenPicturesGameActive',
+    'hiddenPicturesHintsEnabled',
+    'hiddenPicturesAutoHintEnabled',
     'hpLevelEasyEnabled',
     'hpLevelMediumEnabled',
     'hpLevelHardEnabled',
@@ -12,13 +18,20 @@
     'hpPuzzleBeachEnabled',
     'hpPuzzleSpringEnabled',
     'hpPuzzleAirportEnabled',
+    'hpPuzzleKitchenEnabled',
+    'hpPuzzleSchoolEnabled',
+    'hpPuzzleSnowballEnabled',
+    'hpPuzzleStoreEnabled',
+    'hpPuzzleLivingRoomEnabled',
+    'hpPuzzleJuly4Enabled',
+    'hpPuzzleRoadEnabled',
+    'hpPuzzleCircusEnabled',
+    'hpPuzzleIceRinkEnabled',
+    'hpPuzzleForestEnabled',
     'hpPuzzleBedroomEnabled',
-    'hpPuzzleMarketEnabled',
-    'hiddenPicturesHintsEnabled',
-    'hiddenPicturesAutoHintEnabled'
+    'hpPuzzleMarketEnabled'
   ];
   const controls = keys.map(id => document.getElementById(id));
-  let ready = false;
 
   function readLocal() {
     try {
@@ -31,60 +44,53 @@
   function writeLocal(data) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      localStorage.setItem('hiddenPicturesGameActive', String(data.hiddenPicturesGameActive !== false));
+      localStorage.setItem('hiddenPicturesHintsEnabled', String(data.hiddenPicturesHintsEnabled === true));
+      localStorage.setItem('hiddenPicturesAutoHintEnabled', String(data.hiddenPicturesAutoHintEnabled === true));
     } catch {}
   }
 
   function buildSnapshot() {
     const snap = {};
     keys.forEach((key, i) => {
-      const def = key === 'hiddenPicturesHintsEnabled',
-    'hiddenPicturesAutoHintEnabled' ? false : true;
-      snap[key] = controls[i] ? controls[i].checked : def;
+      const def = defaultFalseKeys.has(key) ? false : true;
+      snap[key] = controls[i] ? Boolean(controls[i].checked) : def;
     });
     return snap;
   }
 
   for (const control of controls) {
     if (!control) continue;
-    control.disabled = true;
     control.addEventListener('change', () => {
       document.querySelector('.admin-task-card')?.setAttribute('data-dirty', 'true');
       writeLocal(buildSnapshot());
-      document.getElementById('soundEnabledToggle')?.dispatchEvent(new Event('change', { bubbles: true }));
     });
   }
 
   window.HiddenPicturesSettings = {
     snapshot() {
-      if (!ready) throw Error('Hidden Pictures settings have not loaded. Refresh before saving.');
       const snap = buildSnapshot();
       writeLocal(snap);
       return snap;
     }
   };
 
-  function applySettings(s) {
+  function applySettings(s, hasServer) {
     const local = readLocal();
-    const merged = { ...local, ...(s || {}) };
+    const source = hasServer ? (s || {}) : local;
     controls.forEach((control, i) => {
       if (!control) return;
       const key = keys[i];
-      control.checked = key === 'hiddenPicturesHintsEnabled',
-    'hiddenPicturesAutoHintEnabled' ? merged[key] === true : merged[key] !== false;
+      control.checked = defaultFalseKeys.has(key)
+        ? source[key] === true
+        : source[key] !== false;
       control.disabled = false;
     });
     writeLocal(buildSnapshot());
-    ready = true;
   }
 
-  fetch('/api/settings', { cache: 'no-store' })
+  fetch('/api/settings', { cache: 'no-store', credentials: 'same-origin' })
     .then(r => { if (!r.ok) throw Error('Settings unavailable'); return r.json(); })
-    .then(s => applySettings(s))
-    .catch(() => applySettings({}));
+    .then(s => applySettings(s, true))
+    .catch(() => applySettings({}, false));
 })();
-
-
-
-
-
-

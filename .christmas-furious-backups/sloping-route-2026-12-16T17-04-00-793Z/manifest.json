@@ -1,0 +1,22 @@
+[
+  {
+    "path": "games/christmas-furious/core.js",
+    "before": "6797e6f854d028f204b6178de5efee58e31a7af2a45442e9aab211fa413cbed4",
+    "after": "2da4a60d08bd26a0a3622cd8ac01355455c6c9f7746637340b71feb852f7357d"
+  },
+  {
+    "path": "games/christmas-furious/art.js",
+    "before": "10b07171c9fb6b572b6cb97bb2fb02fdb766195f72f7a4aa35e82d3ea89a84da",
+    "after": "bc80030972331e4c0793fda29a95a736b2bc80bb821db73006233d89ebb56a21"
+  },
+  {
+    "path": "games/christmas-furious/game.js",
+    "before": "a4ff77934bf5780ddf9382a3e1474f6c7f9636a81df38e3b5e89823fbd29185f",
+    "after": "fb16c05a80027ef511fb46d39215de9363e3cd8f69910caf8e634ad798c10d05"
+  },
+  {
+    "path": "games/christmas-furious/index.html",
+    "before": "277b31344924bad82dc4479ff7a62293b3e86e4e549cf8ad7aa4b2c177c93db3",
+    "after": "b0ba57c67deda66f5606481d429d73c179b4e2da2de4edf08e78e0357a50c5e5"
+  }
+]

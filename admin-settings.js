@@ -3225,7 +3225,8 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
       blackHoleGameActive = parseTaskEnabled(data.blackHoleGameActive, blackHoleGameActive);
       inOrbitGameActive = parseTaskEnabled(data.inOrbitGameActive, inOrbitGameActive);
       colorPumpGameActive = parseTaskEnabled(data.colorPumpGameActive, colorPumpGameActive);
-  goldenDotGameActive = parseTaskEnabled(data.goldenDotGameActive, goldenDotGameActive);
+  goldenDotGameActive = parseTaskEnabled(data.goldenDotGameActive,
+        hiddenPicturesGameActive: Boolean(hiddenPicturesGameActiveToggle?.checked), goldenDotGameActive);
       zigZagGameActive = parseTaskEnabled(data.zigZagGameActive, zigZagGameActive);
       localStorage.setItem("turkeyTrotGameActive", String(turkeyTrotGameActive));
       localStorage.setItem("hoopHopperGameActive", String(hoopHopperGameActive));
@@ -4758,6 +4759,7 @@ async function saveTask1Settings() {
         inOrbitGameActive,
         colorPumpGameActive,
         goldenDotGameActive,
+        hiddenPicturesGameActive: Boolean(hiddenPicturesGameActiveToggle?.checked),
         goldenDotHitsGoal: Math.min(50,Math.max(5,Math.round(Number(goldenDotHitsGoalInput?.value)||50))),
         zigZagGameActive,
         johnnyAppleseedGameActive,
@@ -4821,6 +4823,7 @@ async function saveTask1Settings() {
         ...window.PumpkinStudioSettings.snapshot(),
         ...window.TurkeyStudioSettings.snapshot(),
         ...window.HouseStudioSettings.snapshot(),
+        ...window.ChristmasFuriousSettings.snapshot(),
         ...window.SantaGravitySettings.snapshot(),
         ...window.ColorNumberSettings.snapshot(),
         ...window.TracingStudioSettings.snapshot(),
