@@ -3225,8 +3225,7 @@ let goldenDotGameActive = parseTaskEnabled(localStorage.getItem("goldenDotGameAc
       blackHoleGameActive = parseTaskEnabled(data.blackHoleGameActive, blackHoleGameActive);
       inOrbitGameActive = parseTaskEnabled(data.inOrbitGameActive, inOrbitGameActive);
       colorPumpGameActive = parseTaskEnabled(data.colorPumpGameActive, colorPumpGameActive);
-  goldenDotGameActive = parseTaskEnabled(data.goldenDotGameActive,
-        hiddenPicturesGameActive: Boolean(hiddenPicturesGameActiveToggle?.checked), goldenDotGameActive);
+  goldenDotGameActive = parseTaskEnabled(data.goldenDotGameActive, goldenDotGameActive);
       zigZagGameActive = parseTaskEnabled(data.zigZagGameActive, zigZagGameActive);
       localStorage.setItem("turkeyTrotGameActive", String(turkeyTrotGameActive));
       localStorage.setItem("hoopHopperGameActive", String(hoopHopperGameActive));
@@ -5659,3 +5658,4 @@ for(const n of [1,2,3,4]){
   setTimeout(injectControls, 400);
   setTimeout(injectControls, 1200);
 })();
+
