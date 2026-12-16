@@ -493,6 +493,8 @@ const DEFAULT_SETTINGS = {
   hiddenPicturesHintsEnabled: true,
   hiddenPicturesVoicePrompts: true,
   hiddenPicturesSoundEnabled: true,
+  hiddenPicturesAntiSpamLevel: "standard",
+  hiddenPicturesAntiSpamMaxWarnings: 3,
   goldenDotHitsGoal: 50,
   zigZagGameActive: true,
   turkeyTrotLevel4Enabled: true,
@@ -1296,6 +1298,8 @@ function loadSettings() {
       hiddenPicturesHintsEnabled: parseTaskEnabled(data.hiddenPicturesHintsEnabled, true),
       hiddenPicturesVoicePrompts: parseTaskEnabled(data.hiddenPicturesVoicePrompts, true),
       hiddenPicturesSoundEnabled: parseTaskEnabled(data.hiddenPicturesSoundEnabled, true),
+    hiddenPicturesAntiSpamLevel: ["off","gentle","standard","strict"].includes(data.hiddenPicturesAntiSpamLevel) ? data.hiddenPicturesAntiSpamLevel : "standard",
+    hiddenPicturesAntiSpamMaxWarnings: [0,2,3,4,5].includes(Number(data.hiddenPicturesAntiSpamMaxWarnings)) ? Number(data.hiddenPicturesAntiSpamMaxWarnings) : 3,
       goldenDotHitsGoal: Math.min(50,Math.max(5,Math.round(Number(data.goldenDotHitsGoal)||50))),
       zigZagGameActive: parseTaskEnabled(data.zigZagGameActive, true),
       turkeyTrotLevel4Enabled: parseTaskEnabled(data.turkeyTrotLevel4Enabled, true),
@@ -1839,6 +1843,8 @@ function saveSettings(settings) {
     hiddenPicturesHintsEnabled: parseTaskEnabled(settings.hiddenPicturesHintsEnabled ?? existing.hiddenPicturesHintsEnabled, true),
     hiddenPicturesVoicePrompts: parseTaskEnabled(settings.hiddenPicturesVoicePrompts ?? existing.hiddenPicturesVoicePrompts, true),
     hiddenPicturesSoundEnabled: parseTaskEnabled(settings.hiddenPicturesSoundEnabled ?? existing.hiddenPicturesSoundEnabled, true),
+    hiddenPicturesAntiSpamLevel: ["off","gentle","standard","strict"].includes(settings.hiddenPicturesAntiSpamLevel ?? existing.hiddenPicturesAntiSpamLevel) ? (settings.hiddenPicturesAntiSpamLevel ?? existing.hiddenPicturesAntiSpamLevel) : "standard",
+    hiddenPicturesAntiSpamMaxWarnings: [0,2,3,4,5].includes(Number(settings.hiddenPicturesAntiSpamMaxWarnings ?? existing.hiddenPicturesAntiSpamMaxWarnings)) ? Number(settings.hiddenPicturesAntiSpamMaxWarnings ?? existing.hiddenPicturesAntiSpamMaxWarnings) : 3,
     goldenDotHitsGoal: Math.min(50,Math.max(5,Math.round(Number(settings.goldenDotHitsGoal ?? existing.goldenDotHitsGoal)||50))),
     zigZagGameActive: parseTaskEnabled(settings.zigZagGameActive ?? existing.zigZagGameActive, true),
     turkeyTrotLevel4Enabled: parseTaskEnabled(settings.turkeyTrotLevel4Enabled ?? existing.turkeyTrotLevel4Enabled, true),
@@ -2408,7 +2414,8 @@ const server = http.createServer(async (req, res) => {
     if(req.method!=='GET'&&req.method!=='POST'){sendJson(res,405,{error:'Method not allowed'});return;}
     let deviceId=requestUrl.searchParams.get('deviceId');
     if(req.method==='POST'){
-      try {const presence=JSON.parse((await readRequestBody(req))||'{}');studentScreenStore.present(presence);deviceId=presence.deviceId;}
+      try {const presence=JSON.parse((await readRequestBody(req))||'{}');if (presence && presence.antiSpamWarning) { const st = studentScreenStore.recordWarning(presence); sendJson(res, 200, { ...freezeSnapshot(), ...st }); return; }
+      studentScreenStore.present(presence);deviceId=presence.deviceId;}
       catch(error){sendJson(res,error.status||400,{error:error.status?error.message:'Could not read student presence.'});return;}
     }
     let roster={};

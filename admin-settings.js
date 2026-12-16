@@ -60,6 +60,8 @@ const hiddenPicturesAllowDifficultySwitchToggle = document.getElementById("hidde
 const hiddenPicturesHintsEnabledToggle = document.getElementById("hiddenPicturesHintsEnabled");
 const hiddenPicturesVoicePromptsToggle = document.getElementById("hiddenPicturesVoicePrompts");
 const hiddenPicturesSoundEnabledToggle = document.getElementById("hiddenPicturesSoundEnabled");
+const hiddenPicturesAntiSpamLevelSelect = document.getElementById("hiddenPicturesAntiSpamLevel");
+const hiddenPicturesAntiSpamMaxWarningsSelect = document.getElementById("hiddenPicturesAntiSpamMaxWarnings");
 const zigZagGameActiveToggle = document.getElementById("zigZagGameActive");
 const senseBuilderGameActiveToggle = document.getElementById("senseBuilderGameActive");
 const senseBuilderRequireClickAndDragToggle = document.getElementById("senseBuilderRequireClickAndDrag");
@@ -5130,6 +5132,8 @@ const allToggles = [
   hiddenPicturesHintsEnabledToggle,
   hiddenPicturesVoicePromptsToggle,
   hiddenPicturesSoundEnabledToggle,
+  hiddenPicturesAntiSpamLevelSelect,
+  hiddenPicturesAntiSpamMaxWarningsSelect,
   studentHomeButtonEnabledToggle,
   balloonMazeShowTopScoresToggle,
   balloonMazeShowScoreNamesToggle,
@@ -5544,3 +5548,111 @@ for(const n of [1,2,3,4]){
 })();
 
 
+
+
+// --- Hidden Pictures: Anti-Spam Cooldown & 3-Strike Screen Lock Settings UI ---
+(function mountHiddenPicturesAntiSpamSettings() {
+  function injectControls() {
+    if (document.getElementById("hiddenPicturesAntiSpamLevel")) return;
+
+    const anchorEl =
+      document.getElementById("hiddenPicturesSoundEnabled") ||
+      document.getElementById("hiddenPicturesVoicePrompts") ||
+      document.getElementById("hiddenPicturesHintsEnabled") ||
+      document.getElementById("hiddenPicturesDefaultDifficulty");
+
+    let targetContainer = anchorEl
+      ? anchorEl.closest(".admin-card, .game-settings-card, .cc-group, section, fieldset") || anchorEl.parentElement?.parentElement
+      : null;
+    if (targetContainer && targetContainer.querySelector("#turkeyTrotGameActive")) {
+      targetContainer = null;
+    }
+
+    if (!targetContainer) {
+      const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, summary, strong, .game-title"));
+      const hpHeading = headings.find((el) => /hidden\s*pictures/i.test(el.textContent || ""));
+      if (hpHeading) {
+        targetContainer = hpHeading.closest(".admin-card, .game-settings-card, .cc-group, section, fieldset, div") || hpHeading.parentElement;
+      }
+    }
+
+    const wrapper = document.createElement("div");
+    wrapper.id = "hiddenPicturesAntiSpamSettingsGroup";
+    wrapper.style.cssText = "margin-top:12px;padding-top:12px;border-top:1px solid rgba(148,163,184,0.35);display:grid;gap:10px;";
+    wrapper.innerHTML = `
+      <label class="admin-field" for="hiddenPicturesAntiSpamLevel" style="display:flex;flex-direction:column;gap:4px;">
+        <span style="font-weight:700;">Anti-spam rapid click cooldown</span>
+        <select id="hiddenPicturesAntiSpamLevel">
+          <option value="off">Off</option>
+          <option value="gentle">Gentle (5 rapid misses → 2.5s pause)</option>
+          <option value="standard">Standard (4 rapid misses → 3.5s pause)</option>
+          <option value="strict">Strict (3 rapid misses → 5s pause)</option>
+        </select>
+      </label>
+      <label class="admin-field" for="hiddenPicturesAntiSpamMaxWarnings" style="display:flex;flex-direction:column;gap:4px;">
+        <span style="font-weight:700;">Lock student screen after warnings</span>
+        <select id="hiddenPicturesAntiSpamMaxWarnings">
+          <option value="0">Off (Warnings only, never lock)</option>
+          <option value="2">2 Warnings</option>
+          <option value="3">3 Warnings (Default)</option>
+          <option value="4">4 Warnings</option>
+          <option value="5">5 Warnings</option>
+        </select>
+      </label>
+    `;
+
+    if (targetContainer) {
+      targetContainer.appendChild(wrapper);
+    } else {
+      const form = document.querySelector("form, main, .admin-shell") || document.body;
+      const card = document.createElement("section");
+      card.className = "admin-card";
+      card.innerHTML = `<h3 style="margin:0 0 6px;">Hidden Pictures — Anti-Spam &amp; Screen Lock</h3>`;
+      card.appendChild(wrapper);
+      form.appendChild(card);
+    }
+
+    const levelSel = document.getElementById("hiddenPicturesAntiSpamLevel");
+    const warnSel = document.getElementById("hiddenPicturesAntiSpamMaxWarnings");
+
+    // Populate from /api/settings immediately so values reflect saved server state
+    fetch("/api/settings", { cache: "no-store", credentials: "same-origin" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data) return;
+        if (levelSel && data.hiddenPicturesAntiSpamLevel) {
+          levelSel.value = data.hiddenPicturesAntiSpamLevel;
+        }
+        if (warnSel && data.hiddenPicturesAntiSpamMaxWarnings !== undefined) {
+          warnSel.value = String(data.hiddenPicturesAntiSpamMaxWarnings);
+        }
+      })
+      .catch(() => {});
+
+    // Also auto-save immediately on change so teacher updates take effect live without extra clicks
+    async function saveAntiSpamNow() {
+      try {
+        await fetch("/api/settings", {
+          method: "PUT",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            hiddenPicturesAntiSpamLevel: levelSel ? levelSel.value : "standard",
+            hiddenPicturesAntiSpamMaxWarnings: warnSel ? Number(warnSel.value) : 3
+          })
+        });
+      } catch {}
+    }
+    levelSel?.addEventListener("change", saveAntiSpamNow);
+    warnSel?.addEventListener("change", saveAntiSpamNow);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", injectControls);
+  } else {
+    injectControls();
+  }
+  // Re-check briefly in case another game admin script renders the Hidden Pictures card asynchronously
+  setTimeout(injectControls, 400);
+  setTimeout(injectControls, 1200);
+})();

@@ -2,8 +2,8 @@
   "homeCardOrder": [
     "fullscreenGameActive",
     "followBirdGameActive",
-    "dragonDodgeGameActive",
     "fireflyForestGameActive",
+    "dragonDodgeGameActive",
     "cookieStudioGameActive",
     "mazeGameActive",
     "deerRunGameActive",
@@ -47,6 +47,9 @@
     "colorNumberGameActive",
     "tracingStudioGameActive",
     "parkingPathGameActive",
+    "splatterPaintGameActive",
+    "letterTileGameActive",
+    "hiddenPicturesGameActive",
     "doodleRescueGameActive",
     "pigPileGameActive",
     "snowmanStudioGameActive"
@@ -64,14 +67,14 @@
   "carRequireClickAndDrag": false,
   "jackRequireClickAndDrag": false,
   "teacherSkipLevelEnabled": true,
-  "studentHomeButtonEnabled": false,
+  "studentHomeButtonEnabled": true,
   "studentNameEntryEnabled": true,
   "hoopHopperShowScoreNames": true,
   "hoopHopperShowTopScores": true,
   "freezeScreenFeatureEnabled": true,
   "freezeScreenArmed": true,
   "fullscreenGameActive": false,
-  "mazeGameActive": true,
+  "mazeGameActive": false,
   "carGameActive": false,
   "jackGameActive": false,
   "deerRunLevels": [
@@ -245,6 +248,40 @@
     6
   ],
   "fireflyForestGameActive": true,
+  "fireflyForestLevels": [
+    {
+      "goal": 5,
+      "timeLimit": 60,
+      "missesAllowed": 5,
+      "targetSize": 92,
+      "targetLifetimeSeconds": 0,
+      "decoyCount": 0
+    },
+    {
+      "goal": 8,
+      "timeLimit": 60,
+      "missesAllowed": 5,
+      "targetSize": 56,
+      "targetLifetimeSeconds": 6,
+      "decoyCount": 2
+    },
+    {
+      "goal": 8,
+      "timeLimit": 60,
+      "missesAllowed": 5,
+      "targetSize": 40,
+      "targetLifetimeSeconds": 0,
+      "decoyCount": 5
+    },
+    {
+      "goal": 10,
+      "timeLimit": 60,
+      "missesAllowed": 5,
+      "targetSize": 54,
+      "targetLifetimeSeconds": 0,
+      "decoyCount": 8
+    }
+  ],
   "followBirdGameActive": false,
   "followBirdClickingEnabled": false,
   "monsterLunchGameActive": false,
@@ -354,6 +391,8 @@
   "pumpkinStudioGameActive": false,
   "turkeyStudioGameActive": false,
   "houseStudioGameActive": false,
+  "santaGravityGentlePace": true,
+  "santaGravityGameActive": false,
   "colorNumberGameActive": false,
   "colorNumberPicFestiveTownEnabled": true,
   "colorNumberPicSnowDayFriendsEnabled": true,
@@ -395,7 +434,7 @@
   "colorNumberPicKiteEnabled": true,
   "colorNumberPicFlowerEnabled": true,
   "colorNumberPicFishEnabled": true,
-  "tracingStudioGameActive": true,
+  "tracingStudioGameActive": false,
   "tracingStudioBuildingsEnabled": true,
   "tracingStudioAnimalsEnabled": true,
   "tracingStudioObjectsEnabled": true,
@@ -409,11 +448,16 @@
   "wormDigGameActive": false,
   "penguinDropGameActive": false,
   "cookieStudioGameActive": true,
+  "letterTileHomeEnabled": false,
+  "letterTileHideFromMenu": true,
+  "letterTileGameActive": true,
+  "letterTileTeacherWords": "Eleanor",
+  "letterTileSpellingMode": "dictionary",
   "melonHeistGameActive": false,
   "turkeyTrotGameActive": false,
   "hoopHopperGameActive": false,
-  "balloonMazeGameActive": false,
-  "splatterPaintGameActive": true,
+  "balloonMazeGameActive": true,
+  "splatterPaintGameActive": false,
   "splatterPaintRequireClickAndDrag": true,
   "splatterPaintSoundEnabled": true,
   "frogsFindThePathGameActive": false,
@@ -423,8 +467,16 @@
   "balloonMazeShowTopScores": false,
   "balloonMazeShowScoreNames": false,
   "goldenDotGameActive": false,
+  "hiddenPicturesGameActive": true,
+  "hiddenPicturesDefaultDifficulty": "easy",
+  "hiddenPicturesAllowDifficultySwitch": true,
+  "hiddenPicturesHintsEnabled": false,
+  "hiddenPicturesVoicePrompts": true,
+  "hiddenPicturesSoundEnabled": true,
+  "hiddenPicturesAntiSpamLevel": "standard",
+  "hiddenPicturesAntiSpamMaxWarnings": 3,
   "goldenDotHitsGoal": 50,
-  "zigZagGameActive": false,
+  "zigZagGameActive": true,
   "turkeyTrotLevel4Enabled": true,
   "turkeyTrotLevel3Enabled": true,
   "turkeyTrotLevel2Enabled": true,
@@ -436,6 +488,8 @@
   "pumpkinStudioVoiceInstructions": false,
   "turkeyStudioVoiceInstructions": false,
   "houseStudioVoiceInstructions": false,
+  "santaGravityAllowKeyboard": false,
+  "santaGravityVoiceInstructions": false,
   "colorNumberFreeColoring": true,
   "colorNumberVoiceInstructions": false,
   "tracingStudioVoiceInstructions": false,
@@ -469,7 +523,7 @@
   "sheepRoundupVoiceInstructions": true,
   "sheepRoundupDifficulty": "gentle",
   "trackpadGuideEnabled": true,
-  "soundEnabled": false,
+  "soundEnabled": true,
   "trainingPaused": false,
   "jackFlameRainEnabled": true,
   "jackFlameRainSizePx": 24,
@@ -668,39 +722,39 @@
     "dragonLevels": [
       {
         "dragonCount": 1,
-        "timeLimit": 30,
-        "missesAllowed": 3,
+        "timeLimit": 60,
+        "missesAllowed": 5,
         "goal": 6,
-        "fireDurationSeconds": 1,
-        "speedMin": 100,
-        "speedMax": 170
+        "fireDurationSeconds": 4,
+        "speedMin": 40,
+        "speedMax": 50
+      },
+      {
+        "dragonCount": 1,
+        "timeLimit": 60,
+        "missesAllowed": 5,
+        "goal": 8,
+        "fireDurationSeconds": 4,
+        "speedMin": 50,
+        "speedMax": 60
       },
       {
         "dragonCount": 2,
-        "timeLimit": 27,
-        "missesAllowed": 3,
+        "timeLimit": 60,
+        "missesAllowed": 8,
         "goal": 10,
-        "fireDurationSeconds": 0.9,
-        "speedMin": 125,
-        "speedMax": 195
+        "fireDurationSeconds": 5,
+        "speedMin": 70,
+        "speedMax": 80
       },
       {
-        "dragonCount": 3,
-        "timeLimit": 24,
-        "missesAllowed": 3,
-        "goal": 15,
-        "fireDurationSeconds": 0.75,
-        "speedMin": 150,
-        "speedMax": 225
-      },
-      {
-        "dragonCount": 4,
-        "timeLimit": 22,
-        "missesAllowed": 4,
-        "goal": 18,
-        "fireDurationSeconds": 0.7,
-        "speedMin": 170,
-        "speedMax": 245
+        "dragonCount": 2,
+        "timeLimit": 60,
+        "missesAllowed": 8,
+        "goal": 10,
+        "fireDurationSeconds": 4,
+        "speedMin": 110,
+        "speedMax": 120
       }
     ],
     "deerRunLevels": [
@@ -882,48 +936,48 @@
     "fireflyForestLevels": [
       {
         "goal": 5,
-        "timeLimit": 35,
-        "missesAllowed": 3,
+        "timeLimit": 60,
+        "missesAllowed": 5,
         "targetSize": 92,
         "targetLifetimeSeconds": 0,
         "decoyCount": 0
       },
       {
         "goal": 8,
-        "timeLimit": 35,
-        "missesAllowed": 3,
+        "timeLimit": 60,
+        "missesAllowed": 5,
         "targetSize": 56,
-        "targetLifetimeSeconds": 4,
-        "decoyCount": 0
+        "targetLifetimeSeconds": 6,
+        "decoyCount": 2
       },
       {
         "goal": 8,
-        "timeLimit": 30,
-        "missesAllowed": 3,
-        "targetSize": 68,
+        "timeLimit": 60,
+        "missesAllowed": 5,
+        "targetSize": 40,
         "targetLifetimeSeconds": 0,
-        "decoyCount": 0
+        "decoyCount": 5
       },
       {
         "goal": 10,
-        "timeLimit": 30,
-        "missesAllowed": 3,
+        "timeLimit": 60,
+        "missesAllowed": 5,
         "targetSize": 54,
         "targetLifetimeSeconds": 0,
-        "decoyCount": 5
+        "decoyCount": 8
       }
     ],
     "dragonKnightEnabledByLevel": [
       false,
       false,
-      false,
+      true,
       true
     ],
     "dragonPrincessEnabledByLevel": [
       false,
       false,
-      true,
-      true
+      false,
+      false
     ]
   }
 }

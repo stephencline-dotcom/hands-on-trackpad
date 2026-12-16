@@ -1,0 +1,32 @@
+[
+  {
+    "path": "student-screen-store.js",
+    "created": true,
+    "before": null,
+    "after": "c6f377f3aa4559730a226d545e9581c79dc40642292bacaa85aeae547f24f5b5"
+  },
+  {
+    "path": "student-screen-controls.js",
+    "created": true,
+    "before": null,
+    "after": "9cf994c17e7e938475070ff2305ef05f9730adc12ac72ec2be550e043e3006a3"
+  },
+  {
+    "path": "server.js",
+    "created": false,
+    "before": "c29ce0b0fe627dd76c3a7544233623605a49ca4e15d405926e89eefe9ce38538",
+    "after": "5f8b76a2be5ddfb4ec271b97b0c18f1aa4ae6d4a04feed6212943718c0183193"
+  },
+  {
+    "path": "student-profile.js",
+    "created": false,
+    "before": "599e11023c38c9f8b1ee9cc3e6b1c30a36591a41f58d69205924c12034628194",
+    "after": "a75ed316d84a9591c819bd7ab298e900f0422d293c98c0e510f3e73ce8a6656b"
+  },
+  {
+    "path": "freeze-screen.js",
+    "created": false,
+    "before": "4ab45d4e956f5a1e83a940d80a2a91f82ed30db40d7ba8fd46ed15479831e267",
+    "after": "757507cbd7380928459d0919420926fa8876ff52a3bf71290281c7f9ddea4ebb"
+  }
+]

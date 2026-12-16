@@ -16,7 +16,7 @@ function applyShared(data,id){
  const nextEpoch=data.freezeStateEpoch||'legacy',nextRevision=Number(data.freezeStateRevision)||0;
  if(epoch===nextEpoch&&nextRevision<revision)return;
  applied=id;epoch=nextEpoch;revision=nextRevision;
- if(typeof data.studentScreenLocked==='boolean')studentScreenLocked=data.studentScreenLocked;
+ if(typeof data.studentScreenLocked==='boolean'){studentScreenLocked=data.studentScreenLocked;const ov=document.getElementById('studentFreezeOverlay');const p=ov?.querySelector('.student-freeze-message p');if(p)p.textContent=(data.studentScreenLocked&&data.studentLockReason==='antispam')?'Too many rapid clicks! Raise your hand so your teacher can unlock your screen.':'Hands off your trackpad.';}
  window.trackpadStudentScreens?.accept(data);
  const wasArmed=shared.freezeScreenArmed;
  shared={freezeScreenFeatureEnabled:parse(data.freezeScreenFeatureEnabled),freezeScreenArmed:parse(data.freezeScreenArmed),freezeScreenImmediate:parse(data.freezeScreenImmediate),freezeTimerEndsAt:Number.isFinite(data.freezeTimerEndsAt)?data.freezeTimerEndsAt:null};

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "admin-settings.html",
+    "existed": true
+  },
+  {
+    "name": "server.js",
+    "existed": true
+  },
+  {
+    "name": "games/letter-tile-board/index.html",
+    "existed": true
+  },
+  {
+    "name": "games/letter-tile-board/style.css",
+    "existed": true
+  },
+  {
+    "name": "games/letter-tile-board/script.js",
+    "existed": true
+  },
+  {
+    "name": "games/letter-tile-board/admin.js",
+    "existed": true
+  },
+  {
+    "name": "games/letter-tile-board/learning.js",
+    "existed": false
+  },
+  {
+    "name": "games/letter-tile-board/dictionary.js",
+    "existed": false
+  },
+  {
+    "name": "games/letter-tile-board/dictionary-license.txt",
+    "existed": false
+  }
+]

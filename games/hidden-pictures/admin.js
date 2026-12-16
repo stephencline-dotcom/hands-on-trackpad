@@ -12,7 +12,10 @@
     'hpPuzzleBeachEnabled',
     'hpPuzzleSpringEnabled',
     'hpPuzzleAirportEnabled',
-    'hpPuzzleBedroomEnabled'
+    'hpPuzzleBedroomEnabled',
+    'hpPuzzleMarketEnabled',
+    'hiddenPicturesHintsEnabled',
+    'hiddenPicturesAutoHintEnabled'
   ];
   const controls = keys.map(id => document.getElementById(id));
   let ready = false;
@@ -34,7 +37,9 @@
   function buildSnapshot() {
     const snap = {};
     keys.forEach((key, i) => {
-      snap[key] = controls[i] ? controls[i].checked : true;
+      const def = key === 'hiddenPicturesHintsEnabled',
+    'hiddenPicturesAutoHintEnabled' ? false : true;
+      snap[key] = controls[i] ? controls[i].checked : def;
     });
     return snap;
   }
@@ -63,7 +68,9 @@
     const merged = { ...local, ...(s || {}) };
     controls.forEach((control, i) => {
       if (!control) return;
-      control.checked = merged[keys[i]] !== false;
+      const key = keys[i];
+      control.checked = key === 'hiddenPicturesHintsEnabled',
+    'hiddenPicturesAutoHintEnabled' ? merged[key] === true : merged[key] !== false;
       control.disabled = false;
     });
     writeLocal(buildSnapshot());
@@ -75,6 +82,8 @@
     .then(s => applySettings(s))
     .catch(() => applySettings({}));
 })();
+
+
 
 
 

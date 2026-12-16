@@ -371,6 +371,32 @@
       box-shadow: 0 0 14px rgba(74, 222, 128, 0.85) !important;
       animation: none;
     }
+    /* Fit 15-item Hard clue grid without vertical scrolling */
+    .clues-grid.grid-15,
+    #cluesGrid.grid-15 {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+      align-content: center !important;
+    }
+    .clues-grid.grid-15 .clue-card,
+    #cluesGrid.grid-15 .clue-card {
+      padding: 4px !important;
+    }
+    .clues-grid.grid-15 .clue-thumb,
+    .clues-grid.grid-15 canvas,
+    .clues-grid.grid-15 img,
+    #cluesGrid.grid-15 .clue-thumb,
+    #cluesGrid.grid-15 canvas,
+    #cluesGrid.grid-15 img {
+      max-height: 76px !important;
+      height: 76px !important;
+    }
+    .clues-grid.grid-15 .clue-label,
+    #cluesGrid.grid-15 .clue-label {
+      font-size: 0.72rem !important;
+      line-height: 1.1 !important;
+      margin-top: 3px !important;
+    }
   </style>
     <style id="foundFadeOverride">
   @keyframes clueCardFadeOut {
@@ -535,7 +561,194 @@
       </aside>
   </div>
   <script>
+        function distToItem(px, py, item) {
+      if (!item) return Infinity;
+      if (typeof item.x2 === "number" && typeof item.y2 === "number") {
+        const vx = item.x2 - item.x, vy = item.y2 - item.y;
+        const lenSq = vx * vx + vy * vy;
+        const t = lenSq > 0 ? Math.max(0, Math.min(1, ((px - item.x) * vx + (py - item.y) * vy) / lenSq)) : 0;
+        return Math.hypot(px - (item.x + t * vx), py - (item.y + t * vy));
+      }
+      return Math.hypot(px - item.x, py - item.y);
+    }
     const SCENES = [
+                                          {
+        id: "market", difficulty: "hard", settingKey: "hpPuzzleMarketEnabled", title: "Outdoor Flea Market", icon: "🛍️", bw: false,
+        imgSrc: "images/market.webp", clueSheet: "images/market-clues.webp",
+        items: [
+          { type: "lighthouse",      x: 92,  y: 204, x2: 92,  y2: 248, size: 38, label: "Striped Lighthouse" },
+          { type: "wateringcan",     x: 150, y: 534, x2: 164, y2: 534, size: 40, label: "Green Watering Can" },
+          { type: "redbinoculars",   x: 226, y: 464, x2: 254, y2: 472, size: 38, label: "Red Binoculars" },
+          { type: "brasskey",        x: 310, y: 350, x2: 324, y2: 364, size: 36, label: "Ornate Brass Key" },
+          { type: "rubberduck",      x: 372, y: 212, size: 36, label: "Yellow Rubber Duck" },
+          { type: "watermelonslice", x: 514, y: 324, x2: 542, y2: 324, size: 38, label: "Watermelon Slice" },
+          { type: "spinningtop",     x: 396, y: 498, x2: 402, y2: 526, size: 38, label: "Striped Spinning Top" },
+          { type: "bluealarmclock",  x: 511, y: 436, x2: 511, y2: 450, size: 38, label: "Blue Alarm Clock" },
+          { type: "purpleumbrella",  x: 742, y: 446, x2: 742, y2: 538, size: 40, label: "Purple Umbrella" },
+          { type: "magnifyingglass", x: 306, y: 602, x2: 342, y2: 588, size: 38, label: "Magnifying Glass" },
+          { type: "baseball",        x: 186, y: 626, size: 38, label: "Stitched Baseball" },
+          { type: "pinkflamingo",    x: 582, y: 208, x2: 586, y2: 272, size: 42, label: "Pink Flamingo" },
+          { type: "horseshoe",       x: 190, y: 388, x2: 190, y2: 412, size: 40, label: "Iron Horseshoe" },
+          { type: "acousticguitar",  x: 647, y: 262, x2: 647, y2: 326, size: 40, label: "Acoustic Guitar" },
+          { type: "redapple",        x: 646, y: 486, size: 36, label: "Red Apple" }
+        ]
+      },
+      {
+        id: "sleddinghill", difficulty: "hard", settingKey: "hpPuzzleSleddingHillEnabled", title: "Busy Sledding Hill", icon: "🛷", bw: false,
+        imgSrc: "images/sleddinghill.webp", clueSheet: "images/sleddinghill-clues.webp",
+        items: [
+          { type: "skigoggles",      x: 110, y: 158, size: 28, label: "Yellow Ski Goggles" },
+          { type: "stripedthermos",  x: 495, y: 193, size: 28, label: "Striped Thermos" },
+          { type: "brasscowbell",    x: 337, y: 147, size: 28, label: "Brass Cowbell" },
+          { type: "purplemitten",    x: 201, y: 325, size: 28, label: "Purple Knit Mitten" },
+          { type: "toytrain",        x: 251, y: 374, size: 32, label: "Green Toy Train" },
+          { type: "silverwhistle",   x: 328, y: 394, size: 28, label: "Silver Whistle" },
+          { type: "orangecarrot",    x: 202, y: 583, size: 30, label: "Orange Carrot" },
+          { type: "snowflakemug",    x: 709, y: 382, size: 26, label: "Snowflake Mug" },
+          { type: "goldcompass",     x: 486, y: 441, size: 28, label: "Gold Pocket Compass" },
+          { type: "trapperhat",      x: 572, y: 468, size: 30, label: "Plaid Trapper Hat" },
+          { type: "woodensnowshoes", x: 653, y: 186, size: 32, label: "Wooden Snowshoes" },
+          { type: "pinecone",        x: 453, y: 529, size: 24, label: "Pine Cone" },
+          { type: "stripedscarf",    x: 38,  y: 448, size: 30, label: "Blue & Yellow Scarf" },
+          { type: "silverstopwatch", x: 516, y: 306, size: 28, label: "Silver Stopwatch" },
+          { type: "pinkiceskate",    x: 681, y: 625, size: 30, label: "Pink Ice Skate" }
+        ]
+      },
+      {
+        id: "playground", difficulty: "hard", settingKey: "hpPuzzlePlaygroundEnabled", title: "Busy School Playground", icon: "🏫", bw: false,
+        imgSrc: "images/playground.webp", clueSheet: "images/playground-clues.webp",
+        items: [
+          { type: "redsoccerball",    x: 94,  y: 493, size: 28, label: "Red Soccer Ball" },
+          { type: "yellowlunchbox",   x: 123, y: 514, size: 28, label: "Yellow Lunchbox" },
+          { type: "bluecap",          x: 135, y: 76,  size: 26, label: "Blue Baseball Cap" },
+          { type: "orangejumprope",   x: 224, y: 356, size: 30, label: "Orange Jump Rope" },
+          { type: "greenbackpack",    x: 322, y: 394, size: 30, label: "Green Backpack" },
+          { type: "silverwhistle",    x: 221, y: 158, size: 26, label: "Silver Whistle" },
+          { type: "paperairplane",    x: 332, y: 562, size: 26, label: "Paper Airplane" },
+          { type: "purplebottle",     x: 450, y: 112, size: 26, label: "Purple Water Bottle" },
+          { type: "redskateboard",    x: 632, y: 280, size: 32, label: "Red Skateboard" },
+          { type: "yellowshovel",     x: 464, y: 583, size: 26, label: "Yellow Sandbox Shovel" },
+          { type: "tennisracket",     x: 619, y: 584, size: 30, label: "White Tennis Racket" },
+          { type: "pinksunglasses",   x: 329, y: 139, size: 24, label: "Pink Sunglasses" },
+          { type: "bluefrisbee",      x: 649, y: 89,  size: 26, label: "Blue Frisbee" },
+          { type: "greenbinoculars",  x: 486, y: 292, size: 28, label: "Green Binoculars" },
+          { type: "magnifyingglass",  x: 728, y: 162, size: 26, label: "Pocket Magnifying Glass" }
+        ]
+      },
+      {
+        id: "renaissance", difficulty: "hard", settingKey: "hpPuzzleRenaissanceEnabled", title: "Medieval Renaissance Faire", icon: "🏰", bw: false,
+        imgSrc: "images/renaissance.webp?v=2", clueSheet: "images/renaissance-clues.webp?v=4",
+        items: [
+          { type: "woodenlute",       x: 91,  y: 171, size: 36, label: "Wooden Lute" },
+          { type: "goldengoblet",     x: 84,  y: 382, size: 28, label: "Golden Goblet" },
+          { type: "featherquill",     x: 214, y: 448, size: 28, label: "Feather Quill" },
+          { type: "skeletonkey",      x: 684, y: 374, size: 28, label: "Skeleton Key" },
+          { type: "crescentmoon",     x: 214, y: 108, size: 26, label: "Crescent Moon" },
+          { type: "redapple",         x: 432, y: 324, size: 26, label: "Red Apple" },
+          { type: "sandhourglass",    x: 656, y: 162, size: 30, label: "Sand Hourglass" },
+          { type: "silverdagger",     x: 655, y: 329, x2: 685, y2: 334, size: 34, label: "Silver Dagger" },
+          { type: "parchmentscroll",  x: 396, y: 414, size: 28, label: "Parchment Scroll" },
+          { type: "goldcrown",        x: 583, y: 522, size: 28, label: "Gold Crown" },
+          { type: "brownacorn",       x: 83,  y: 575, size: 26, label: "Brown Acorn" },
+          { type: "brassbell",        x: 325, y: 604, size: 28, label: "Brass Hand Bell" },
+          { type: "brasscompass",     x: 413, y: 641, size: 32, label: "Brass Compass" },
+          { type: "monarchbutterfly", x: 429, y: 74,  size: 30, label: "Monarch Butterfly" },
+          { type: "pocketwatch",      x: 727, y: 518, size: 30, label: "Pocket Watch" }
+        ]
+      },
+      {
+        id: "circus", difficulty: "hard", settingKey: "hpPuzzleCircusEnabled", title: "Grand Circus Big Top", icon: "🎪", bw: false,
+        imgSrc: "images/circus.webp", clueSheet: "images/circus-clues.webp",
+        items: [
+          { type: "pocketwatch",   x: 134, y: 586, x2: 134, y2: 562, size: 32, label: "Pocket Watch" },
+          { type: "greenfrog",     x: 353, y: 492, size: 30, label: "Green Frog" },
+          { type: "rubberduck",    x: 403, y: 344, size: 28, label: "Rubber Duck" },
+          { type: "candycane",     x: 156, y: 122, x2: 152, y2: 146, size: 32, label: "Candy Cane" },
+          { type: "blueteapot",    x: 116, y: 402, size: 30, label: "Blue Teapot" },
+          { type: "silverkey",     x: 215, y: 274, x2: 215, y2: 294, size: 30, label: "Silver Key" },
+          { type: "pinkflamingo",  x: 576, y: 554, x2: 578, y2: 604, size: 46, label: "Pink Flamingo" },
+          { type: "crescentmoon",  x: 351, y: 146, size: 30, label: "Crescent Moon" },
+          { type: "pottedcactus",  x: 122, y: 346, size: 30, label: "Potted Cactus" },
+          { type: "spinningtop",   x: 266, y: 638, size: 30, label: "Spinning Top" },
+          { type: "purpleumbrella",x: 678, y: 268, x2: 660, y2: 268, size: 32, label: "Purple Umbrella" },
+          { type: "bunnyhat",      x: 553, y: 472, x2: 553, y2: 498, size: 36, label: "Bunny in Hat" },
+          { type: "orangecarrot",  x: 586, y: 416, x2: 606, y2: 416, size: 30, label: "Orange Carrot" },
+          { type: "goldcrown",     x: 422, y: 510, size: 28, label: "Gold Crown" },
+          { type: "redladybug",    x: 468, y: 616, size: 28, label: "Red Ladybug" }
+        ]
+      },
+      {
+        id: "road", difficulty: "medium", settingKey: "hpPuzzleRoadEnabled", title: "Main Street & Country Road", icon: "🚗", bw: false,
+        imgSrc: "images/mainstreet.webp", clueSheet: "images/mainstreet-clues.webp",
+        items: [
+          { type: "wrench",          x: 280, y: 604, x2: 264, y2: 610, size: 38, label: "Silver Wrench" },
+          { type: "firehydrant",     x: 68,  y: 201, size: 36, label: "Red Fire Hydrant" },
+          { type: "bananapeel",      x: 226, y: 627, size: 36, label: "Yellow Banana Peel" },
+          { type: "grasshopper",     x: 68,  y: 354, size: 34, label: "Green Grasshopper" },
+          { type: "weathervane",     x: 603, y: 76,  x2: 603, y2: 46, size: 46, label: "Sailboat Weathervane" },
+          { type: "trafficcone",     x: 426, y: 461, size: 34, label: "Orange Traffic Cone" },
+          { type: "gardenhose",      x: 471, y: 412, size: 36, label: "Coiled Garden Hose" },
+          { type: "soccerball",      x: 589, y: 490, size: 30, label: "Soccer Ball" },
+          { type: "padlock",         x: 515, y: 394, size: 32, label: "Brass Padlock" },
+          { type: "icecreamcone",    x: 698, y: 344, size: 34, label: "Ice Cream Cone" },
+          { type: "squirrel",        x: 701, y: 490, size: 38, label: "Brown Squirrel" },
+          { type: "newspaper",       x: 610, y: 574, size: 38, label: "Folded Newspaper" }
+        ]
+      },
+      {
+        id: "forest", difficulty: "easy", settingKey: "hpPuzzleForestEnabled", title: "Forest Trail Hike", icon: "🌲", bw: false,
+        imgSrc: "images/forest.webp", clueSheet: "images/forest-clues.webp",
+        items: [
+          { type: "mushroom",      x: 47,  y: 470, size: 44, label: "Toadstool Mushroom" },
+          { type: "compass",       x: 162, y: 486, size: 46, label: "Brass Compass" },
+          { type: "thermos",       x: 183, y: 368, x2: 183, y2: 396, size: 46, label: "Blue Thermos" },
+          { type: "butterfly",     x: 556, y: 458, size: 46, label: "Monarch Butterfly" },
+          { type: "acorn",         x: 492, y: 490, size: 38, label: "Woodland Acorn" },
+          { type: "map",           x: 598, y: 562, x2: 568, y2: 572, size: 50, label: "Treasure Map" },
+          { type: "knife",         x: 634, y: 622, x2: 606, y2: 632, size: 46, label: "Swiss Army Knife" },
+          { type: "walkingstick",  x: 440, y: 302, x2: 445, y2: 262, size: 56, label: "Hiking Stick" },
+          { type: "bluejay",       x: 611, y: 260, size: 44, label: "Blue Jay" },
+          { type: "sunglasses",    x: 438, y: 586, size: 46, label: "Sunglasses" },
+          { type: "whistle",       x: 230, y: 170, x2: 230, y2: 132, size: 46, label: "Silver Whistle" },
+          { type: "sock",          x: 502, y: 622, x2: 486, y2: 646, size: 48, label: "Hiking Sock" }
+        ]
+      },
+      {
+        id: "july4", difficulty: "medium", settingKey: "hpPuzzleJuly4Enabled", title: "Fourth of July Evening", icon: "🎆", bw: false,
+        imgSrc: "images/july4.webp", clueSheet: "images/july4-clues.webp",
+        items: [
+          { type: "popsicle",      x: 158, y: 558, x2: 146, y2: 568, size: 46, label: "Patriotic Popsicle" },
+          { type: "trumpet",       x: 264, y: 416, x2: 228, y2: 410, size: 46, label: "Silver Trumpet" },
+          { type: "canoepaddle",   x: 218, y: 310, x2: 209, y2: 262, size: 68, label: "Canoe Paddle" },
+          { type: "greenturtle",   x: 214, y: 618, size: 46, label: "Green Turtle" },
+          { type: "checkeredcap",  x: 251, y: 502, size: 42, label: "Checkered Cap" },
+          { type: "starwand",      x: 366, y: 548, x2: 344, y2: 536, size: 46, label: "Star Wand" },
+          { type: "banjo",         x: 356, y: 432, x2: 344, y2: 378, size: 66, label: "Acoustic Banjo" },
+          { type: "lemonhalf",     x: 325, y: 375, size: 34, label: "Lemon Half" },
+          { type: "firecrackers",  x: 508, y: 558, size: 46, label: "Firecracker Bundle" },
+          { type: "seagull",       x: 702, y: 308, size: 46, label: "White Seagull" },
+          { type: "bicyclebell",   x: 691, y: 394, size: 36, label: "Bicycle Bell" },
+          { type: "paperboat",     x: 482, y: 616, size: 46, label: "Paper Boat" }
+        ]
+      },
+      {
+        id: "livingroom", difficulty: "medium", settingKey: "hpPuzzleLivingRoomEnabled", title: "Cozy Living Room", icon: "🛋️", bw: false,
+        imgSrc: "images/livingroom.webp", clueSheet: "images/livingroom-clues.webp",
+        items: [
+          { type: "magnifyingglass", x: 336, y: 441, x2: 318, y2: 448, size: 46, label: "Magnifying Glass" },
+          { type: "binoculars",      x: 204, y: 204, size: 40, label: "Red Binoculars" },
+          { type: "spinningtop",     x: 443, y: 586, size: 44, label: "Spinning Top" },
+          { type: "greenfrog",       x: 668, y: 299, size: 42, label: "Green Frog" },
+          { type: "pocketwatch",     x: 273, y: 263, size: 36, label: "Pocket Watch" },
+          { type: "guitar",          x: 158, y: 562, x2: 144, y2: 472, size: 70, label: "Acoustic Guitar" },
+          { type: "paperairplane",   x: 342, y: 264, x2: 364, y2: 260, size: 40, label: "Paper Airplane" },
+          { type: "rubberduck",      x: 258, y: 364, size: 40, label: "Rubber Duck" },
+          { type: "lighthouse",      x: 420, y: 165, x2: 420, y2: 185, size: 42, label: "Lighthouse" },
+          { type: "watermelon",      x: 234, y: 510, size: 46, label: "Watermelon Slice" },
+          { type: "brownowl",        x: 158, y: 153, size: 40, label: "Brown Owl" },
+          { type: "pinwheel",        x: 699, y: 232, x2: 702, y2: 286, size: 46, label: "Rainbow Pinwheel" }
+        ]
+      },
       {
         id: "store", difficulty: "medium", settingKey: "hpPuzzleStoreEnabled", title: "General Store", icon: "🏪", bw: false,
         imgSrc: "images/store.webp", clueSheet: "images/store-clues.webp",
@@ -698,6 +911,136 @@
     ];
 
     const ALL_CROPS = {
+            market: {
+        lighthouse:      [0.00, 0.02, 0.333, 0.215],
+        wateringcan:     [0.333, 0.02, 0.334, 0.215],
+        redbinoculars:   [0.667, 0.02, 0.333, 0.215],
+        brasskey:        [0.00, 0.235, 0.333, 0.180],
+        rubberduck:      [0.333, 0.235, 0.334, 0.180],
+        watermelonslice: [0.667, 0.235, 0.333, 0.180],
+        spinningtop:     [0.00, 0.415, 0.333, 0.185],
+        bluealarmclock:  [0.333, 0.415, 0.334, 0.185],
+        purpleumbrella:  [0.667, 0.415, 0.333, 0.185],
+        magnifyingglass: [0.00, 0.600, 0.333, 0.195],
+        baseball:        [0.333, 0.600, 0.334, 0.195],
+        pinkflamingo:    [0.667, 0.600, 0.333, 0.195],
+        horseshoe:       [0.00, 0.795, 0.333, 0.195],
+        acousticguitar:  [0.333, 0.795, 0.334, 0.195],
+        redapple:        [0.667, 0.795, 0.333, 0.195]
+      },
+      sleddinghill: {
+        skigoggles:      [0.02, 0.015, 0.30, 0.18],
+        stripedthermos:  [0.35, 0.015, 0.30, 0.18],
+        brasscowbell:    [0.68, 0.015, 0.30, 0.18],
+        purplemitten:    [0.02, 0.210, 0.30, 0.18],
+        toytrain:        [0.35, 0.210, 0.30, 0.18],
+        silverwhistle:   [0.68, 0.210, 0.30, 0.18],
+        orangecarrot:    [0.02, 0.405, 0.30, 0.18],
+        snowflakemug:    [0.35, 0.405, 0.30, 0.18],
+        goldcompass:     [0.68, 0.405, 0.30, 0.18],
+        trapperhat:      [0.02, 0.600, 0.30, 0.18],
+        woodensnowshoes: [0.35, 0.600, 0.30, 0.18],
+        pinecone:        [0.68, 0.600, 0.30, 0.18],
+        stripedscarf:    [0.02, 0.795, 0.30, 0.18],
+        silverstopwatch: [0.35, 0.795, 0.30, 0.18],
+        pinkiceskate:    [0.68, 0.795, 0.30, 0.18]
+      },
+      playground: {
+        redsoccerball:    [0.02, 0.015, 0.30, 0.18],
+        yellowlunchbox:   [0.35, 0.015, 0.30, 0.18],
+        bluecap:          [0.68, 0.015, 0.30, 0.18],
+        orangejumprope:   [0.02, 0.210, 0.30, 0.18],
+        greenbackpack:    [0.35, 0.210, 0.30, 0.18],
+        silverwhistle:    [0.68, 0.210, 0.30, 0.18],
+        paperairplane:    [0.02, 0.405, 0.30, 0.18],
+        purplebottle:     [0.35, 0.405, 0.30, 0.18],
+        redskateboard:    [0.68, 0.405, 0.30, 0.18],
+        yellowshovel:     [0.02, 0.600, 0.30, 0.18],
+        tennisracket:     [0.35, 0.600, 0.30, 0.18],
+        pinksunglasses:   [0.68, 0.600, 0.30, 0.18],
+        bluefrisbee:      [0.02, 0.795, 0.30, 0.18],
+        greenbinoculars:  [0.35, 0.795, 0.30, 0.18],
+        magnifyingglass:  [0.68, 0.795, 0.30, 0.18]
+      },
+      renaissance: {
+        woodenlute:       [0.02, 0.015, 0.30, 0.18],
+        goldengoblet:     [0.35, 0.015, 0.30, 0.18],
+        featherquill:     [0.68, 0.015, 0.30, 0.18],
+        skeletonkey:      [0.02, 0.210, 0.30, 0.18],
+        crescentmoon:     [0.35, 0.210, 0.30, 0.18],
+        redapple:         [0.68, 0.210, 0.30, 0.18],
+        sandhourglass:    [0.02, 0.405, 0.30, 0.18],
+        silverdagger:     [0.35, 0.405, 0.30, 0.18],
+        parchmentscroll:  [0.68, 0.405, 0.30, 0.18],
+        goldcrown:        [0.02, 0.600, 0.30, 0.18],
+        brownacorn:       [0.35, 0.600, 0.30, 0.18],
+        brassbell:        [0.68, 0.600, 0.30, 0.18],
+        brasscompass:     [0.02, 0.795, 0.30, 0.18],
+        monarchbutterfly: [0.35, 0.795, 0.30, 0.18],
+        pocketwatch:      [0.68, 0.795, 0.30, 0.18]
+      },
+      icerink: {
+        goldenbell:    [0.05, 0.03, 0.25, 0.16],
+        knittedmitten: [0.37, 0.03, 0.25, 0.16],
+        hockeystick:   [0.69, 0.03, 0.25, 0.16],
+        purplepretzel: [0.05, 0.22, 0.25, 0.16],
+        iceskate:      [0.37, 0.22, 0.25, 0.16],
+        bluebeanie:    [0.69, 0.22, 0.25, 0.16],
+        brasstrumpet:  [0.05, 0.41, 0.25, 0.16],
+        redcardinal:   [0.37, 0.41, 0.25, 0.16],
+        lollipop:      [0.69, 0.41, 0.25, 0.16],
+        greenthermos:  [0.05, 0.60, 0.25, 0.16],
+        yellowstar:    [0.37, 0.60, 0.25, 0.16],
+        teddybear:     [0.69, 0.60, 0.25, 0.16],
+        orangepylon:   [0.05, 0.79, 0.25, 0.16],
+        silverwhistle: [0.37, 0.79, 0.25, 0.16],
+        pinkcupcake:   [0.69, 0.79, 0.25, 0.16]
+      },
+      circus: {
+        pocketwatch:    [0.05, 0.03, 0.25, 0.16],
+        greenfrog:      [0.37, 0.03, 0.25, 0.16],
+        rubberduck:     [0.69, 0.03, 0.25, 0.16],
+        candycane:      [0.05, 0.22, 0.25, 0.16],
+        blueteapot:     [0.37, 0.22, 0.25, 0.16],
+        silverkey:      [0.69, 0.22, 0.25, 0.16],
+        pinkflamingo:   [0.05, 0.41, 0.25, 0.16],
+        crescentmoon:   [0.37, 0.41, 0.25, 0.16],
+        pottedcactus:   [0.69, 0.41, 0.25, 0.16],
+        spinningtop:    [0.05, 0.60, 0.25, 0.16],
+        purpleumbrella: [0.37, 0.60, 0.25, 0.16],
+        bunnyhat:       [0.69, 0.60, 0.25, 0.16],
+        orangecarrot:   [0.05, 0.79, 0.25, 0.16],
+        goldcrown:      [0.37, 0.79, 0.25, 0.16],
+        redladybug:     [0.69, 0.79, 0.25, 0.16]
+      },
+      road: {
+        wrench:       [0.02, 0.02, 0.30, 0.21],
+        firehydrant:  [0.35, 0.02, 0.30, 0.21],
+        bananapeel:   [0.68, 0.02, 0.30, 0.21],
+        grasshopper:  [0.02, 0.27, 0.30, 0.21],
+        weathervane:  [0.35, 0.27, 0.30, 0.21],
+        trafficcone:  [0.68, 0.27, 0.30, 0.21],
+        gardenhose:   [0.02, 0.52, 0.30, 0.21],
+        soccerball:   [0.35, 0.52, 0.30, 0.21],
+        padlock:      [0.68, 0.52, 0.30, 0.21],
+        icecreamcone: [0.02, 0.77, 0.30, 0.21],
+        squirrel:     [0.35, 0.77, 0.30, 0.21],
+        newspaper:    [0.68, 0.77, 0.30, 0.21]
+      },
+      forest: {
+        mushroom:     [0.02, 0.02, 0.30, 0.21],
+        compass:      [0.35, 0.02, 0.30, 0.21],
+        thermos:      [0.68, 0.02, 0.30, 0.21],
+        butterfly:    [0.02, 0.27, 0.30, 0.21],
+        acorn:        [0.35, 0.27, 0.30, 0.21],
+        map:          [0.68, 0.27, 0.30, 0.21],
+        knife:        [0.02, 0.52, 0.30, 0.21],
+        walkingstick: [0.35, 0.52, 0.30, 0.21],
+        bluejay:      [0.68, 0.52, 0.30, 0.21],
+        sunglasses:   [0.02, 0.77, 0.30, 0.21],
+        whistle:      [0.35, 0.77, 0.30, 0.21],
+        sock:         [0.68, 0.77, 0.30, 0.21]
+      },
       airport: {
         paperairplane: [0.02, 0.02, 0.30, 0.30],
         passport:      [0.35, 0.02, 0.30, 0.30],
@@ -791,6 +1134,34 @@
         redcardinal: [0.35, 0.765, 0.30, 0.22],
         toydinosaur: [0.68, 0.765, 0.30, 0.22]
       },
+      july4: {
+        popsicle:     [0.02, 0.02, 0.30, 0.21],
+        trumpet:      [0.35, 0.02, 0.30, 0.21],
+        canoepaddle:  [0.68, 0.02, 0.30, 0.21],
+        greenturtle:  [0.02, 0.27, 0.30, 0.21],
+        checkeredcap: [0.35, 0.27, 0.30, 0.21],
+        starwand:     [0.68, 0.27, 0.30, 0.21],
+        banjo:        [0.02, 0.52, 0.30, 0.21],
+        lemonhalf:    [0.35, 0.52, 0.30, 0.21],
+        firecrackers: [0.68, 0.52, 0.30, 0.21],
+        seagull:      [0.02, 0.77, 0.30, 0.21],
+        bicyclebell:  [0.35, 0.77, 0.30, 0.21],
+        paperboat:    [0.68, 0.77, 0.30, 0.21]
+      },
+      livingroom: {
+        magnifyingglass: [0.02, 0.02, 0.30, 0.21],
+        binoculars:      [0.35, 0.02, 0.30, 0.21],
+        spinningtop:     [0.68, 0.02, 0.30, 0.21],
+        greenfrog:       [0.02, 0.27, 0.30, 0.21],
+        pocketwatch:     [0.35, 0.27, 0.30, 0.21],
+        guitar:          [0.68, 0.27, 0.30, 0.21],
+        paperairplane:   [0.02, 0.52, 0.30, 0.21],
+        rubberduck:      [0.35, 0.52, 0.30, 0.21],
+        lighthouse:      [0.68, 0.52, 0.30, 0.21],
+        watermelon:      [0.02, 0.77, 0.30, 0.21],
+        brownowl:        [0.35, 0.77, 0.30, 0.21],
+        pinwheel:        [0.68, 0.77, 0.30, 0.21]
+      },
       store: {
         firetruck:   [0.02, 0.015, 0.30, 0.22],
         rubberducky: [0.35, 0.015, 0.30, 0.22],
@@ -819,8 +1190,11 @@
     };
 
     const adminConfig = {
-      hintsEnabled: localStorage.getItem("hiddenPicturesHintsEnabled") !== "false",
-      soundEnabled: localStorage.getItem("hiddenPicturesSoundEnabled") !== "false"
+      hintsEnabled: localStorage.getItem("hiddenPicturesHintsEnabled") === "true",
+      autoHintEnabled: localStorage.getItem("hiddenPicturesAutoHintEnabled") === "true",
+      soundEnabled: localStorage.getItem("hiddenPicturesSoundEnabled") !== "false",
+      antiSpamLevel: localStorage.getItem("hiddenPicturesAntiSpamLevel") || "standard",
+      antiSpamMaxWarnings: Number(localStorage.getItem("hiddenPicturesAntiSpamMaxWarnings") ?? 3)
     };
 
     let currentSceneIdx = 0;
@@ -833,10 +1207,25 @@
         const cx = item.x + t * vx, cy = item.y + t * vy;
         return Math.hypot(px - cx, py - cy);
       }
-      return distToItem(px, py, item);
+      return Math.hypot(px - item.x, py - item.y);
     }
     let activeHintObj = null;
     let hintPulseUntil = 0;
+    let activeHintArea = null;
+    function triggerHintForItem(item, durationMs) {
+      if (!item) return;
+      activeHintObj = item.id;
+      hintPulseUntil = performance.now() + durationMs;
+      const cx = (item.x + (item.x2 ?? item.x)) / 2;
+      const cy = (item.y + (item.y2 ?? item.y)) / 2;
+      const radius = 122;
+      const angle = Math.random() * Math.PI * 2;
+      const offset = 45 + Math.random() * 25;
+      const hx = Math.max(radius + 8, Math.min(canvas.width - radius - 8, cx + Math.cos(angle) * offset));
+      const hy = Math.max(radius + 8, Math.min(canvas.height - radius - 8, cy + Math.sin(angle) * offset));
+      activeHintArea = { x: hx, y: hy, r: radius };
+      renderClueGrid();
+    }
     let sparkleBursts = [];
     let wrongTapEffect = null;
 
@@ -998,7 +1387,7 @@
       if (!grid) return;
       const scene = SCENES[currentSceneIdx];
       const showNames = document.getElementById("toggleNamesChk")?.checked ?? true;
-      grid.innerHTML = "";
+      grid.innerHTML = ""; try { (typeof cluesGrid !== "undefined" ? cluesGrid : typeof cluesEl !== "undefined" ? cluesEl : grid).classList.toggle("grid-15", (typeof items !== "undefined" ? items.length : 0) > 12); } catch(e) {}
       currentItems.forEach(item => {
         const card = document.createElement("div");
         card.className = "clue-card" + (item.found ? " found" : "") + (activeHintObj === item.id ? " hinting" : "");
@@ -1027,6 +1416,7 @@
     function buildSceneItems() {
       const scene = SCENES[currentSceneIdx];
       activeHintObj = null;
+      activeHintArea = null;
       hintPulseUntil = 0;
       sparkleBursts = [];
       wrongTapEffect = null;
@@ -1069,16 +1459,20 @@
           ctx.shadowColor = "rgba(34,197,94,0.55)";
           ctx.shadowBlur = 10;
           ctx.beginPath();
-          ctx.arc(item.x, item.y, Math.max(26, item.size * 0.56), 0, Math.PI * 2);
+          ctx.arc((item.x + (item.x2 ?? item.x)) / 2, (item.y + (item.y2 ?? item.y)) / 2, Math.max(Math.max(26, Math.hypot((item.x2 ?? item.x) - item.x, (item.y2 ?? item.y) - item.y) / 2 + 12), item.size * 0.56), 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
         } else if (activeHintObj === item.id && now < hintPulseUntil) {
-          const pulse = 1 + 0.18 * Math.sin(now / 110);
+          const pulse = 1 + 0.06 * Math.sin(now / 140);
+          const area = activeHintArea || { x: (item.x + (item.x2 ?? item.x)) / 2, y: (item.y + (item.y2 ?? item.y)) / 2, r: 122 };
           ctx.save();
-          ctx.strokeStyle = "#facc15";
-          ctx.lineWidth = 6;
+          ctx.fillStyle = "rgba(250, 204, 21, 0.14)";
+          ctx.strokeStyle = "rgba(250, 204, 21, 0.92)";
+          ctx.lineWidth = 5;
+          ctx.setLineDash([14, 10]);
           ctx.beginPath();
-          ctx.arc(item.x, item.y, Math.max(30, item.size * 0.62) * pulse, 0, Math.PI * 2);
+          ctx.arc(area.x, area.y, area.r * pulse, 0, Math.PI * 2);
+          ctx.fill();
           ctx.stroke();
           ctx.restore();
         }
@@ -1178,7 +1572,220 @@
         resetZoom();
       }
     });
-        canvas.addEventListener("pointerdown", e => {
+            const ANTI_SPAM_PRESETS = {
+      off:      { label: "Off",      maxMisses: 999, windowMs: 1000, pauseMs: 0,    focusClue: false },
+      gentle:   { label: "Gentle",   maxMisses: 5,   windowMs: 2500, pauseMs: 2500, focusClue: false },
+      standard: { label: "Standard", maxMisses: 4,   windowMs: 2500, pauseMs: 3500, focusClue: true  },
+      strict:   { label: "Strict",   maxMisses: 3,   windowMs: 3000, pauseMs: 5000, focusClue: true  }
+    };
+
+    let recentMissTimestamps = [];
+    let antiSpamCooldownUntil = 0;
+    let antiSpamCooldownDuration = 0;
+    let antiSpamBannerEl = null;
+    let antiSpamTimerId = null;
+
+    function ensureAntiSpamUI() {
+      const stage = document.getElementById("sceneStage") || canvas.parentElement;
+      if (stage && getComputedStyle(stage).position === "static") {
+        stage.style.position = "relative";
+      }
+      if (!antiSpamBannerEl && stage) {
+        antiSpamBannerEl = document.createElement("div");
+        antiSpamBannerEl.id = "antiSpamBanner";
+        antiSpamBannerEl.style.cssText = [
+          "position:absolute", "inset:0", "z-index:25", "display:none",
+          "flex-direction:column", "align-items:center", "justify-content:center",
+          "background:rgba(15,23,42,0.58)", "backdrop-filter:blur(2px)",
+          "border-radius:14px", "pointer-events:auto", "text-align:center", "padding:20px"
+        ].join(";");
+        antiSpamBannerEl.innerHTML = `
+          <div style="background:#fffbeb;border:3px solid #f59e0b;border-radius:20px;padding:18px 26px;max-width:340px;box-shadow:0 14px 32px rgba(0,0,0,0.28);">
+            <div style="font-size:38px;line-height:1.1;margin-bottom:6px;">👀</div>
+            <div style="font-size:19px;font-weight:800;color:#92400e;margin-bottom:4px;">Take a Look First!</div>
+            <div style="font-size:14px;font-weight:600;color:#78350f;margin-bottom:12px;">Move your eyes to scan the picture before clicking.</div>
+            <div style="width:100%;height:10px;background:#fde68a;border-radius:999px;overflow:hidden;">
+              <div id="antiSpamProgressBar" style="height:100%;width:100%;background:#f59e0b;transition:width 80ms linear;"></div>
+            </div>
+            <div id="antiSpamCountdownText" style="margin-top:6px;font-size:13px;font-weight:700;color:#b45309;">3s</div>
+          </div>
+        `;
+        stage.appendChild(antiSpamBannerEl);
+      }
+
+            // Add compact teacher-only mode pill (hidden on student screens; saves live to /api/settings)
+      const isSignedInTeacher = sessionStorage.getItem("handsOnTrackpadTeacherSession") === "true";
+      let wrap = document.getElementById("antiSpamTeacherWrap");
+      if (!isSignedInTeacher) {
+        if (wrap) wrap.remove();
+      } else if (!wrap) {
+        const anchorBtn = document.getElementById("hintBtn") || document.getElementById("resetSceneBtn");
+        if (anchorBtn && anchorBtn.parentElement) {
+          wrap = document.createElement("label");
+          wrap.id = "antiSpamTeacherWrap";
+          wrap.title = "Teacher Control: Anti-Spam Click Cooldown (applies live to all students)";
+          wrap.style.cssText = "display:inline-flex;align-items:center;gap:5px;background:#fef3c7;border:1.5px solid #f59e0b;color:#92400e;font-weight:700;font-size:12px;padding:4px 9px;border-radius:999px;cursor:pointer;user-select:none;";
+          wrap.innerHTML = `
+            <span>👀 Anti-Spam:</span>
+            <select id="antiSpamModeSelect" style="background:transparent;border:none;font-weight:800;font-size:12px;color:#78350f;cursor:pointer;outline:none;">
+              <option value="off">Off</option>
+              <option value="gentle">Gentle</option>
+              <option value="standard">Standard</option>
+              <option value="strict">Strict</option>
+            </select>
+          `;
+          anchorBtn.parentElement.appendChild(wrap);
+          const sel = wrap.querySelector("#antiSpamModeSelect");
+          sel.value = ANTI_SPAM_PRESETS[adminConfig.antiSpamLevel] ? adminConfig.antiSpamLevel : "standard";
+          sel.addEventListener("change", async () => {
+            adminConfig.antiSpamLevel = sel.value;
+            localStorage.setItem("hiddenPicturesAntiSpamLevel", sel.value);
+            recentMissTimestamps = [];
+            antiSpamCooldownUntil = 0;
+            if (antiSpamBannerEl) antiSpamBannerEl.style.display = "none";
+            try {
+              await fetch("/api/settings", {
+                method: "PUT",
+                credentials: "same-origin",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ hiddenPicturesAntiSpamLevel: sel.value })
+              });
+            } catch {}
+          });
+        }
+      }
+    }
+
+    let localAntiSpamStrikes = 0;
+
+    function showAntiSpamLockOverlay() {
+      let ov = document.getElementById("studentFreezeOverlay");
+      if (!ov) {
+        ov = document.createElement("div");
+        ov.id = "studentFreezeOverlay";
+        ov.className = "student-freeze-overlay";
+        ov.setAttribute("role", "alert");
+        ov.style.cssText = "position:fixed;inset:0;z-index:999999;background:rgba(15,23,42,0.94);display:flex;align-items:center;justify-content:center;color:#fff;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:24px;";
+        ov.innerHTML = '<div class="student-freeze-message" style="max-width:520px;background:#1e293b;border:2px solid #f59e0b;border-radius:20px;padding:28px 32px;box-shadow:0 20px 50px rgba(0,0,0,0.5);"><div style="font-size:48px;margin-bottom:10px;">🔒</div><p style="font-size:1.45rem;font-weight:800;margin:0;line-height:1.35;">Too many rapid clicks! Raise your hand so your teacher can unlock your screen.</p></div>';
+        document.body.appendChild(ov);
+      }
+      const p = ov.querySelector(".student-freeze-message p");
+      if (p) p.textContent = "Too many rapid clicks! Raise your hand so your teacher can unlock your screen.";
+      ov.hidden = false;
+      ov.style.display = "flex";
+      document.body.classList.add("student-screen-frozen");
+    }
+
+    function hideAntiSpamLockOverlay() {
+      const ov = document.getElementById("studentFreezeOverlay");
+      if (ov) {
+        ov.hidden = true;
+        ov.style.display = "none";
+      }
+      document.body.classList.remove("student-screen-frozen");
+    }
+
+    function getOrCreateStudentDeviceId() {
+      const key = "trackpad-browser-device-v1";
+      let id = null;
+      try { id = window.trackpadStudentDeviceId?.() || localStorage.getItem(key) || sessionStorage.getItem(key); } catch {}
+      if (!id || !/^[A-Za-z0-9_-]{20,100}$/.test(id)) {
+        id = (window.crypto?.randomUUID?.() || ("incognito_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2) + "_" + Math.random().toString(36).slice(2)));
+        try { localStorage.setItem(key, id); } catch {}
+        try { sessionStorage.setItem(key, id); } catch {}
+      }
+      return id;
+    }
+
+    function reportStudentAntiSpamWarning() {
+      if (sessionStorage.getItem("handsOnTrackpadTeacherSession") === "true") return;
+      const maxWarnings = Number.isFinite(adminConfig.antiSpamMaxWarnings) ? adminConfig.antiSpamMaxWarnings : 3;
+      const autoLock = maxWarnings > 0;
+      localAntiSpamStrikes += 1;
+
+      if (autoLock && localAntiSpamStrikes >= maxWarnings) {
+        showAntiSpamLockOverlay();
+      }
+
+      const devId = getOrCreateStudentDeviceId();
+      const name = window.trackpadStudentProfile?.getName?.() || "Student (Incognito)";
+      fetch("/api/classroom-state", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          antiSpamWarning: true,
+          deviceId: devId,
+          name,
+          maxWarnings: autoLock ? maxWarnings : 3,
+          autoLock
+        })
+      })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((state) => {
+        if (state && state.studentScreenLocked) {
+          showAntiSpamLockOverlay();
+        } else if (state && state.studentScreenLocked === false && localAntiSpamStrikes >= maxWarnings) {
+          localAntiSpamStrikes = 0;
+          hideAntiSpamLockOverlay();
+        }
+      })
+      .catch(() => {});
+    }
+
+    // Poll classroom-state every 2.5s on student tabs so teacher unlock clears the overlay immediately
+    setInterval(() => {
+      if (sessionStorage.getItem("handsOnTrackpadTeacherSession") === "true") return;
+      const maxWarnings = Number.isFinite(adminConfig.antiSpamMaxWarnings) ? adminConfig.antiSpamMaxWarnings : 3;
+      if (maxWarnings <= 0 || localAntiSpamStrikes < maxWarnings) return;
+      const devId = getOrCreateStudentDeviceId();
+      fetch("/api/classroom-state?deviceId=" + encodeURIComponent(devId), { cache: "no-store", credentials: "same-origin" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((state) => {
+          if (state && state.studentScreenLocked === false) {
+            localAntiSpamStrikes = 0;
+            hideAntiSpamLockOverlay();
+          }
+        })
+        .catch(() => {});
+    }, 2500);
+
+    function triggerAntiSpamCooldown(preset) {
+      reportStudentAntiSpamWarning();
+      ensureAntiSpamUI();
+      const now = performance.now();
+      antiSpamCooldownDuration = preset.pauseMs;
+      antiSpamCooldownUntil = now + preset.pauseMs;
+      recentMissTimestamps = [];
+
+      if (preset.focusClue && adminConfig.autoHintEnabled) {
+        const next = currentItems.find(it => !it.found);
+        if (next) triggerHintForItem(next, preset.pauseMs + 1500);
+      }
+
+      if (antiSpamBannerEl) {
+        antiSpamBannerEl.style.display = "flex";
+        const bar = document.getElementById("antiSpamProgressBar");
+        const txt = document.getElementById("antiSpamCountdownText");
+        if (antiSpamTimerId) clearInterval(antiSpamTimerId);
+        antiSpamTimerId = setInterval(() => {
+          const rem = Math.max(0, antiSpamCooldownUntil - performance.now());
+          const pct = antiSpamCooldownDuration > 0 ? (rem / antiSpamCooldownDuration) * 100 : 0;
+          if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+          if (txt) txt.textContent = `${Math.ceil(rem / 1000)}s`;
+          if (rem <= 0) {
+            clearInterval(antiSpamTimerId);
+            antiSpamTimerId = null;
+            if (antiSpamBannerEl) antiSpamBannerEl.style.display = "none";
+          }
+        }, 80);
+      }
+    }
+
+    canvas.addEventListener("pointerdown", e => {
+      if (!e.shiftKey && performance.now() < antiSpamCooldownUntil) {
+        return;
+      }
       if (e.shiftKey) {
         const r = canvas.getBoundingClientRect();
         console.log(`x: ${Math.round((e.clientX - r.left) * (canvas.width / r.width))}, y: ${Math.round((e.clientY - r.top) * (canvas.height / r.height))}`);
@@ -1200,7 +1807,7 @@
       let bestDist = Infinity;
       currentItems.forEach(item => {
         if (item.found) return;
-        const d = Math.hypot(cx - item.x, cy - item.y);
+        const d = distToItem(cx, cy, item);
         const hitRadius = Math.max(30, item.size * 0.72);
         if (d <= hitRadius && d < bestDist) {
           bestDist = d;
@@ -1209,8 +1816,9 @@
       });
 
       if (hitItem) {
+        recentMissTimestamps = [];
         hitItem.found = true;
-        if (activeHintObj === hitItem.id) activeHintObj = null;
+        if (activeHintObj === hitItem.id) { activeHintObj = null; activeHintArea = null; }
         playTone("found");
         for (let i = 0; i < 16; i++) {
           const a = (i / 16) * Math.PI * 2;
@@ -1233,9 +1841,18 @@
             if (winOverlay) winOverlay.hidden = false;
           }, 320);
         }
-      } else {
+            } else {
         wrongTapEffect = { x: cx, y: cy, until: performance.now() + 360 };
         playTone("miss");
+        const preset = ANTI_SPAM_PRESETS[adminConfig.antiSpamLevel] || ANTI_SPAM_PRESETS.standard;
+        if (preset.pauseMs > 0) {
+          const now = performance.now();
+          recentMissTimestamps = recentMissTimestamps.filter(t => now - t <= preset.windowMs);
+          recentMissTimestamps.push(now);
+          if (recentMissTimestamps.length >= preset.maxMisses) {
+            triggerAntiSpamCooldown(preset);
+          }
+        }
       }
     });
 
@@ -1425,13 +2042,18 @@
       resetZoom(); buildSceneItems();
       playTone("hint");
     });
+        function syncHintButtonVisibility() {
+      const btn = document.getElementById("hintBtn");
+      if (!btn) return;
+      btn.style.display = adminConfig.hintsEnabled ? "" : "none";
+      btn.disabled = !adminConfig.hintsEnabled;
+    }
+    syncHintButtonVisibility();
     document.getElementById("hintBtn")?.addEventListener("click", () => {
       if (!adminConfig.hintsEnabled) return;
       const next = currentItems.find(it => !it.found);
       if (!next) return;
-      activeHintObj = next.id;
-      hintPulseUntil = performance.now() + 3800;
-      renderClueGrid();
+      triggerHintForItem(next, 3800);
       playTone("hint");
     });
 
@@ -1444,25 +2066,191 @@
           adminConfig.hintsEnabled = data.hiddenPicturesHintsEnabled;
           localStorage.setItem("hiddenPicturesHintsEnabled", String(adminConfig.hintsEnabled));
         }
+        if (typeof data.hiddenPicturesAutoHintEnabled === "boolean") {
+          adminConfig.autoHintEnabled = data.hiddenPicturesAutoHintEnabled;
+          localStorage.setItem("hiddenPicturesAutoHintEnabled", String(adminConfig.autoHintEnabled));
+        }
+        syncHintButtonVisibility();
         if (typeof data.hiddenPicturesSoundEnabled === "boolean") {
           adminConfig.soundEnabled = data.hiddenPicturesSoundEnabled;
           localStorage.setItem("hiddenPicturesSoundEnabled", String(adminConfig.soundEnabled));
         }
+        if (typeof data.hiddenPicturesAntiSpamLevel === "string" && ANTI_SPAM_PRESETS[data.hiddenPicturesAntiSpamLevel]) {
+          adminConfig.antiSpamLevel = data.hiddenPicturesAntiSpamLevel;
+          localStorage.setItem("hiddenPicturesAntiSpamLevel", adminConfig.antiSpamLevel);
+          const sel = document.getElementById("antiSpamModeSelect");
+          if (sel) sel.value = adminConfig.antiSpamLevel;
+        }
+        if (typeof data.hiddenPicturesAntiSpamMaxWarnings === "number") {
+          adminConfig.antiSpamMaxWarnings = data.hiddenPicturesAntiSpamMaxWarnings;
+          localStorage.setItem("hiddenPicturesAntiSpamMaxWarnings", String(adminConfig.antiSpamMaxWarnings));
+        }
+        ensureAntiSpamUI();
         const hintBtn = document.getElementById("hintBtn");
         if (hintBtn) hintBtn.style.display = adminConfig.hintsEnabled ? "" : "none";
       } catch {}
     }
 
     resetZoom(); buildSceneItems();
+    ensureAntiSpamUI();
     loadHiddenPictureSettings();
+    setInterval(loadHiddenPictureSettings, 2500);
     requestAnimationFrame(renderFrame);
   </script>
   <script src="game-access.js"></script>
   <script src="freeze-screen.js"></script>
   <script src="student-home-setting.js"></script>
   <script src="input-device-guard.js"></script>
+<script>
+(function() {
+  function fitFifteenClues() {
+    const grids = Array.from(document.querySelectorAll('[class*="clue"]')).filter(el =>
+      el.children.length >= 13 && el.children.length <= 20
+    );
+    grids.forEach(grid => {
+      // Give the sidebar wrapper a little extra breathing room if possible
+      const parent = grid.parentElement;
+      if (parent) {
+        parent.style.setProperty('width', 'auto', 'important');
+        parent.style.setProperty('max-width', '540px', 'important');
+      }
+
+      grid.style.setProperty('display', 'grid', 'important');
+      grid.style.setProperty('grid-template-columns', 'repeat(5, minmax(0, 1fr))', 'important');
+      grid.style.setProperty('column-gap', '8px', 'important');
+      grid.style.setProperty('row-gap', '8px', 'important');
+      grid.style.setProperty('width', '100%', 'important');
+      grid.style.setProperty('align-content', 'start', 'important');
+      grid.style.setProperty('overflow', 'visible', 'important');
+
+      const gridW = grid.getBoundingClientRect().width || 460;
+      const colW = Math.floor((gridW - 32) / 5);
+      const availH = Math.max(360, window.innerHeight - 135);
+      const rowH = Math.floor((availH - 24) / 3);
+      const boxSize = Math.max(48, Math.min(colW - 4, rowH - 32));
+
+      Array.from(grid.children).forEach(card => {
+        card.style.setProperty('width', '100%', 'important');
+        card.style.setProperty('min-width', '0', 'important');
+        card.style.setProperty('max-width', colW + 'px', 'important');
+        card.style.setProperty('padding', '2px', 'important');
+        card.style.setProperty('display', 'flex', 'important');
+        card.style.setProperty('flex-direction', 'column', 'important');
+        card.style.setProperty('align-items', 'center', 'important');
+        card.style.setProperty('box-sizing', 'border-box', 'important');
+
+        // Shrink the white rounded thumbnail wrapper AND the canvas/img inside it
+        const whiteBox = card.firstElementChild;
+        if (whiteBox && whiteBox.tagName !== 'SPAN' && whiteBox.tagName !== 'P') {
+          whiteBox.style.setProperty('width', boxSize + 'px', 'important');
+          whiteBox.style.setProperty('height', boxSize + 'px', 'important');
+          whiteBox.style.setProperty('min-width', '0', 'important');
+          whiteBox.style.setProperty('min-height', '0', 'important');
+          whiteBox.style.setProperty('padding', '4px', 'important');
+          whiteBox.style.setProperty('box-sizing', 'border-box', 'important');
+        }
+        const media = card.querySelector('canvas, img');
+        if (media) {
+          const innerSize = whiteBox && whiteBox !== media ? (boxSize - 8) : boxSize;
+          media.style.setProperty('width', innerSize + 'px', 'important');
+          media.style.setProperty('height', innerSize + 'px', 'important');
+          media.style.setProperty('max-width', '100%', 'important');
+          media.style.setProperty('max-height', '100%', 'important');
+          media.style.setProperty('object-fit', 'contain', 'important');
+        }
+        const lbl = card.lastElementChild;
+        if (lbl && lbl !== whiteBox && lbl !== media) {
+          lbl.style.setProperty('font-size', '11px', 'important');
+          lbl.style.setProperty('line-height', '1.15', 'important');
+          lbl.style.setProperty('margin-top', '3px', 'important');
+          lbl.style.setProperty('text-align', 'center', 'important');
+          lbl.style.setProperty('white-space', 'nowrap', 'important');
+          lbl.style.setProperty('overflow', 'hidden', 'important');
+          lbl.style.setProperty('text-overflow', 'ellipsis', 'important');
+          lbl.style.setProperty('width', '100%', 'important');
+        }
+      });
+    });
+  }
+
+  const obs = new MutationObserver(fitFifteenClues);
+  window.addEventListener('DOMContentLoaded', () => {
+    fitFifteenClues();
+    setTimeout(fitFifteenClues, 150);
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+  window.addEventListener('resize', fitFifteenClues);
+})();
+</script>
+<script>
+(function() {
+  function hideFoundCounter() {
+    document.querySelectorAll('div, span, button, p').forEach(el => {
+      if (el.children.length === 0 && /^FOUND\s+\d+\s*\/\s*\d+$/i.test(el.textContent.trim())) {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    hideFoundCounter();
+    new MutationObserver(hideFoundCounter).observe(document.body, { childList: true, subtree: true, characterData: true });
+
+        // Guided ?calibrate=1: prompts each item name in order and copies the full calibrated items array
+    if (new URLSearchParams(window.location.search).get('calibrate') === '1') {
+      const badge = document.createElement('div');
+      badge.style.cssText = 'position:fixed;bottom:14px;left:14px;z-index:99999;background:#111;color:#0f0;padding:10px 14px;border-radius:10px;font:bold 14px monospace;box-shadow:0 4px 16px rgba(0,0,0,.4);';
+      document.body.appendChild(badge);
+
+      let recorded = [];
+      function getActiveScene() {
+        const titleEl = document.querySelector('[class*="title"], [class*="scene"], header');
+        return (typeof currentScene !== 'undefined' && currentScene) ? currentScene : null;
+      }
+      function updatePrompt() {
+        const sc = getActiveScene();
+        const total = sc ? sc.items.length : 15;
+        if (sc && recorded.length < total) {
+          badge.textContent = `CALIBRATE (${recorded.length + 1}/${total}): Click center of "${sc.items[recorded.length].label}"`;
+        } else if (sc) {
+          badge.textContent = `DONE! All ${total} coordinates copied to clipboard.`;
+        } else {
+          badge.textContent = `CALIBRATE MODE: Click each object on the canvas (${recorded.length} recorded)`;
+        }
+      }
+      setTimeout(updatePrompt, 300);
+
+      document.addEventListener('click', e => {
+        const c = e.target.closest('canvas');
+        if (!c) return;
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        const r = c.getBoundingClientRect();
+        const x = Math.round(((e.clientX - r.left) / r.width) * c.width);
+        const y = Math.round(((e.clientY - r.top) / r.height) * c.height);
+        const sc = getActiveScene();
+        const idx = recorded.length;
+        const tpl = sc && sc.items[idx] ? sc.items[idx] : { type: `item${idx+1}`, size: 32, label: `Item ${idx+1}` };
+        recorded.push(`          { type: "${tpl.type}", x: ${x}, y: ${y}, size: ${tpl.size || 32}, label: "${tpl.label}" }`);
+        const out = `items: [\n${recorded.join(',\n')}\n        ]`;
+        navigator.clipboard?.writeText(out).catch(() => {});
+        console.log(out);
+        updatePrompt();
+      }, true);
+    }
+  });
+})();
+</script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
 
 
 

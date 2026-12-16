@@ -1,0 +1,50 @@
+[
+  {
+    "name": "index.html",
+    "existed": true
+  },
+  {
+    "name": "admin-settings.html",
+    "existed": true
+  },
+  {
+    "name": "admin-settings.js",
+    "existed": true
+  },
+  {
+    "name": "server.js",
+    "existed": true
+  },
+  {
+    "name": "input-device-guard.js",
+    "existed": true
+  },
+  {
+    "name": "games/letter-tile-board/script.js",
+    "existed": false
+  },
+  {
+    "name": "games/letter-tile-board/thumb.svg",
+    "existed": false
+  },
+  {
+    "name": "games/letter-tile-board/home.js",
+    "existed": false
+  },
+  {
+    "name": "games/letter-tile-board/style.css",
+    "existed": false
+  },
+  {
+    "name": "games/letter-tile-board/index.html",
+    "existed": false
+  },
+  {
+    "name": "games/letter-tile-board/model.js",
+    "existed": false
+  },
+  {
+    "name": "games/letter-tile-board/admin.js",
+    "existed": false
+  }
+]

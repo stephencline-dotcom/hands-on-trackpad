@@ -319,6 +319,9 @@
     <h2>Hidden Pictures</h2>
     <p>Control which difficulty categories and individual scenes students can open in Hidden Pictures.</p>
     <p class="admin-task-help">Enable or disable the overall game in Activity Availability above. Use Save Settings below to apply locks.</p>
+        <h3>Gameplay &amp; Hints</h3>
+    <label class="admin-toggle-row" for="hiddenPicturesHintsEnabled"><input id="hiddenPicturesHintsEnabled" type="checkbox"><span>Enable Hint Button (off by default)</span></label>
+    <label class="admin-toggle-row" for="hiddenPicturesAutoHintEnabled"><input id="hiddenPicturesAutoHintEnabled" type="checkbox"><span>Enable Auto-Hint on Repeated Wrong Clicks (off by default)</span></label>
     <h3>Difficulty Categories</h3>
     <label class="admin-toggle-row" for="hpLevelEasyEnabled"><input id="hpLevelEasyEnabled" type="checkbox" checked><span>Easy Category</span></label>
     <label class="admin-toggle-row" for="hpLevelMediumEnabled"><input id="hpLevelMediumEnabled" type="checkbox" checked><span>Medium Category</span></label>
@@ -336,7 +339,14 @@
             <label class="admin-toggle-row" for="hpPuzzleSchoolEnabled"><input id="hpPuzzleSchoolEnabled" type="checkbox" checked><span>Busy Classroom (Medium)</span></label>
             <label class="admin-toggle-row" for="hpPuzzleSnowballEnabled"><input id="hpPuzzleSnowballEnabled" type="checkbox" checked><span>Snowball Fight (Medium)</span></label>
             <label class="admin-toggle-row" for="hpPuzzleStoreEnabled"><input id="hpPuzzleStoreEnabled" type="checkbox" checked><span>General Store (Medium)</span></label>
+            <label class="admin-toggle-row" for="hpPuzzleLivingRoomEnabled"><input id="hpPuzzleLivingRoomEnabled" type="checkbox" checked><span>Cozy Living Room (Medium)</span></label>
+            <label class="admin-toggle-row" for="hpPuzzleJuly4Enabled"><input id="hpPuzzleJuly4Enabled" type="checkbox" checked><span>Fourth of July Evening (Medium)</span></label>
+            <label class="admin-toggle-row" for="hpPuzzleRoadEnabled"><input id="hpPuzzleRoadEnabled" type="checkbox" checked><span>Main Street &amp; Country Road (Medium)</span></label>
+            <label class="admin-toggle-row" for="hpPuzzleCircusEnabled"><input id="hpPuzzleCircusEnabled" type="checkbox" checked><span>Grand Circus Big Top (Hard)</span></label>
+            <label class="admin-toggle-row" for="hpPuzzleIceRinkEnabled"><input id="hpPuzzleIceRinkEnabled" type="checkbox" checked><span>Winter Ice Skating Festival (Hard)</span></label>
+            <label class="admin-toggle-row" for="hpPuzzleForestEnabled"><input id="hpPuzzleForestEnabled" type="checkbox" checked><span>Forest Trail Hike (Easy)</span></label>
     <label class="admin-toggle-row" for="hpPuzzleBedroomEnabled"><input id="hpPuzzleBedroomEnabled" type="checkbox" checked><span>Cozy Attic Bedroom (Hard)</span></label>
+    <label class="admin-toggle-row" for="hpPuzzleMarketEnabled"><input id="hpPuzzleMarketEnabled" type="checkbox" checked><span>Outdoor Flea Market (Hard)</span></label>
   </section>
 </section>
 <section class="admin-tab-content" id="panelHarvestHeroes" role="tabpanel" aria-labelledby="tabHarvestHeroes" aria-hidden="true"><section class="admin-task-card" id="harvestHeroesSettings"><h2>Harvest Heroes — First Harvest</h2><p>Three farm jobs: plant and pull carrots; plow, plant and snap corn; then care for a mixed harvest. Original illustrated scenes, picture tools, spoken guidance, and no countdown.</p><p class="admin-task-help">Enable or disable this game in Activity Availability. Use Save Settings below to share changes with students.</p><label class="admin-toggle-row"><input id="harvestHeroesVoiceInstructions" type="checkbox" checked>Spoken instructions</label><label class="admin-toggle-row"><input id="harvestHeroesRequireClickAndDrag" type="checkbox">Require click and drag</label><p class="admin-task-help">Off: click a tool, then click a patch; move the selected tractor along rows. Click a ripe crop, pull up for carrots or move sideways for corn, then click the wagon. On: hold the button while dragging tools, driving the tractor, and carrying crops into the wagon. Incorrect drops return crops safely.</p><label class="admin-task-label" for="harvestHeroesLevelCount">Opening chapter length</label><select id="harvestHeroesLevelCount" class="admin-task-input"><option value="1">1 level — First carrot patch</option><option value="2">2 levels — Add tractor and corn</option><option value="3" selected>3 levels — Complete opening chapter</option></select><p class="admin-task-help">Each new field varies slightly. Carrots need carrot seeds and corn needs corn seeds. Growth pauses during Freeze, hidden tabs, and loss of focus.</p></section></section>
@@ -2683,7 +2693,7 @@
     <script src="freeze-screen.js?v=timer-1"></script>
     <script src="games/pumpkin-studio/admin.js?v=2"></script><script src="games/turkey-design-studio/admin.js?v=1"></script><script src="games/dream-house-studio/admin.js?v=1"></script><script src="games/santa-gravity/admin.js?v=1"></script><script src="games/color-by-number/model.js?v=seasonal2"></script><script src="games/color-by-number/admin.js?v=seasonal2"></script><script src="games/tracing-studio/admin.js?v=boundary6"></script><script src="games/parking-path/admin.js?v=1"></script><script src="games/basket-fall/admin.js?v=round-reactions9"></script><script src="games/on-the-hill/admin.js?v=1"></script><script src="games/worm-dig/admin.js?v=1"></script><script src="games/penguin-drop/admin.js?v=1"></script><script src="games/cookie-studio/admin.js?v=1"></script><script src="games/melon-heist/admin.js?v=1"></script>
     <script src="games/three-little-pigs/admin.js?v=1"></script>
-    <script src="games/hidden-pictures/admin.js?v=2"></script>
+    <script src="games/hidden-pictures/admin.js?v=8"></script>
     <script src="games/harvest-heroes/admin.js?v=1"></script>
     <script src="games/river-trail/visitor-settings.js?v=1"></script>
     <script src="games/river-trail/admin.js?v=visitor-controls-2"></script>
@@ -2694,6 +2704,8 @@
 <script src="games/sheep-roundup/input-settings-admin.js?v=3"></script>
   <script src="games/letter-tile-board/admin.js?v=learning1"></script></body>
 </html>
+
+
 
 
 

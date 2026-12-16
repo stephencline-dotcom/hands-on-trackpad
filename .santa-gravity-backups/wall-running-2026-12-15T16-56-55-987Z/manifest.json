@@ -1,0 +1,22 @@
+[
+  {
+    "path": "games/santa-gravity/core.js",
+    "before": "3f1a685d643d46ab2118387bf6cab962030a244bd8a6587cd3a83360fd12aed3",
+    "after": "2fd8902b18b840e77e8c6d687341d2f93c1d20eb12343c5f2a68428c2f904593"
+  },
+  {
+    "path": "games/santa-gravity/art.js",
+    "before": "8dd549f6392a0282b4dd9e5f0e2cf330e5c8699a294659e32fe84bb5a43c0190",
+    "after": "cce45d12d540f6ab88264a8cb645859048f973aba95c5e835d7192f544d01503"
+  },
+  {
+    "path": "games/santa-gravity/index.html",
+    "before": "10ecb27a60039b1309760efe1675be25ae1cc83db12e1a68ab324a6121e08dab",
+    "after": "7663086d46bfdbe902d248c2eb6d15b8b9b00985172a38ebc8dd98e386c3f55c"
+  },
+  {
+    "path": "admin-settings.html",
+    "before": "d034cf75002b8dd15bc183c005152852a9e9a57ffcb81e8329d3265fd8722e83",
+    "after": "2d54ef40748749a9ae2a66424c7b73321aa2df6c5c7f9e2cdf313a97ce34ae3c"
+  }
+]
