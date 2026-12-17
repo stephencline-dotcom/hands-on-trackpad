@@ -1,0 +1,47 @@
+/* Car Game only: road geometry matches getRoadGeometry/getRoadBoundsAtBottom.
+   Draw the pavement without requiring the optional road.png artwork. */
+body.car-page #carBoard {
+  background-color: #b9e2e4 !important;
+}
+body.car-page #carBoard > .car-road {
+  position: absolute;
+  inset: 40% 5% 0 !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  background: linear-gradient(180deg, #596164, #363d41) !important;
+  clip-path: polygon(46.5% 18%, 53.5% 18%, 100% 100%, 0 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+body.car-page #carBoard > .car-road::before {
+  content: none !important;
+}
+body.car-page #carBoard > .car-road > .car-center-line {
+  position: absolute;
+  left: 50% !important;
+  right: auto !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 4% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  clip-path: polygon(46% 18%, 54% 18%, 100% 100%, 0 100%);
+  background: none !important;
+  pointer-events: none;
+}
+body.car-page #carBoard > .car-road > .car-center-line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, #fff 0 12px, transparent 12px 36px);
+  background-size: 100% 36px;
+  animation: carRoadRepairLaneFlow 400ms linear infinite;
+}
+@keyframes carRoadRepairLaneFlow {
+  from { background-position: center 0; }
+  to { background-position: center 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.car-page #carBoard > .car-road > .car-center-line::before { animation: none; }
+}

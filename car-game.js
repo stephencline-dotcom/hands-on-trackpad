@@ -21,12 +21,12 @@ const BIRD_IMAGE = "images/bird.png";
 const AIRPLANE_IMAGE = "images/airplane.png";
 const GASPUMP_IMAGE = "images/gaspump.png";
 const CAR_LEVEL_BACKGROUNDS = [
-  "images/roadbackground.png",
-  "images/tent.png",
-  "images/living-room.png",
-  "images/yar.png",
-  "images/beach.png",
-  "images/desert.png",
+  "images/car-road-scenes/forest.svg",
+  "images/car-road-scenes/campground.svg",
+  "images/car-road-scenes/countryside.svg",
+  "images/car-road-scenes/coast.svg",
+  "images/car-road-scenes/autumn.svg",
+  "images/car-road-scenes/desert.svg",
 ];
 
 const SETTINGS_API_PATH = "/api/settings";
@@ -786,31 +786,62 @@ function getRoadGeometry() {
   return {
     centerX: roadLeft + roadWidth / 2,
     topRoadY: roadTop + roadHeight * 0.18,
-    bottomRoadY: carBoard.clientHeight - playerCar.offsetHeight * 0.42,
+    bottomRoadY: carBoard.clientHeight - getPlayerCarBottomInset() - playerCar.offsetHeight * 0.42,
     topLaneOffset: roadWidth * 0.035,
     bottomLaneOffset: roadWidth * 0.215,
   };
 }
 
-function getRoadBoundsAtBottom() {
-  if (!carBoard || !carRoad) {
-    return { left: 0, right: 0 };
-  }
-
-  const boardRect = carBoard.getBoundingClientRect();
-  const roadRect = carRoad.getBoundingClientRect();
-  const carWidth = playerCar ? playerCar.offsetWidth : 0;
-
-  const roadLeft = roadRect.left - boardRect.left;
-  const roadWidth = roadRect.width;
-  const roadCenter = roadLeft + roadWidth / 2;
-  const innerRoadHalfWidth = roadWidth * 0.22;
-  const padding = Math.max(carWidth * 0.4, 8);
-
+// Object-fit image boxes include transparent space. Collide with visible bodies.
+function getCarBodyRect(image, x, top, width, height, isPlayer = false) {
+  const naturalWidth = image?.naturalWidth || (isPlayer ? 1334 : 1280);
+  const naturalHeight = image?.naturalHeight || (isPlayer ? 1920 : 834);
+  const scale = Math.min(width / naturalWidth, height / naturalHeight);
+  const drawnWidth = naturalWidth * scale;
+  const drawnHeight = naturalHeight * scale;
+  const left = x - drawnWidth / 2;
+  const drawnTop = top + (height - drawnHeight) / 2;
+  // The player artwork's upper 60% is empty; mirrors are not crash targets.
+  const body = isPlayer
+    ? { left: 0.09, right: 0.95, top: 0.61, bottom: 0.98 }
+    : { left: 0.10, right: 0.90, top: 0.10, bottom: 0.95 };
   return {
-    left: roadCenter - innerRoadHalfWidth + padding,
-    right: roadCenter + innerRoadHalfWidth - padding,
+    left: left + drawnWidth * body.left,
+    right: left + drawnWidth * body.right,
+    top: drawnTop + drawnHeight * body.top,
+    bottom: drawnTop + drawnHeight * body.bottom,
   };
+}
+
+function getPlayerCarBottomInset() {
+  return carBoard ? clamp(carBoard.clientHeight * 0.12, 32, 84) : 32;
+}
+
+function getPlayerCarBodyRect() {
+  if (!carBoard || !playerCar) return null;
+  const bottomInset = getPlayerCarBottomInset();
+  const bottom = `${bottomInset}px`;
+  if (playerCar.style.bottom !== bottom) playerCar.style.bottom = bottom;
+  return getCarBodyRect(playerCar, carX,
+    carBoard.clientHeight - bottomInset - playerCar.offsetHeight,
+    playerCar.offsetWidth, playerCar.offsetHeight, true);
+}
+
+function getRoadBoundsAtBottom() {
+  if (!carBoard || !carRoad || !playerCar) return { left: 0, right: 0 };
+  const road = getRoadGeometry();
+  const roadWidth = carRoad.getBoundingClientRect().width;
+  const body = getPlayerCarBodyRect();
+  // Keep the entire visible car on the pavement at its uppermost point.
+  const depth = clamp((body.top - road.topRoadY) /
+    Math.max(1, carBoard.clientHeight - road.topRoadY), 0, 1);
+  const halfRoad = roadWidth * lerp(0.035, 0.5, depth);
+  const leftBodyOffset = carX - body.left;
+  const rightBodyOffset = body.right - carX;
+  const left = road.centerX - halfRoad + leftBodyOffset + 6;
+  const right = road.centerX + halfRoad - rightBodyOffset - 6;
+  if (left > right) return { left: road.centerX, right: road.centerX };
+  return { left, right };
 }
 
 function updateTargetFromPointer(event) {
@@ -1093,57 +1124,14 @@ function removeObstacle(id) {
 }
 
 function isCollidingWithPlayer(obstacle, obstacleState) {
-  if (!carBoard || !playerCar) {
-    return false;
-  }
-
-  if (obstacle.type !== "car" || obstacle.isPast) {
-    return false;
-  }
-
-  const carWidth = playerCar.offsetWidth;
-  const carHeight = playerCar.offsetHeight;
-  const carCenterY = carBoard.clientHeight - 2 - carHeight / 2;
-
-  const minCrashWidth = carWidth * 0.55;
-  const minCrashHeight = carHeight * 0.55;
-  const isCrashEligible = obstacleState.width >= minCrashWidth || obstacleState.height >= minCrashHeight;
-  if (!isCrashEligible) {
-    return false;
-  }
-
-  /*
-   * Rectangle overlap determines whether a crash occurred.
-   * Do not reject the obstacle early on shorter boards:
-   * its visual size may become collision-eligible near the
-   * exact moment it reaches the player's depth.
-   */
-  // Smaller hitboxes keep near-miss visuals from counting as crashes.
-  const carHitboxWidth = carWidth * 0.6;
-  const carHitboxHeight = carHeight * 0.7;
-  const obstacleHitboxWidth = obstacleState.width * 0.6;
-  const obstacleHitboxHeight = obstacleState.height * 0.7;
-
-  const carRect = {
-    left: carX - carHitboxWidth / 2,
-    right: carX + carHitboxWidth / 2,
-    top: carCenterY - carHitboxHeight / 2,
-    bottom: carCenterY + carHitboxHeight / 2,
-  };
-
-  const obstacleRect = {
-    left: obstacleState.x - obstacleHitboxWidth / 2,
-    right: obstacleState.x + obstacleHitboxWidth / 2,
-    top: obstacleState.y - obstacleHitboxHeight / 2,
-    bottom: obstacleState.y + obstacleHitboxHeight / 2,
-  };
-
-  return (
-    obstacleRect.left < carRect.right &&
-    obstacleRect.right > carRect.left &&
-    obstacleRect.top < carRect.bottom &&
-    obstacleRect.bottom > carRect.top
-  );
+  if (!carBoard || !playerCar || obstacle.type !== "car" ||
+      obstacle.isPast || hasCarPassedPlayerDepth(obstacleState, obstacle)) return false;
+  const carRect = getPlayerCarBodyRect();
+  // Traffic is centered at state.y by its CSS transform.
+  const traffic = getCarBodyRect(obstacle.node, obstacleState.x, obstacleState.y - obstacleState.height / 2,
+    obstacleState.width, obstacleState.height);
+  return traffic.left < carRect.right && traffic.right > carRect.left &&
+    traffic.top < carRect.bottom && traffic.bottom > carRect.top;
 }
 
 function isCollectingGasPump(obstacle, obstacleState) {
@@ -1153,7 +1141,7 @@ function isCollectingGasPump(obstacle, obstacleState) {
 
   const carWidth = playerCar.offsetWidth;
   const carHeight = playerCar.offsetHeight;
-  const carCenterY = carBoard.clientHeight - 2 - carHeight / 2;
+  const carCenterY = carBoard.clientHeight - getPlayerCarBottomInset() - carHeight / 2;
 
   const minPickupWidth = carWidth * GASPUMP_PICKUP_MIN_SIZE_RATIO;
   const minPickupHeight = carHeight * GASPUMP_PICKUP_MIN_SIZE_RATIO;
@@ -1206,28 +1194,17 @@ function hasPassedPlayerDepth(obstacleState) {
    * Gas pumps remain behind the player until they have
    * completely cleared the player's car.
    */
-  const playerBottomY = carBoard.clientHeight - 2;
+  const playerBottomY = carBoard.clientHeight - getPlayerCarBottomInset();
   return obstacleState.y >= playerBottomY;
 }
 
-function hasCarPassedPlayerDepth(obstacleState) {
-  if (!carBoard || !playerCar) {
-    return false;
-  }
-
-  /*
-   * Keep traffic collision-active while it approaches and
-   * crosses the player's crash area. Once its center moves
-   * below that area, it is safely past and moves forward.
-   */
-  const carHeight = playerCar.offsetHeight;
-  const carCenterY =
-    carBoard.clientHeight - 2 - carHeight / 2;
-
-  const passY =
-    carCenterY + carHeight * 0.38;
-
-  return obstacleState.y >= passY;
+function hasCarPassedPlayerDepth(obstacleState, obstacle) {
+  if (!carBoard || !playerCar) return false;
+  const carRect = getPlayerCarBodyRect();
+  const traffic = getCarBodyRect(obstacle?.node, obstacleState.x, obstacleState.y - obstacleState.height / 2,
+    obstacleState.width, obstacleState.height);
+  // Once the entire traffic body clears ours, this car can never crash us again.
+  return traffic.top >= carRect.bottom + 2;
 }
 
 function getCarSpawnIntervalMs() {
@@ -1465,16 +1442,10 @@ function updateObstacles(dtMs) {
      * safely passed without colliding.
      */
     if (obstacle.type === "car") {
-      const passedPlayerDepth =
-        hasCarPassedPlayerDepth(state);
-
-      if (
-        passedPlayerDepth &&
-        !obstacle.isPast &&
-        carObstaclesTop
-      ) {
+      const passedPlayerDepth = hasCarPassedPlayerDepth(state, obstacle);
+      if (passedPlayerDepth && !obstacle.isPast) {
         obstacle.isPast = true;
-        carObstaclesTop.appendChild(obstacle.node);
+        if (carObstaclesTop) carObstaclesTop.appendChild(obstacle.node);
       }
     }
 
