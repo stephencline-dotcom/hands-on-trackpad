@@ -7,7 +7,7 @@
   let requireClickAndDrag=false;
   const adventure=new window.TortoiseAdventure.Adventure(svg,{
     speak:speakDirection,autoSpeak:()=>started&&sound&&voiceInstructions&&!frozen(),dragging:()=>Boolean(drag),
-    instruction:text=>{banner.textContent=requireClickAndDrag?text:text.replace(/\bdrag\b/gi,'move');},reward:()=>{tone(660);tone(830,.09);tone(990,.18);}
+    instruction:text=>{banner.textContent=puzzleInstruction(text);},reward:()=>{tone(660);tone(830,.09);tone(990,.18);}
   });
   const frozen=()=>document.body.classList.contains('student-screen-frozen');
   const sceneSounds=new window.TortoiseSceneSounds(()=>started&&sound&&!frozen()&&!document.hidden);
@@ -228,9 +228,13 @@
     art+=window.TortoiseRouteChallenges?.raftArt(s,i,button,plank)||'';
     return `<g data-machine="${i}">${art}</g>`;
   }
+  function puzzleInstruction(text){
+    if(requireClickAndDrag||!(/\bdrag\b/i.test(text)))return text;
+    return text.replace(/\bdrag\b/gi,'click to pick up and move').replace(/[.!]+$/,'')+'. Click again to put it down.';
+  }
   function speakDirection(text){
     if(!voiceInstructions||!sound||frozen()||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
-    window.speechSynthesis.cancel();const voice=new window.SpeechSynthesisUtterance(requireClickAndDrag?text:text.replace(/\bdrag\b/gi,'move'));voice.lang='en-US';voice.rate=.88;window.speechSynthesis.speak(voice);
+    window.speechSynthesis.cancel();const voice=new window.SpeechSynthesisUtterance(puzzleInstruction(text));voice.lang='en-US';voice.rate=.88;window.speechSynthesis.speak(voice);
   }
   function showDirection(readAloud=false){
     if(!state||state.status!=='playing')return;
@@ -283,17 +287,24 @@
   function cancelPuzzleDrag(){if(!drag)return;const d=drag;drag=null;d.node.style.pointerEvents='';if(svg.hasPointerCapture?.(d.pointer))svg.releasePointerCapture(d.pointer);render();}
   svg.addEventListener('pointerdown',e=>{
     if(frozen()||document.hidden||state?.status!=='playing')return;
+    if(!requireClickAndDrag){
+      if(e.button!==0||e.isPrimary===false)return;
+      // A second click drops the held piece, including over empty scene space.
+      if(drag){e.preventDefault();finishPuzzleDrag(e);return;}
+    }
     const node=e.target.closest('[data-part]');if(!node)return;
-    if(node.classList.contains('draggable')){if(!drag)beginPuzzleDrag(node,e);e.preventDefault();}
+    if(node.classList.contains('draggable')){
+      if(!drag){beginPuzzleDrag(node,e);if(!requireClickAndDrag)banner.textContent='Move to the glowing outline. Click again to put it down.';}
+      e.preventDefault();
+    }
     else if(!drag)act(Number(node.dataset.i),node.dataset.part);
   });
   svg.addEventListener('pointermove',e=>{
     if(frozen()||document.hidden||state?.status!=='playing'){cancelPuzzleDrag();return;}
-    if(!drag&&!requireClickAndDrag){const node=e.target.closest('[data-part]');if(node?.classList.contains('draggable'))beginPuzzleDrag(node,e);}
     if(!drag)return;
+    if(!requireClickAndDrag&&e.pointerId!==drag.pointer)return;
     if(requireClickAndDrag&&!(e.buttons&1)){cancelPuzzleDrag();return;}
     const p=point(e);drag.node.setAttribute('transform',`translate(${p.x-drag.start.x},${p.y-drag.start.y})`);
-    if(!requireClickAndDrag&&isPuzzleDrop(e))finishPuzzleDrag(e);
   });
   svg.addEventListener('pointerup',e=>{if(requireClickAndDrag)finishPuzzleDrag(e);});
   svg.addEventListener('pointercancel',cancelPuzzleDrag);
