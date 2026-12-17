@@ -5,3 +5,4 @@
 #flightCue{position:absolute;left:50%;bottom:35px;transform:translateX(-50%);border:2px solid #fff2bc;background:#fff9e4ee;border-radius:17px;padding:9px 18px;color:#3e6274;font:850 18px system-ui;white-space:nowrap;pointer-events:none;box-shadow:0 3px 12px #28516a33}@media(max-height:600px){#flightCue{font-size:15px;padding:7px 13px}}
 
 .stats{display:none!important;}
+header{display:none!important;}
