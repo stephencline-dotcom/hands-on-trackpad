@@ -886,6 +886,7 @@ function setPressedState(pressed) {
 }
 
 function clearObstacles() {
+  carTrafficLaneQueue = [];
   obstacles.forEach((item) => item.node.remove());
   obstacles = [];
   syncBirdAudio();
@@ -893,19 +894,26 @@ function clearObstacles() {
   syncGasFillAudio();
 }
 
-function spawnCarObstacle() {
-  if (!carObstacles || !gameActive) {
-    return;
+// Each short traffic pattern challenges the center and both side lanes.
+let carTrafficLaneQueue = [];
+function nextCarTrafficLane() {
+  if (!carTrafficLaneQueue.length) {
+    const side = Math.random() < 0.5 ? "left" : "right";
+    carTrafficLaneQueue = ["center", side, "center", side === "left" ? "right" : "left"];
   }
+  return carTrafficLaneQueue.shift();
+}
 
+function spawnCarObstacle() {
+  if (!carObstacles || !gameActive) return;
+  // Stagger rows, including with unusually low teacher-selected traffic speeds.
+  if (obstacles.some(item => item.type === "car" && !item.isPast && item.progress < 0.28)) return;
   const node = document.createElement("img");
   node.className = "car-obstacle car-traffic";
   node.alt = "";
   node.setAttribute("aria-hidden", "true");
   node.src = OBSTACLE_IMAGES[Math.floor(Math.random() * OBSTACLE_IMAGES.length)];
-
-  const lane = Math.random() < 0.5 ? "left" : "right";
-
+  const lane = nextCarTrafficLane();
   carObstacles.appendChild(node);
   obstacles.push({ id: nextObstacleId, node, type: "car", lane, progress: 0 });
   nextObstacleId += 1;
@@ -1041,7 +1049,7 @@ function getObstacleScreenState(obstacle) {
     }
     obstacle.prevX = x;
   } else {
-    x = obstacle.lane === "left" ? road.centerX - laneOffset : road.centerX + laneOffset;
+    x = obstacle.lane === "center" ? road.centerX : obstacle.lane === "left" ? road.centerX - laneOffset : road.centerX + laneOffset;
     if (obstacle.type === "gaspump") {
       const pumpProgress = clamp(
         (rawProgress - GASPUMP_START_PROGRESS) / (GASPUMP_END_PROGRESS - GASPUMP_START_PROGRESS),
