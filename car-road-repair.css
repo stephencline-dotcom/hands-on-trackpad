@@ -23,7 +23,7 @@ body.car-page #carBoard > .car-road > .car-center-line {
   right: auto !important;
   top: 0 !important;
   bottom: 0 !important;
-  width: 4% !important;
+  width: clamp(6px, 1%, 12px) !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   clip-path: polygon(46% 18%, 54% 18%, 100% 100%, 0 100%);

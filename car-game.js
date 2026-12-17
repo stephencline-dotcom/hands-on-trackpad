@@ -129,10 +129,10 @@ drivingAudio.preload = "auto";
 drivingAudio.volume = 0.35;
 
 honkAudio.preload = "auto";
-honkAudio.volume = 0.25;
+honkAudio.volume = 0.08;
 
 crashAudio.preload = "auto";
-crashAudio.volume = 0.7;
+crashAudio.volume = 0.12;
 
 wingflapAudio.loop = true;
 wingflapAudio.preload = "auto";
@@ -894,19 +894,23 @@ function clearObstacles() {
   syncGasFillAudio();
 }
 
-// Each short traffic pattern challenges the center and both side lanes.
+// Traffic challenges the space beside the center line without driving on it.
 let carTrafficLaneQueue = [];
 function nextCarTrafficLane() {
   if (!carTrafficLaneQueue.length) {
-    const side = Math.random() < 0.5 ? "left" : "right";
-    carTrafficLaneQueue = ["center", side, "center", side === "left" ? "right" : "left"];
+    carTrafficLaneQueue = Math.random() < 0.5
+      ? ["insideLeft", "right", "insideRight", "left"]
+      : ["insideRight", "left", "insideLeft", "right"];
   }
   return carTrafficLaneQueue.shift();
 }
 
+function getCarCenterStripeWidth() {
+  return carRoad ? clamp(carRoad.getBoundingClientRect().width * 0.01, 6, 12) : 6;
+}
+
 function spawnCarObstacle() {
   if (!carObstacles || !gameActive) return;
-  // Stagger rows, including with unusually low teacher-selected traffic speeds.
   if (obstacles.some(item => item.type === "car" && !item.isPast && item.progress < 0.28)) return;
   const node = document.createElement("img");
   node.className = "car-obstacle car-traffic";
@@ -1114,6 +1118,14 @@ function getObstacleScreenState(obstacle) {
             )
           : lerp(16, playerHeight * 1.32, curvedProgress);
 
+  if (obstacle.type === "car" && (obstacle.lane === "insideLeft" || obstacle.lane === "insideRight")) {
+    // Match object-fit: contain so even the visible mirrors clear the paint.
+    const naturalWidth = obstacle.node?.naturalWidth || 1280;
+    const naturalHeight = obstacle.node?.naturalHeight || 834;
+    const drawnWidth = naturalWidth * Math.min(width / naturalWidth, height / naturalHeight);
+    const offset = drawnWidth / 2 + getCarCenterStripeWidth() / 2 + 2;
+    x = road.centerX + (obstacle.lane === "insideLeft" ? -offset : offset);
+  }
   return { x, y, width, height };
 }
 
