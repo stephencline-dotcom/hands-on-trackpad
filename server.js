@@ -296,6 +296,8 @@ function parseSheepRoundupExtraSheep(value) {
   const n = Number(value);
   return Number.isFinite(n) ? Math.min(5, Math.max(0, Math.floor(n))) : 0;
 }
+const { normalizeDragonFireIntervals } = require("./games/moving-sound-mini-game/dragon-fire-settings.js");
+
 const DEFAULT_SETTINGS = {
   homeCardOrder: [],
   studentHomeButtonEnabled: true,
@@ -327,6 +329,7 @@ const DEFAULT_SETTINGS = {
   lightTapStartingDifficulty: "easy",
   tracingStudioDifficulty: "easy",
   streetCarGameActive: true,
+  dragonFireIntervalsByLevel: normalizeDragonFireIntervals(null),
   dragonDodgeGameActive: true,
   firefighterRescueGameActive: true,
   martianMadnessGameActive: true,
@@ -1019,6 +1022,7 @@ function loadSettings() {
         data.streetCarGameActive,
         DEFAULT_SETTINGS.streetCarGameActive
       ),
+      dragonFireIntervalsByLevel: normalizeDragonFireIntervals(data.dragonFireIntervalsByLevel),
       dragonDodgeGameActive: parseTaskEnabled(
         data.dragonDodgeGameActive,
         DEFAULT_SETTINGS.dragonDodgeGameActive
@@ -1541,6 +1545,7 @@ function saveSettings(settings) {
       settings.streetCarGameActive ?? existing.streetCarGameActive,
       DEFAULT_SETTINGS.streetCarGameActive
     ),
+    dragonFireIntervalsByLevel: normalizeDragonFireIntervals(settings.dragonFireIntervalsByLevel ?? existing.dragonFireIntervalsByLevel),
     dragonDodgeGameActive: parseTaskEnabled(
       settings.dragonDodgeGameActive ?? existing.dragonDodgeGameActive,
       DEFAULT_SETTINGS.dragonDodgeGameActive

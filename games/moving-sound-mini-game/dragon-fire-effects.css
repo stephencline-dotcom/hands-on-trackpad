@@ -1,0 +1,4 @@
+/* Dragon Dodge only; the knight effect never changes a score or target. */
+.castle-gilead.is-sooty {filter:brightness(0);transition:filter .2s,opacity .35s;}
+.castle-gilead.is-sooty-gone {opacity:0;visibility:hidden;}
+.dragon-number {position:absolute;top:0;right:8px;min-width:22px;padding:2px 4px;border-radius:50%;background:#fff3c3;color:#542d27;border:2px solid #80533e;font:bold 13px/1.2 sans-serif;text-align:center;pointer-events:none;z-index:6;}

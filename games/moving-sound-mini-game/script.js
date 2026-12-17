@@ -2174,6 +2174,7 @@ async function loadAdminSettingsFromServer() {
 
     const settings =
       await response.json();
+    dragonFireIntervalsByLevel = window.DragonFireSettings.normalizeDragonFireIntervals(settings?.dragonFireIntervalsByLevel);
 
     lightTapUnlimited = settings?.lightTapNoTimeLimit === true;
     try { localStorage.setItem('lightTapNoTimeLimit', String(lightTapUnlimited)); } catch {}
@@ -3903,6 +3904,28 @@ function endCarGame(message) {
   }
 }
 
+let dragonFireIntervalsByLevel = window.DragonFireSettings.normalizeDragonFireIntervals(null);
+let gileadFireHits = 0, gileadSootTimeLeft = 0;
+function dragonFireDelayFor(dragon) {
+  const slot = dragonGameState.dragons.indexOf(dragon);
+  const value = dragonFireIntervalsByLevel[dragonGameState.currentLevelIndex]?.[slot];
+  return typeof value === 'number' ? value : randomBetween(dragonGameState.fireDelayMin, dragonGameState.fireDelayMax);
+}
+function resetGileadSoot() {
+  gileadFireHits = 0; gileadSootTimeLeft = 0;
+  dragonGameState.lastGileadHitAt = -Infinity;
+  gileadElement?.classList.remove('is-sooty','is-sooty-gone');
+  gileadOuchElement?.classList.remove('is-visible');
+}
+function stepGileadSoot(delta) {
+  if (gileadFireHits < 3 || gileadSootTimeLeft <= 0) return;
+  gileadSootTimeLeft = Math.max(0, gileadSootTimeLeft - delta);
+  if (gileadSootTimeLeft === 0) {
+    gileadElement?.classList.add('is-sooty-gone');
+    gileadOuchElement?.classList.remove('is-visible');
+  }
+}
+
 function createDragonFromElement(element) {
   return {
     element,
@@ -4106,6 +4129,11 @@ function ensureDragonPool(size) {
     const dragon = dragonGameState.dragons.pop();
     dragon.element.remove();
   }
+  dragonGameState.dragons.forEach((dragon,index) => {
+    let badge = dragon.element.querySelector('.dragon-number');
+    if (!badge) {badge=document.createElement('span');badge.className='dragon-number';badge.setAttribute('aria-hidden','true');dragon.element.appendChild(badge);}
+    badge.textContent=String(index+1);
+  });
 }
 
 function resetDragon(dragon) {
@@ -4115,7 +4143,7 @@ function resetDragon(dragon) {
   dragon.vy = (Math.random() < 0.5 ? -1 : 1) * randomBetween(dragonGameState.speedMin * 0.78, dragonGameState.speedMax * 0.82);
   dragon.isFiring = false;
   dragon.fireTimeLeft = 0;
-  dragon.nextFireIn = randomBetween(dragonGameState.fireDelayMin, dragonGameState.fireDelayMax);
+  dragon.nextFireIn = dragonFireDelayFor(dragon);
   positionDragon(dragon);
 }
 
@@ -4134,18 +4162,16 @@ function showGileadOuch() {
 }
 
 function checkGileadFireHit(timestamp) {
-  if (!gileadElement) {
+  if (!gileadElement || gileadFireHits >= 3) {
     return;
   }
 
-  if (timestamp - dragonGameState.lastGileadHitAt < 800) {
-    return;
-  }
+  // Count distinct breaths, even when several dragons hit in quick succession.
 
   const gileadRect = gileadElement.getBoundingClientRect();
 
   for (const dragon of dragonGameState.dragons) {
-    if (!dragon.isFiring || !dragon.fireElement) {
+    if (!dragon.isFiring || !dragon.fireElement || dragon.gileadHitThisBreath) {
       continue;
     }
 
@@ -4156,6 +4182,9 @@ function checkGileadFireHit(timestamp) {
     }
 
     dragonGameState.lastGileadHitAt = timestamp;
+    dragon.gileadHitThisBreath = true;
+    gileadFireHits += 1;
+    if (gileadFireHits === 3) {gileadSootTimeLeft=1.2;gileadElement.classList.add('is-sooty');}
     setDragonStatus('Ouch!');
     showGileadOuch();
     return;
@@ -4165,7 +4194,7 @@ function checkGileadFireHit(timestamp) {
 function calmDragonFire(dragon, success) {
   dragon.isFiring = false;
   dragon.fireTimeLeft = 0;
-  dragon.nextFireIn = randomBetween(dragonGameState.fireDelayMin, dragonGameState.fireDelayMax);
+  dragon.nextFireIn = dragonFireDelayFor(dragon);
 
   if (success) {
     recordCorrectAttempt(dragonGameState);
@@ -4177,6 +4206,7 @@ function calmDragonFire(dragon, success) {
 }
 
 function triggerDragonFire(dragon) {
+  dragon.gileadHitThisBreath = false;
   dragon.isFiring = true;
   dragon.fireTimeLeft = randomBetween(dragonGameState.fireDurationMin, dragonGameState.fireDurationMax);
   dragon.nextFireIn = 0;
@@ -4240,6 +4270,7 @@ function startDragonLevel(index) {
 
   dragonGameState.currentLevelIndex = index;
   dragonGameState.levelHits = 0;
+  resetGileadSoot();
   applyDragonLevelFromConfig(index);
   ensureDragonPool(dragonGameState.dragonCount);
 
@@ -4753,6 +4784,7 @@ function stepDragonGame(timestamp) {
     return;
   }
 
+  stepGileadSoot(delta);
   checkGileadFireHit(timestamp);
 
   if (dragonGameState.levelHits >= dragonGameState.levelGoal) {

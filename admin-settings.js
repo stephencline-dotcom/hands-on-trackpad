@@ -4822,6 +4822,7 @@ async function saveTask1Settings() {
         ...window.PumpkinStudioSettings.snapshot(),
         ...window.TurkeyStudioSettings.snapshot(),
         ...window.HouseStudioSettings.snapshot(),
+        ...window.DragonFireTimingSettings.snapshot(),
         ...window.ChristmasFuriousSettings.snapshot(),
         ...window.SantaGravitySettings.snapshot(),
         ...window.ColorNumberSettings.snapshot(),
