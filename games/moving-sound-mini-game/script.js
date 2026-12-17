@@ -4129,11 +4129,6 @@ function ensureDragonPool(size) {
     const dragon = dragonGameState.dragons.pop();
     dragon.element.remove();
   }
-  dragonGameState.dragons.forEach((dragon,index) => {
-    let badge = dragon.element.querySelector('.dragon-number');
-    if (!badge) {badge=document.createElement('span');badge.className='dragon-number';badge.setAttribute('aria-hidden','true');dragon.element.appendChild(badge);}
-    badge.textContent=String(index+1);
-  });
 }
 
 function resetDragon(dragon) {
