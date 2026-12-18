@@ -328,7 +328,7 @@
     const uiCtx = uiCanvas.getContext("2d");
     const undoBtn = document.getElementById("undoBtn");
 
-    let width = 800, height = 600, slingX = 400, slingY = 550, rangeTargets = [];
+    let width = 800, height = 600, slingX = 400, slingY = 465, rangeTargets = [];
 
     // Step-by-step Undo History Stack
     const MAX_UNDO_STEPS = 40;
@@ -734,7 +734,7 @@
       tmp.width = paintCanvas.width; tmp.height = paintCanvas.height;
       if (tmp.width > 0 && tmp.height > 0) tmp.getContext("2d").drawImage(paintCanvas, 0, 0);
       width = Math.floor(rect.width); height = Math.floor(rect.height);
-      slingX = Math.floor(width / 2); slingY = Math.floor(height - 46);
+      slingX = Math.floor(width / 2); slingY = Math.floor(height - 135);
       [paintCanvas, outlineCanvas, uiCanvas].forEach(c => { c.width = width; c.height = height; });
       if (tmp.width > 0 && tmp.height > 0) paintCtx.drawImage(tmp, 0, 0);
       const tplId = TEMPLATES[currentIndex].id;
@@ -745,8 +745,8 @@
     document.getElementById("clearBtn").addEventListener("click", () => {
       saveUndoSnapshot();
       paintCtx.clearRect(0, 0, width, height);
-      rangeTargets.forEach(t => t.hit = false);
-      drawTemplateOutline(TEMPLATES[currentIndex].id);
+      outlineCtx.clearRect(0, 0, width, height);
+      rangeTargets = [];
       playSound("select");
     });
     document.getElementById("saveBtn").addEventListener("click", () => {
