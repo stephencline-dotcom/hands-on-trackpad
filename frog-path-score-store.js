@@ -24,14 +24,14 @@ function apply(doc,r){
  if(old===times[i]&&oldAttempts===attempts[i]&&prev.name===r.name)return doc;
  return {...doc,revision:crypto.randomUUID(),students:{...doc.students,[r.studentId]:{name:r.name,times,attempts}}};
 }
-function leaderboard(doc){return Object.entries(doc.students).map(([id,v])=>{
+function leaderboard(doc,limit=3){return Object.entries(doc.students).map(([id,v])=>{
  const times=Array.isArray(v.times)?v.times:[];
  const completed=times.map((t,i)=>Number.isInteger(t)&&t>=100&&t<=3600000?i:-1).filter(i=>i>=0);
  const level=completed.length?Math.max(...completed)+1:0;
  const counts=completed.map(i=>v.attempts?.[i]);
  const known=counts.every(n=>Number.isInteger(n)&&n>=1&&n<=100000);
  return {id,name:cleanName(v.name)||'Student',levels:level,attempts:known?counts.reduce((a,b)=>a+b,0):null,totalMs:completed.reduce((sum,i)=>sum+times[i],0)};
- }).filter(v=>v.levels>0).sort((a,b)=>b.levels-a.levels||a.totalMs-b.totalMs||a.name.localeCompare(b.name)||a.id.localeCompare(b.id)).slice(0,3).map(({name,levels,attempts,totalMs})=>({name,levels,attempts,totalMs}));}
+ }).filter(v=>v.levels>0).sort((a,b)=>b.levels-a.levels||a.totalMs-b.totalMs||a.name.localeCompare(b.name)||a.id.localeCompare(b.id)).slice(0,limit).map(({name,levels,attempts,totalMs})=>({name,levels,attempts,totalMs}));}
 function createFrogPathScoreStore({supabase=null,dataDir,classSession="legacy"}){
  if(classSession!=="legacy"&&!/^[A-Za-z0-9_-]{16,100}$/.test(classSession))throw Error("Invalid class session");
  const rowId=classSession==="legacy"?ROW:ROW+"-class-"+classSession;

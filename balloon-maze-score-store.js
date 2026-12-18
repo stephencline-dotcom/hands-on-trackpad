@@ -19,7 +19,7 @@ function apply(doc,r){
  if(old===times[r.level-1]&&prev.name===r.name)return doc;
  return {...doc,revision:crypto.randomUUID(),students:{...doc.students,[r.studentId]:{name:r.name,times}}};
 }
-function leaderboard(doc){return Object.entries(doc.students).map(([id,v])=>{const times=Array.isArray(v.times)?v.times:[];const good=times.filter(x=>Number.isInteger(x)&&x>=100&&x<=3600000);return {id,name:cleanName(v.name)||'Student',levels:good.length,totalMs:good.reduce((a,b)=>a+b,0)};}).filter(v=>v.levels>0).sort((a,b)=>b.levels-a.levels||a.totalMs-b.totalMs||a.name.localeCompare(b.name)||a.id.localeCompare(b.id)).slice(0,3).map(({name,levels,totalMs})=>({name,levels,totalMs}));}
+function leaderboard(doc,limit=3){return Object.entries(doc.students).map(([id,v])=>{const times=Array.isArray(v.times)?v.times:[];const good=times.filter(x=>Number.isInteger(x)&&x>=100&&x<=3600000);return {id,name:cleanName(v.name)||'Student',levels:good.length,totalMs:good.reduce((a,b)=>a+b,0)};}).filter(v=>v.levels>0).sort((a,b)=>b.levels-a.levels||a.totalMs-b.totalMs||a.name.localeCompare(b.name)||a.id.localeCompare(b.id)).slice(0,limit).map(({name,levels,totalMs})=>({name,levels,totalMs}));}
 function createBalloonMazeScoreStore({supabase=null,dataDir,classSession="legacy"}){
  if(classSession!=="legacy"&&!/^[A-Za-z0-9_-]{16,100}$/.test(classSession))throw Error("Invalid class session");
  const rowId=classSession==="legacy"?ROW:ROW+"-class-"+classSession;

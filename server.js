@@ -2178,7 +2178,7 @@ function serveFile(reqPath, res) {
         html=html.replace(/(<script\b[^>]*\bsrc=["'])([^"']*freeze-screen\.js)(?:\?[^"']*)?(["'][^>]*>)/gi,'$1$2?v=letter-tiles-exempt1$3');
         const missingFreeze=/<script\b[^>]*\bsrc=["'][^"']*freeze-screen\.js(?:\?[^"']*)?["']/i.test(html)?'':'<link rel="stylesheet" href="/freeze-screen.css?v=student-screens1"><script src="/freeze-screen.js?v=letter-tiles-exempt1" defer></script>';
         const screenLink='<script src="/student-screen-controls.js?v=1" defer></script>'+missingFreeze;
-        const script = '<script src="/student-home-setting.js?v=background-read1" defer></script><script src="/score-reset-control.js?v=background-read1" defer></script><script src="/classroom-scores.js?v=balance-ball1" defer></script><script src="/student-profile.js?v=student-screens1" defer></script>'+screenLink;
+        const script = '<script src="/student-home-setting.js?v=background-read1" defer></script><script src="/score-reset-control.js?v=teacher-reports1" defer></script><script src="/classroom-scores.js?v=balance-ball1" defer></script><script src="/student-profile.js?v=student-screens1" defer></script>'+screenLink;
         const page = /<\/head\s*>/i.test(html)
           ? html.replace(/<\/head\s*>/i, script + "</head>")
           : html + script;
@@ -2228,6 +2228,12 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (requestUrl.pathname === "/api/frog-path-scores") {
+      /* Teacher expanded scores: ordinary requests stay Top 3. */
+      const teacherView = req.method === 'GET' ? requestUrl.searchParams.get('teacherView') : null;
+      if (teacherView && !['top10','all'].includes(teacherView)) { sendJson(res,400,{error:'Unknown score view.'});return; }
+      if (teacherView && !(await requireTeacher(req,res))) return;
+      const reportLimit = teacherView === 'all' ? Infinity : teacherView === 'top10' ? 10 : 3;
+
     let classSession;try{classSession=(await globalClassSession.read()).sessionId;}catch{sendJson(res,503,{error:"Class session unavailable."});return;}
     const frogPathScoreStore=frogStore(classSession);
     if (req.method === "DELETE") {
@@ -2246,13 +2252,19 @@ const server = http.createServer(async (req, res) => {
       const options = supabase ? await loadSettingsFromSupabase() : loadSettings();
       const show = options.hoopHopperShowTopScores === true;
       const showNames = show && options.hoopHopperShowScoreNames === true;
-      const scores = show ? frogPathScoreStore.leaderboard(doc).map(v=>showNames?v:{levels:v.levels,attempts:v.attempts,totalMs:v.totalMs}) : [];
-      sendJson(res,200,{show,showNames,scores,sessionId:doc.sessionId,classSession});
+      const scores = show ? frogPathScoreStore.leaderboard(doc,reportLimit).map(v=>showNames?v:{levels:v.levels,attempts:v.attempts,totalMs:v.totalMs}) : [];
+      sendJson(res,200,{teacherView,show,showNames,scores,sessionId:doc.sessionId,classSession});
     } catch(error) { sendJson(res,error.status===409?409:error.status===400||error instanceof SyntaxError?400:503,{error:error.status===400?"Invalid result.":"Scores temporarily unavailable."}); }
     return;
   }
 
   if (requestUrl.pathname === "/api/balloon-maze-scores") {
+      /* Teacher expanded scores: ordinary requests stay Top 3. */
+      const teacherView = req.method === 'GET' ? requestUrl.searchParams.get('teacherView') : null;
+      if (teacherView && !['top10','all'].includes(teacherView)) { sendJson(res,400,{error:'Unknown score view.'});return; }
+      if (teacherView && !(await requireTeacher(req,res))) return;
+      const reportLimit = teacherView === 'all' ? Infinity : teacherView === 'top10' ? 10 : 3;
+
     let classSession;try{classSession=(await globalClassSession.read()).sessionId;}catch{sendJson(res,503,{error:"Class session unavailable."});return;}
     const balloonMazeScoreStore=balloonStore(classSession);
     if (req.method === "DELETE") {
@@ -2269,8 +2281,8 @@ const server = http.createServer(async (req, res) => {
       const options = supabase ? await loadSettingsFromSupabase() : loadSettings();
       const show = options.hoopHopperShowTopScores === true;
       const showNames = show && options.hoopHopperShowScoreNames === true;
-      const scores = show ? balloonMazeScoreStore.leaderboard(doc).map(v=>showNames?v:{levels:v.levels,attempts:v.attempts,totalMs:v.totalMs}) : [];
-      sendJson(res,200,{show,showNames,scores,sessionId:doc.sessionId,classSession});
+      const scores = show ? balloonMazeScoreStore.leaderboard(doc,reportLimit).map(v=>showNames?v:{levels:v.levels,attempts:v.attempts,totalMs:v.totalMs}) : [];
+      sendJson(res,200,{teacherView,show,showNames,scores,sessionId:doc.sessionId,classSession});
     } catch(error) { sendJson(res,error.status===409?409:error.status===400||error instanceof SyntaxError?400:503,{error:error.status===400?"Invalid result.":"Scores temporarily unavailable."}); }
     return;
   }
@@ -2288,6 +2300,11 @@ const server = http.createServer(async (req, res) => {
         sendJson(res,200,{reset:true});
         return;
       }
+      /* Teacher expanded scores: ordinary requests stay Top 3. */
+      const teacherView = req.method === 'GET' ? requestUrl.searchParams.get('teacherView') : null;
+      if (teacherView && !['top10','all'].includes(teacherView)) { sendJson(res,400,{error:'Unknown score view.'});return; }
+      if (teacherView && !(await requireTeacher(req,res))) return;
+      const reportLimit = teacherView === 'all' ? Infinity : teacherView === 'top10' ? 10 : 3;
       const session = await globalClassSession.read();
       const classSession = session.gameSessions?.[gameKey] || session.sessionId;
       const store=sharedStore(gameKey,classSession);
@@ -2359,7 +2376,7 @@ const server = http.createServer(async (req, res) => {
       } else document = await store.read();
       const options = supabase ? await loadSettingsFromSupabase() : loadSettings();
       const show = options.hoopHopperShowTopScores === true, names = show && options.hoopHopperShowScoreNames === true;
-      sendJson(res, 200, { classSession, scopedBoard: Boolean(session.gameSessions?.[gameKey]), show, showNames: names, scores: (names?document.students.filter(entry=>entry.name):document.students).slice(0,3).map(entry => names ? { score: entry.score, name: entry.name } : { score: entry.score }) });
+      sendJson(res, 200, { classSession, scopedBoard: Boolean(session.gameSessions?.[gameKey]), show, showNames: names, teacherView, scores: (names?document.students.filter(entry=>entry.name):document.students).slice(0,reportLimit).map(entry => names ? { score: entry.score, name: entry.name } : { score: entry.score }) });
     } catch (error) { sendJson(res, error.status === 400 || error instanceof SyntaxError ? 400 : 503, { error: error.status === 400 ? "Invalid score." : "Scores are temporarily unavailable." }); }
     return;
   }
