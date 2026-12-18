@@ -414,6 +414,9 @@ const DEFAULT_SETTINGS = {
   pumpkinStudioGameActive: true,
   turkeyStudioGameActive: true,
   houseStudioGameActive: true,
+  clickSpeedRounds: 14,
+  clickSpeedGentlePace: true,
+  clickSpeedGameActive: true,
   balanceBallLives: 3,
   balanceBallGentlePace: true,
   balanceBallGameActive: true,
@@ -519,6 +522,7 @@ const DEFAULT_SETTINGS = {
   pumpkinStudioVoiceInstructions: true,
   turkeyStudioVoiceInstructions: false,
   houseStudioVoiceInstructions: false,
+  clickSpeedVoiceInstructions: false,
   balanceBallAllowKeyboard: false,
   balanceBallVoiceInstructions: false,
   christmasFuriousClickToFly: false,
@@ -1232,6 +1236,9 @@ function loadSettings() {
       pumpkinStudioGameActive: parseTaskEnabled(data.pumpkinStudioGameActive, true),
       turkeyStudioGameActive: parseTaskEnabled(data.turkeyStudioGameActive, true),
       houseStudioGameActive: parseTaskEnabled(data.houseStudioGameActive, true),
+      clickSpeedRounds: Math.max(1,Math.min(14,Math.round(Number(data.clickSpeedRounds)||14))),
+      clickSpeedGentlePace: parseTaskEnabled(data.clickSpeedGentlePace, true),
+      clickSpeedGameActive: parseTaskEnabled(data.clickSpeedGameActive, true),
       balanceBallLives: Math.max(1,Math.min(10,Math.round(Number(data.balanceBallLives)||3))),
       balanceBallGentlePace: parseTaskEnabled(data.balanceBallGentlePace, true),
       balanceBallGameActive: parseTaskEnabled(data.balanceBallGameActive, true),
@@ -1356,6 +1363,7 @@ function loadSettings() {
       pumpkinStudioVoiceInstructions: parseTaskEnabled(data.pumpkinStudioVoiceInstructions, true),
       turkeyStudioVoiceInstructions: parseTaskEnabled(data.turkeyStudioVoiceInstructions, false),
       houseStudioVoiceInstructions: parseTaskEnabled(data.houseStudioVoiceInstructions, false),
+      clickSpeedVoiceInstructions: parseTaskEnabled(data.clickSpeedVoiceInstructions, false),
       balanceBallAllowKeyboard: parseTaskEnabled(data.balanceBallAllowKeyboard, false),
       balanceBallVoiceInstructions: parseTaskEnabled(data.balanceBallVoiceInstructions, false),
       christmasFuriousClickToFly: parseTaskEnabled(data.christmasFuriousClickToFly, false),
@@ -1810,6 +1818,9 @@ function saveSettings(settings) {
     pumpkinStudioGameActive: parseTaskEnabled(settings.pumpkinStudioGameActive ?? existing.pumpkinStudioGameActive, true),
     turkeyStudioGameActive: parseTaskEnabled(settings.turkeyStudioGameActive ?? existing.turkeyStudioGameActive, true),
     houseStudioGameActive: parseTaskEnabled(settings.houseStudioGameActive ?? existing.houseStudioGameActive, true),
+    clickSpeedRounds: Math.max(1,Math.min(14,Math.round(Number(settings.clickSpeedRounds ?? existing.clickSpeedRounds ?? 14)||14))),
+    clickSpeedGentlePace: parseTaskEnabled(settings.clickSpeedGentlePace ?? existing.clickSpeedGentlePace, true),
+    clickSpeedGameActive: parseTaskEnabled(settings.clickSpeedGameActive ?? existing.clickSpeedGameActive, true),
     balanceBallLives: Math.max(1,Math.min(10,Math.round(Number(settings.balanceBallLives ?? existing.balanceBallLives ?? 3)||3))),
     balanceBallGentlePace: parseTaskEnabled(settings.balanceBallGentlePace ?? existing.balanceBallGentlePace, true),
     balanceBallGameActive: parseTaskEnabled(settings.balanceBallGameActive ?? existing.balanceBallGameActive, true),
@@ -1914,6 +1925,7 @@ function saveSettings(settings) {
     pumpkinStudioVoiceInstructions: parseTaskEnabled(settings.pumpkinStudioVoiceInstructions ?? existing.pumpkinStudioVoiceInstructions, true),
     turkeyStudioVoiceInstructions: parseTaskEnabled(settings.turkeyStudioVoiceInstructions ?? existing.turkeyStudioVoiceInstructions, false),
     houseStudioVoiceInstructions: parseTaskEnabled(settings.houseStudioVoiceInstructions ?? existing.houseStudioVoiceInstructions, false),
+    clickSpeedVoiceInstructions: parseTaskEnabled(settings.clickSpeedVoiceInstructions ?? existing.clickSpeedVoiceInstructions, false),
     balanceBallAllowKeyboard: parseTaskEnabled(settings.balanceBallAllowKeyboard ?? existing.balanceBallAllowKeyboard, false),
     balanceBallVoiceInstructions: parseTaskEnabled(settings.balanceBallVoiceInstructions ?? existing.balanceBallVoiceInstructions, false),
     christmasFuriousClickToFly: parseTaskEnabled(settings.christmasFuriousClickToFly ?? existing.christmasFuriousClickToFly, false),
@@ -2178,7 +2190,7 @@ function serveFile(reqPath, res) {
         html=html.replace(/(<script\b[^>]*\bsrc=["'])([^"']*freeze-screen\.js)(?:\?[^"']*)?(["'][^>]*>)/gi,'$1$2?v=letter-tiles-exempt1$3');
         const missingFreeze=/<script\b[^>]*\bsrc=["'][^"']*freeze-screen\.js(?:\?[^"']*)?["']/i.test(html)?'':'<link rel="stylesheet" href="/freeze-screen.css?v=student-screens1"><script src="/freeze-screen.js?v=letter-tiles-exempt1" defer></script>';
         const screenLink='<script src="/student-screen-controls.js?v=1" defer></script>'+missingFreeze;
-        const script = '<script src="/student-home-setting.js?v=background-read1" defer></script><script src="/score-reset-control.js?v=teacher-reports1" defer></script><script src="/classroom-scores.js?v=balance-ball1" defer></script><script src="/student-profile.js?v=student-screens1" defer></script>'+screenLink;
+        const script = '<script src="/student-home-setting.js?v=background-read1" defer></script><script src="/score-reset-control.js?v=teacher-reports1" defer></script><script src="/classroom-scores.js?v=click-speed1" defer></script><script src="/student-profile.js?v=student-screens1" defer></script>'+screenLink;
         const page = /<\/head\s*>/i.test(html)
           ? html.replace(/<\/head\s*>/i, script + "</head>")
           : html + script;
@@ -2210,7 +2222,7 @@ function balloonStore(sessionId){
  if(!balloonStores.has(sessionId))balloonStores.set(sessionId,createBalloonMazeScoreStore({supabase,dataDir:DATA_DIR,classSession:sessionId}));
  return balloonStores.get(sessionId);
 }
-const scoredGames = new Set(['balance-ball','christmas-furious','santa-gravity','parking-path','basket-fall','on-the-hill','worm-dig-treasure','worm-dig','penguin-drop','melon-heist','in-orbit','color-pump','hoop-hopper','car-game','deer-run','bug-meadow','haunted-street','monster-lunch','firefly-forest','sense-rescue','follow-bird-clicking','follow-bird-moving','light-tap','street-car','dragon-dodge','firefighter-rescue','martian-madness','golden-dot',...Array.from({length:4},(_,i)=>'zig-zag-trail-'+i),...Array.from({length:30},(_,i)=>'golden-dot-'+(i+1))]);
+const scoredGames = new Set(['click-speed','balance-ball','christmas-furious','santa-gravity','parking-path','basket-fall','on-the-hill','worm-dig-treasure','worm-dig','penguin-drop','melon-heist','in-orbit','color-pump','hoop-hopper','car-game','deer-run','bug-meadow','haunted-street','monster-lunch','firefly-forest','sense-rescue','follow-bird-clicking','follow-bird-moving','light-tap','street-car','dragon-dodge','firefighter-rescue','martian-madness','golden-dot',...Array.from({length:4},(_,i)=>'zig-zag-trail-'+i),...Array.from({length:30},(_,i)=>'golden-dot-'+(i+1))]);
 const server = http.createServer(async (req, res) => {
   const requestUrl = new URL(req.url, `http://${req.headers.host || "localhost"}`);
 
@@ -2371,6 +2383,12 @@ const server = http.createServer(async (req, res) => {
           const accessSettings = supabase ? await loadSettingsFromSupabase() : loadSettings();
           if (!parseTaskEnabled(accessSettings.balanceBallGameActive, true)) { sendJson(res,403,{error:'This game is disabled.'}); return; }
           if (!Number.isSafeInteger(body.score) || body.score<1 || body.score>1000000) { sendJson(res,400,{error:'Invalid Balance Ball score.'}); return; }
+        }
+        /* Click Speed score availability */
+        if (gameKey === 'click-speed') {
+          const accessSettings = supabase ? await loadSettingsFromSupabase() : loadSettings();
+          if (!parseTaskEnabled(accessSettings.clickSpeedGameActive, true)) { sendJson(res,403,{error:'This game is disabled.'}); return; }
+          if (!Number.isSafeInteger(body.score) || body.score<1 || body.score>1000000) { sendJson(res,400,{error:'Invalid Click Speed score.'}); return; }
         }
         document = await store.submit({ runId: body.runId, score: body.score, name: cleanScoreName(body.name), studentId: body.studentId });
       } else document = await store.read();
